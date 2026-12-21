@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1429">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})}catch(e){}})}</script>
+<title>PSC CHEM OPS</title>
+<meta name="claude:search" content="A phone app for forestry knapsack spray calibration: strip, spot and protective cone spraying. Tap the pump up and down while walking, replay that rhythm with beeps for the water test, then plan water, chemical and production, run a control check on a hectare and audit actual against calibration.">
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--ink:#17210f;--mute:#566050;--line:#cfd6c8;--go:#1f6b36;--warn:#8a4b00;--wbg:#fff1d6;--okbg:#dff3e3;--ok:#14501f;--bbg:#fbdcdc;--bad:#7a1212}
+@media(prefers-color-scheme:dark){:root{--bg:#10150d;--card:#1a2115;--ink:#eef3e8;--mute:#a8b39f;--line:#374030;--go:#3f9e5a;--warn:#ffd089;--wbg:#3a2a0c;--okbg:#17361f;--ok:#a9e6b6;--bbg:#4a1a1a;--bad:#ffb4b4}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:12px 12px 90px}h1{font-size:22px;margin:4px 0}h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 0}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:auto}
+button{font:inherit;font-weight:600;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);touch-action:manipulation}
+.main{background:var(--go);border-color:var(--go);color:#fff}.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1;min-width:0}
+#tap,#pump{width:100%;height:170px;font-size:26px;margin-top:10px;user-select:none;-webkit-user-select:none}
+#tap.up{background:#1d5c8c;border-color:#1d5c8c}#phase{width:100%;height:70px;font-size:18px;margin-top:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.stats div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:21px;color:var(--ink)}.note{font-size:13px;color:var(--mute)}
+.flag{background:var(--wbg);color:var(--warn);border-radius:8px;padding:8px;margin-top:8px;font-size:14px}.flag.ok{background:var(--okbg);color:var(--ok)}.flag.bad{background:var(--bbg);color:var(--bad)}
+.bar{height:14px;border-radius:7px;background:var(--line);margin-top:10px;overflow:hidden}.knob{display:block;height:100%;width:0;background:var(--go)}
+ul{margin:4px 0 4px 0;padding-left:20px}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px;gap:4px;z-index:5}
+nav button{flex:1;padding:10px 2px;font-size:13px;border:0;background:none}nav button.on{background:var(--go);color:#fff}
+.tab{display:none}.tab.on{display:block}
+[hidden]{display:none!important}
+header{background:linear-gradient(135deg,#0f2f20,#1f6b3f);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}header svg{width:38px;height:38px}header b{font-size:20px;letter-spacing:.5px;display:block}header small{color:#cfe6d6}
+#steps{display:flex;background:#123626;padding:8px 4px 8px}#steps button{flex:1;background:none;border:0;color:#cfe6d6;font-size:11px;font-weight:600;padding:0;position:relative}
+#steps i{display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;background:#5c7a68;color:#fff;font-style:normal;font-weight:700;position:relative;z-index:1}
+#steps button:not(:last-child)::after{content:'';position:absolute;top:15px;left:50%;width:100%;height:2px;background:#5c7a68}
+#steps button.on i{background:#7be04a;color:#10301c}#steps button.on{color:#fff}#steps button.done i{background:#2f9a55}
+.hero{background:linear-gradient(160deg,#0b2417,#1f6b3f 65%,#3d7f4a);color:#fff;border-radius:16px;padding:22px 16px;text-align:center}.hero svg{width:64px;height:64px}.hero h1{font-size:30px;margin:2px 0}.hero small{display:block;margin-top:6px;color:#cfe6d6}
+.banner{background:linear-gradient(135deg,#10301f,#1d6b3c);color:#fff;border-radius:12px;padding:12px 14px;margin:12px 0}.banner b{font-size:19px;display:block}.banner span{font-size:13px;color:#cfe6d6}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.tile{text-align:left;color:#fff;border:0;border-radius:14px;padding:14px 12px;min-height:116px}.tile b{display:block;font-size:17px;margin-top:4px}.tile span{font-size:12px;font-weight:400;opacity:.92}.tile em{font-style:normal;font-size:24px}
+.t1{background:linear-gradient(145deg,#2c8a3f,#1a5f2b)}.t2{background:linear-gradient(145deg,#1f8c86,#165f63)}.t3{background:linear-gradient(145deg,#7a4fa3,#4f2f78)}.t4{background:linear-gradient(145deg,#e0901d,#a8620d)}.t5{background:linear-gradient(145deg,#2f73c2,#1d4a85)}.t6{background:linear-gradient(145deg,#5f7080,#3b4856)}
+.next{width:100%;margin:12px 0;padding:15px;background:linear-gradient(90deg,#1f7a3a,#2fa04f);color:#fff;border:0;font-size:17px}.badge{float:right;background:var(--go);color:#fff;border-radius:8px;padding:3px 10px;font-size:13px}
+nav{background:#10301f;border-top:0}nav button{color:#cfe6d6}nav button.on{background:#2fa04f;color:#fff}main{padding-top:4px}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body{font-size:17px}label{font-size:14px}.note{font-size:14px}.stats div{font-size:13px}.stats b{font-size:23px}.flag{font-size:15px}table{font-size:14px}h2{font-size:19px}
+main{padding-bottom:110px}nav{padding:6px 4px calc(6px + env(safe-area-inset-bottom))}nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;padding:8px 2px;border-radius:12px}
+#steps button{font-size:12px;display:flex;flex-direction:column;align-items:center}
+.tile em{display:flex;width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.2);align-items:center;justify-content:center}.tile .ic{width:25px;height:25px}.tile span{font-size:13px}
+.banner{display:flex;align-items:center;gap:12px}.banner .ic{width:34px;height:34px;padding:7px;border-radius:10px;background:rgba(255,255,255,.18);box-sizing:content-box}.banner b{font-size:20px}.banner span{font-size:14px}
+.guide{margin:6px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.guide summary{padding:11px 12px;font-size:14px;font-weight:600;color:var(--go);list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}.guide summary::-webkit-details-marker{display:none}.guide summary .ic{width:19px;height:19px}.guide ol{margin:0;padding:0 14px 12px 34px;font-size:14px}.guide li{margin:5px 0}
+.hero h1{letter-spacing:1px}.hero div{font-weight:600;letter-spacing:1.5px}header b{letter-spacing:1px}
+
+:root{--page:linear-gradient(180deg,#cfe4d3 0%,#e4efe3 35%,#edf4ea 100%);--mute:#34402f;--line:#bcd0bf;--bg:#f1f7f0}
+@media(prefers-color-scheme:dark){:root{--page:linear-gradient(180deg,#07130c 0%,#0e1f15 60%,#12261a 100%);--mute:#c3d0ba;--line:#34503d;--bg:#101c14}}
+body{background:var(--page) fixed;font-weight:500}
+section{border-color:var(--line);box-shadow:0 3px 12px rgba(12,44,26,.12)}
+label{font-weight:700;color:var(--mute)}input,select,textarea{font-weight:600;border-color:var(--line);border-width:1.5px}
+.note{font-weight:500;color:var(--mute)}h2,h3{font-weight:800}button{font-weight:700}.stats div{font-weight:600}.stats b{font-weight:800}.flag{font-weight:600}table{font-weight:500}th{font-weight:700}
+.guide summary{font-weight:700}.guide ol{font-weight:500}
+.row>label{display:flex;flex-direction:column;justify-content:flex-end}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}nav button{min-width:0;width:100%}nav button.on{box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#steps{display:grid;grid-template-columns:repeat(5,1fr)}#steps button{min-width:0;width:100%;line-height:1.15}
+
+input,select,textarea{font-size:21px;font-weight:700;min-height:56px;padding:12px 13px;border-radius:12px;border:2px solid var(--line);color:var(--ink)}
+input::placeholder,textarea::placeholder{font-size:16px;font-weight:500;color:#7c8a76}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,160,79,.35);border-color:var(--go)}
+label{font-size:15px;letter-spacing:.2px}.stats b{font-size:26px}button{font-size:18px;min-height:52px;border-width:1.5px}
+section{border-radius:18px;padding:16px}section>h2{border-left:5px solid var(--go);padding-left:10px;margin-bottom:10px}
+.banner{box-shadow:0 4px 12px rgba(12,44,26,.25)}.tile{box-shadow:0 5px 12px rgba(12,44,26,.22)}
+.stats div{display:flex;flex-direction:column;justify-content:space-between;gap:4px}.stats div b{margin-top:auto}.row>span{align-self:center}
+@media print{body>*:not(main),main>.tab:not(#t-sheet){display:none!important}#t-sheet>.row,#t-sheet>.banner,#t-sheet>#sMsg,#t-sheet>#sOut{display:none!important}body{background:#fff!important}.sheet{padding:0}}
+input::placeholder{color:#9aa79f;opacity:1;font-weight:500}</style>
+<style id="design2">
+#t-home{background:linear-gradient(180deg,#0a2216 0%,#10301f 55%,#143a25 100%);border-radius:24px;padding:12px 12px 6px;margin-top:6px;box-shadow:0 8px 24px rgba(8,32,20,.35)}
+.hero{background:none;padding:10px 0 8px;position:relative}.hero svg{width:84px;height:84px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}.hero h1{font-size:34px;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.4)}.hero div{font-size:14px;color:#e4f2e8}.hero small{font-size:13px}
+.tiles{gap:12px}.tile{position:relative;border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px 34px 14px 14px;min-height:122px;background-blend-mode:soft-light}
+.tile::after{content:'\203A';position:absolute;right:11px;bottom:12px;font-size:30px;line-height:1;opacity:.9;font-weight:400}
+.tile b{font-size:18px}.tile em{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+#t-home section{background:#f4f8f3;color:#17210f;border:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#t-home section *{--ink:#17210f;--mute:#34402f;--line:#bcd0bf;--bg:#f1f7f0}
+#t-home section>h2{border-left:0;padding-left:0;background:none;font-size:20px}
+.op{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 12px;border:1px solid #d3e2d5}
+.op .opi{width:58px;height:58px;flex:none;background:#eaf4ea;border-radius:12px;padding:6px}
+.op div{flex:1;min-width:0;font-size:15px;line-height:1.35}.op div b{display:block;font-size:17px}.op div span{display:block;color:#34402f}
+.op .badge{float:none;flex:none;background:#1f7a3a;font-size:14px;padding:6px 12px;border-radius:9px}
+.banner{border-radius:16px;padding:14px;background:linear-gradient(135deg,#0d2c1c,#1d6b3c);box-shadow:0 5px 14px rgba(12,44,26,.3)}
+.banner .ic{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:12px}
+section>h2{background:linear-gradient(90deg,rgba(31,107,54,.14),transparent 80%);border-radius:10px;padding:8px 10px;border-left:5px solid var(--go)}
+#t-home section>h2{background:none}
+input,select,textarea{background:var(--card);box-shadow:0 1px 2px rgba(12,44,26,.08)}
+.ico{padding-left:52px!important;background-repeat:no-repeat!important;background-position:15px center!important;background-size:24px!important}
+.row>label{font-size:14px}
+.next{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;min-height:58px;box-shadow:0 6px 14px rgba(31,122,58,.35);font-weight:800;letter-spacing:.3px}
+.next::after{content:'\203A';font-size:30px;line-height:1;font-weight:400}
+button.main{box-shadow:0 3px 8px rgba(31,107,54,.3)}
+#steps{padding:10px 6px 10px;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#0e2e1d,#123626)}
+#steps i{width:36px;height:36px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#steps button:not(:last-child)::after{top:18px;height:3px;border-radius:2px}
+#steps button.on i{background:#7be04a;box-shadow:0 0 0 4px rgba(123,224,74,.25)}
+header{border-radius:16px 16px 0 0;padding:12px 16px;background:linear-gradient(135deg,#0a2216,#1d6b3c)}header svg{width:46px;height:46px}header b{font-size:22px;letter-spacing:1.5px}
+nav{background:linear-gradient(180deg,#10301f,#0a2216);border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+nav button.on{background:rgba(123,224,74,.14);color:#7be04a;box-shadow:inset 0 0 0 1px rgba(123,224,74,.35)}
+nav .ic{width:26px;height:26px}
+.stats div{border-radius:12px;background:linear-gradient(180deg,var(--card),var(--bg))}
+.flag{border-radius:12px}
+</style>
+<style id="sheetcss"></style>
+<style id="feat">
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:600;color:var(--ink);margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk input{width:30px;height:30px;min-height:0;padding:0;flex:none;margin:1px 0 0;accent-color:var(--go)}
+.pf{font-weight:700}
+.tile.wide{grid-column:1/-1;min-height:84px}
+#mpC{display:block;width:100%;height:300px;border-radius:12px;background:#eef5ec;border:2px solid var(--line);margin-top:8px}
+button.mpE{background:#1d5c8c;border-color:#1d5c8c;color:#fff}
+.next::after{content:none!important}.ex{color:#8a9a90!important}.cond{margin:2px 0}.cond .rt{display:flex;gap:8px;margin:2px 0 10px 8px}.cond .rt button{flex:1;padding:10px 4px;font-size:15px;border-radius:10px;background:#e8f0e8;color:#12361f;border:2px solid #b9cfbd}.cond .rt button.on{background:#2f9a55;color:#fff;border-color:#2f9a55}.cond .cx{background:none;border:0;color:#a33;font-size:13px;padding:2px 8px;width:auto;box-shadow:none}.photoBtn{display:block;background:#2f9a55;color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:700}.photoBtn input{display:none}#photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#photos>div{position:relative}#photos img{width:100px;height:100px;object-fit:cover;border-radius:10px;display:block}#photos button{position:absolute;top:3px;right:3px;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:0;font-size:14px}#steps{flex-wrap:nowrap!important;padding:8px 2px!important}#steps button{min-width:0!important;flex:1 1 0!important;font-size:10px!important}#steps i{width:26px!important;height:26px!important;font-size:13px!important}#steps button:not(:last-child)::after{top:13px!important}
+#steps{grid-template-columns:repeat(8,1fr)!important}#steps button{font-size:11px!important}
+#ansBox:has(>#ans:empty){display:none}
+#st2s,#st3s{display:block;font-weight:500;color:var(--mute);font-size:13px}
+</style>
+<style id="crisp">
+html body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-weight:600}
+:root{--line:#8fa996;--mute:#26331f;--ink:#0b1407}
+@media(prefers-color-scheme:dark){:root{--line:#58785f;--mute:#dbe6d2;--ink:#fff}}
+html body input:not([type=checkbox]),html body select,html body textarea{font-weight:800;color:var(--ink);border:2px solid var(--line);box-shadow:none;letter-spacing:.1px}
+html body input:not([type=checkbox]):focus,html body select:focus,html body textarea:focus{outline:3px solid var(--go);outline-offset:0;border-color:var(--ink);box-shadow:none}
+html body label{font-weight:800;color:var(--mute)}
+html body h2,html body h3{font-weight:900}
+html body button{font-weight:800}
+html body section{border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(8,30,16,.18),0 3px 8px rgba(8,30,16,.08)}
+html body .note{color:var(--mute);font-weight:600}
+html body .stats div{border:1.5px solid var(--line);font-weight:700;color:var(--mute)}
+html body .stats b{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+html body .flag{font-weight:700;box-shadow:inset 4px 0 0 currentColor}
+html body .flag b{font-weight:900}
+html body table{font-variant-numeric:tabular-nums}
+html body th,html body td{border-bottom:1px solid var(--line)}
+html body td{font-weight:700}
+html body th{font-weight:800;color:var(--mute)}
+.st{font-weight:900;letter-spacing:.3px}.gd{color:var(--ok)}.bd{color:var(--bad)}
+</style>
+
+</head>
+<body><svg style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-operation" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></symbol>
+<symbol id="i-audit" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6M9 13l2 2 4-4"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="tree" viewBox="0 0 64 64"><polygon fill="#7be04a" points="22,4 8,30 15,30 4,50 40,50 29,30 36,30"/><polygon fill="#4fb83a" points="45,14 33,34 39,34 28,54 62,54 51,34 57,34"/><rect x="20" y="50" width="4" height="8" fill="#6b4a2b"/><rect x="43" y="54" width="4" height="6" fill="#6b4a2b"/></symbol></svg>
+<header id="hdr"><svg viewBox="0 0 76 66" aria-hidden="true"><use href="#tree" x="6" y="0" width="64" height="56"/><path d="M2 60C22 49 48 52 74 40C56 60 26 65 2 60Z" fill="#3fbf4a"/><path d="M10 60C28 54 50 54 68 46C52 58 30 62 10 60Z" fill="#9be35a" opacity=".85"/></svg><div><b>PSC CHEM OPS</b><small>INFIELD CALIBRATION APP</small></div></header>
+<div id="steps"><button data-go="pre"><i>1</i>Check</button><button data-go="setup"><i>2</i>Setup</button><button data-go="walk"><i>3</i>Walk</button><button data-go="water"><i>4</i>Water</button><button data-go="chem"><i>5</i>Chem</button><button data-go="plan"><i>6</i>Plan</button><button data-go="ctl"><i>7</i>Control</button><button data-go="aud"><i>8</i>Audit</button></div>
+<main>
+<div class="tab on" id="t-home">
+<div class="hero"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tree"/></svg><h1>PSC CHEM OPS</h1><div>INFIELD CALIBRATION APP</div><small>Calibration • Planning • Control • Audit</small></div>
+<div class="tiles">
+<button class="tile t1 wide" data-go="pre"><em><svg class="ic"><use href="#i-audit"/></svg></em><b>Pre-calibration Checklist</b><span class="preTxt"></span><i class="pbar"><b id="pbarFill"></b></i></button>
+<button id="newOpTile" class="tile t1" data-go="pre"><em><svg class="ic"><use href="#i-timer"/></svg></em><b>New Operation</b><span>Setup compartment, team and method</span></button>
+<button class="tile t2" data-go="walk"><em><svg class="ic"><use href="#i-drop"/></svg></em><b>Calibration</b><span>Walking, pumping and water output</span></button>
+<button class="tile t3" data-go="chem"><em><svg class="ic"><use href="#i-flask"/></svg></em><b>Chemical Plan</b><span>Products, doses and requirements</span></button>
+<button class="tile t4" data-go="plan"><em><svg class="ic"><use href="#i-chart"/></svg></em><b>Production</b><span>Expected output, water and chemical</span></button>
+<button class="tile t5" data-go="ctl"><em><svg class="ic"><use href="#i-pin"/></svg></em><b>Control Check</b><span>Verify on a larger area (e.g. 1 ha)</span></button>
+<button class="tile t6" data-go="aud"><em><svg class="ic"><use href="#i-audit"/></svg></em><b>Audit &amp; Report</b><span>Calibration vs actual results</span></button></div>
+<section><h2>Current Operation</h2><div id="cur"></div></section>
+<section><h2>Saved calibrations</h2><div id="saved"></div></section>
+<section><h2>Download app</h2><div class="note">Save the app as a file on this phone. Open the file in Chrome, tap the menu, then Add to Home screen. The copy starts empty: your saved calibrations stay in this version.</div><div class="row"><button id="dlApp" class="main">Download app</button></div><div id="dlMsg" class="note"></div></section>
+</div>
+
+<div class="tab" id="t-setup"><div class="banner"><svg class="ic"><use href="#i-operation"/></svg><div><b>Operation Setup</b><span>Capture key details for calibration and planning.</span></div></div>
+<section><h2>Setup</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Choose the application method.</li><li>Enter the date, compartment, supervisor and operator.</li><li>Enter the knapsack and nozzle used, and the knapsack size in litres.</li><li>Use the same knapsack, operator and nozzle for the whole calibration.</li></ol></details>
+<label>Application method<select id="method" data-sv><option value="strip">Strip spray</option><option value="spot">Spot spray</option><option value="cone">Protective cone spray</option></select></label><div class="note" id="mnote"></div>
+<div class="row"><label>Date<input id="date" type="date" data-sv></label><label>Compartment<input id="comp" placeholder="e.g. MTO 12B" data-sv></label></div>
+<div class="row"><label>Supervisor<input id="sup" placeholder="e.g. J. Smith" data-sv></label><label>Operator<input id="oper" placeholder="e.g. S. Nkosi" data-sv></label></div>
+<div class="row"><label>Knapsack and nozzle<input id="equip" placeholder="e.g. Solo 425" data-sv></label><label>Knapsack size (L)<input id="cap" type="number" inputmode="decimal" value="16" data-sv></label></div>
+</section>
+<section><h2>Compartment information</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Enter the compartment size and the budgeted units per ha. The units planned fill in by themselves (size × units per ha). You can type over it. 1 unit is 1 person for 1 working day.</li><li>The app checks the budget against your calibration on the Plan page.</li><li>Tick every condition that applies and rate it Light, Medium or Heavy. Add your own conditions. They are saved for next time.</li><li>Take photos of the compartment.</li><li>Give the share of each terrain type. It should add up to 100%.</li></ol></details>
+<div class="row"><label>Compt size (ha)<input id="area" type="number" inputmode="decimal" placeholder="e.g. 26" data-sv></label><label>Budgeted units per ha<input id="bud_uha" type="number" inputmode="decimal" placeholder="e.g. 1" data-sv></label></div>
+<label>Budgeted units planned (fills in by itself)<input id="bud_units" type="number" inputmode="decimal" placeholder="size × units per ha" data-sv></label><div class="note" id="budNote"></div>
+<h3>Compartment conditions</h3><div id="condList"></div>
+<label>Add your own condition<input id="condNew" placeholder="e.g. wet ground, wattle regrowth"></label><button id="condAdd">Add condition</button>
+
+<h3>Photos</h3><label class="photoBtn">Take or choose photos<input id="photoIn" type="file" accept="image/*" capture="environment" multiple></label><div id="photos"></div>
+<h3>Terrain and slope</h3><div class="row"><label>Flat (%)<input id="ter_flat" type="number" inputmode="decimal" placeholder="e.g. 60" data-sv></label><label>Steep (%)<input id="ter_steep" type="number" inputmode="decimal" placeholder="e.g. 30" data-sv></label></div>
+<label>Variable (%)<input id="ter_var" type="number" inputmode="decimal" placeholder="e.g. 10" data-sv></label><div class="note" id="terNote"></div>
+<h3>Compartment description</h3><div id="compDesc" class="note"></div>
+</section>
+<section><h2>Test Route Details</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Measure and mark the test route: going part and return part (25 m + 25 m by default).</li><li>Measure the swathe width the nozzle sprays on the ground (1 m by default).</li><li>Spot and cone: enter the number of trees or spots in one test, then count the trees or enter the spacing.</li></ol></details>
+<div class="strip"><div class="row"><label>Going (m)<input id="leg1" type="number" inputmode="decimal" value="25" data-sv></label><label>Return (m)<input id="leg2" type="number" inputmode="decimal" value="25" data-sv></label><label>Total (m)<input id="dist" type="number" readonly></label></div>
+<div class="note">Total is the distance for ONE walk. Walk the first part going and the same part back, so uphill and downhill cancel out on a slope. Keep the timer running.</div>
+<label>Swathe width (m), measured<input id="width" type="number" inputmode="decimal" value="1" data-sv></label></div>
+<div class="unit"><div class="row"><label><span class="U">Spots</span> in ONE test<input id="n" type="number" inputmode="numeric" value="10" data-sv></label><label><span class="U">Spots</span> per hectare, override<input id="dens" type="number" inputmode="numeric" placeholder="optional" data-sv></label></div>
+<div class="row"><label>Trees counted<input id="cnt" type="number" inputmode="numeric" data-sv></label><label>Counted area (ha)<input id="carea" type="number" inputmode="decimal" data-sv></label></div>
+<div class="row"><label>Row spacing (m)<input id="rowsp" type="number" inputmode="decimal" data-sv></label><label>Spacing in the row (m)<input id="treesp" type="number" inputmode="decimal" data-sv></label></div><div class="note" id="densNote"></div></div>
+</section>
+<section><h2>Expected values</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>These are what the app compares your measurements against.</li><li>Walking speed starts at 1 m/s. Change it to your team standard.</li><li>Enter the expected pumping actions per minute.</li><li>Enter the suggested water rate range from your form to get a YES or NO check.</li></ol></details><div class="note">The app compares what it measures against these.</div>
+<div class="row"><label>Walking speed (m/s)<input id="expw" type="number" inputmode="decimal" value="1" data-sv></label><label>Pumping actions per minute<input id="expp" type="number" inputmode="decimal" placeholder="your team standard" data-sv></label></div>
+<div class="row"><label>Suggested water rate, low (L/ha)<input id="tmin" type="number" inputmode="decimal" data-sv></label><label>high (L/ha)<input id="tmax" type="number" inputmode="decimal" data-sv></label></div>
+<div class="note">Grass 200 to 350, broadleaf 300 to 400, tank mix of both 300 to 350.</div>
+</section>
+<button class="next" data-go="walk">Next: Walk &amp; Pump Test ›</button></div>
+
+<div class="tab" id="t-walk"><div class="banner"><svg class="ic"><use href="#i-route"/></svg><div><b>Walk &amp; Pump Test</b><span>Walk the test route and tap every pump stroke.</span></div></div>
+<section><h2>1. Walk and Time (3 walks)</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Tap Start timer when the operator starts walking and spraying clean water.</li><li>Tap when the pump handle reaches DOWN, tap again when it reaches UP.</li><li>Keep the timer running through the turn.</li><li>Tap Stop timer, read the pace message, then tap Save walk.</li><li>Repeat until three walks are saved. Spot and cone: also use the lower button to mark each spray.</li></ol></details>
+<div class="flag pf">Use CLEAN water only. Pump the knapsack to FULL pressure before you start.</div><div class="note" id="how1"></div>
+<label class="strip"><input id="pace" type="checkbox" checked> Pace guide at the expected walking speed</label>
+<div class="stats"><div>Walking time<b id="el">0.0 s</b></div><div>Pumping actions<b id="st">0</b></div><div>Seconds per pump<b id="iv">–</b></div><div>Pumps per minute<b id="spm">–</b></div></div>
+<div id="paceNow" class="flag" hidden></div>
+<div class="bar"><i class="knob"></i></div>
+<button id="tap" class="main">Tap: handle DOWN</button>
+<button id="phase" class="unit">Start spraying</button>
+<div class="row"><button id="start" class="main">Start timer</button><button id="stop">Stop timer</button></div>
+<div class="row"><button id="reset">Redo this walk</button><button id="save">Save walk</button></div>
+<label><input id="buzz" type="checkbox" checked> Sound and vibration</label>
+<div id="walks"></div></section>
+<button class="next" data-go="water">Next: Water Output ›</button></div>
+<div class="tab" id="t-water"><div class="banner"><svg class="ic"><use href="#i-drop"/></svg><div><b>Water Output</b><span>Collect water at the same pump rhythm, then calculate.</span></div></div>
+<section><h2>2. Measure Water (3 times)</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Hold the nozzle over a measuring jug.</li><li>Tap Start collection and follow the beeps: low beep is handle DOWN, high beep is handle UP.</li><li>Stop spraying when you hear the double beep.</li><li>Enter the litres collected and tap Save water collected.</li><li>Repeat three times with the same nozzle and rhythm.</li></ol></details>
+<div class="flag pf">Use CLEAN water only. Pump the knapsack to FULL pressure before you start.</div><div class="note" id="how2"></div>
+<div class="bar"><i class="knob"></i></div>
+<button id="pump" class="main">Start collection</button>
+<div class="row"><label>Water (Litres)<input id="ml" type="number" inputmode="decimal"></label><label>Pumping actions<input id="ws" type="number" inputmode="numeric"></label></div>
+<div class="row"><button id="addw" class="main">Save water collected</button></div>
+<div id="waters"></div></section>
+<section><h2>3. Calculate</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Water per hectare = water collected ÷ sample area × 10 000.</li><li>Read the messages for the water rate, walking speed and pumping rate.</li><li>If the rate is NO, adjust the walking speed, use a fresh form and repeat the calibration.</li><li>Never change the product dose to fix the water rate.</li></ol></details><div id="res"></div><div id="rchk"></div><div id="chk"></div>
+<div class="row"><button id="saveCal" class="main">Save calibration</button></div><div id="saveMsg" class="note"></div>
+<div class="row"><button id="new">New calibration</button></div></section>
+<button class="next" data-go="chem">Next: Chemical Plan ›</button></div>
+
+<div class="tab" id="t-plan"><div class="banner"><svg class="ic"><use href="#i-chart"/></svg><div><b>Production</b><span>Compartment, hectares, units per ha and the execution plan.</span></div></div>
+<section><h2>Production</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Enter the planned hectares, the people available, start and finish times, meal breaks, the walk to the water, refill times and the water supply.</li><li>The app uses your calibration to give water, knapsacks, trees or spots and production.</li><li>The allowance for breaks and terrain is a starting figure. Set it from your own records.</li></ol></details>
+<div id="joComp" class="note"></div>
+<div id="jo"></div></section>
+<section><h2>Execution plan</h2><div class="note">Set the working day and the water below, then see what the team can achieve.</div>
+<div class="row"><label id="lbOps">Team size<input id="ops" type="number" inputmode="numeric" placeholder="e.g. 20" data-sv></label></div>
+</section>
+<section><details class="guide"><summary><span>Working day: start, stop and meals<small id="st2s"></small></span></summary><div class="row"><label>Start time<input id="t_start" type="time" value="07:00" data-sv></label><label>Finish time<input id="t_end" type="time" value="16:00" data-sv></label></div>
+<label>Working hours per day (calculated)<input id="hrs" readonly placeholder="Set start and finish times"></label>
+<label>Other lost time: weather, rough ground, delays (%)<input id="allow" type="number" inputmode="decimal" value="20" data-sv></label>
+<div class="note">Starting figure. Set it from your own daily records.</div>
+</details></section>
+<section><details class="guide"><summary><span>Water and refilling<small id="st3s"></small></span></summary>
+<div class="row"><label>Walk to the water and back (min)<input id="trip" type="number" inputmode="decimal" placeholder="e.g. 10" data-sv></label><label>Refill time, estimated (min)<input id="refill" type="number" inputmode="decimal" value="5" data-sv></label></div>
+<div class="row"><button id="rtGo" class="main">Start team refill timer</button><button id="rtStop">Stop and save</button></div><div id="rtClock" class="note">Time the whole team, from arriving at the water to leaving. Or enter an estimate above.</div>
+<div class="row"><label>Measured refill 1 (min)<input id="rf1" type="number" inputmode="decimal" placeholder="e.g. 5" data-sv></label><label>Measured refill 2 (min)<input id="rf2" type="number" inputmode="decimal" placeholder="e.g. 5" data-sv></label></div>
+<div class="row"><label>Water supply capacity (L)<input id="tank" type="number" inputmode="decimal" placeholder="e.g. 3500" data-sv></label><label>Supply refill or tanker return (min)<input id="tankt" type="number" inputmode="decimal" placeholder="e.g. 25" data-sv></label></div>
+<label class="chk" style="border:0" hidden><input type="checkbox" id="align"><span>Plan meal breaks at the water supply refills</span></label>
+
+
+</details></section>
+<section><h2>Meal breaks: 1 hour</h2><div class="note">Everyone takes a full hour. The app suggests times around the truck fills. The supervisor can change them.</div>
+<label>How the hour is taken<select id="meal_mode" data-sv><option value="two">Breakfast and lunch</option><option value="one">One break of 1 hour</option></select></label>
+<div class="row"><label id="lbB1s"><span id="m1name">Breakfast starts</span><input id="b1s" type="time"></label><label id="lbB1d">Minutes<input id="b1d" type="number" inputmode="numeric" placeholder="30" data-sv></label></div>
+<div class="row" id="m2row"><label>Lunch starts<input id="b2s" type="time"></label><label>Minutes<input id="b2d" type="number" readonly></label></div>
+<div id="mealNote"></div>
+<div id="slBox"><h3>Meals and truck timing</h3><div class="note">Slide with your finger. Green on a track marks the times that suit the truck fills best.</div>
+<div id="wrapB"><label><span class="rd" id="lblB">Breakfast starts</span><input type="range" id="sl_b" min="480" max="630" step="5" value="540" style="--tc:#1d5c8c"></label></div>
+<div id="wrapL"><label><span class="rd" id="lblL">Lunch starts</span><input type="range" id="sl_l" min="690" max="840" step="5" value="750" style="--tc:#1d5c8c"></label></div>
+<div id="wrapBoth" hidden><label><span class="rd" id="lblBoth">Both meals</span><input type="range" id="sl_both" min="480" max="630" step="5" value="540" style="--tc:#1d5c8c"></label></div>
+<label id="lnkL"><input type="checkbox" id="lnk"> Move breakfast and lunch together (one slider)</label>
+<h3>Truck runs empty: time to be back</h3>
+<label><span class="rd" id="tkLbl">0 min</span><input type="range" id="sl_truck" min="0" max="120" step="5" value="0" style="--tc:#c0392b"></label>
+<div id="truckFit"></div>
+<h3>Managed truck: optimal meal times</h3>
+<label><span class="rd" id="optLbl">–</span><input type="range" id="sl_opt" min="0" max="0" step="1" value="0" style="--tc:#12a06a"></label>
+<div id="optFit"></div>
+<div class="row"><button id="mealBest" class="main">Set the best fit</button></div></div>
+<div id="mealFit"></div>
+<div class="row"><button id="mealReset">Use suggested times</button></div></section>
+<section id="ansBox"><div id="ans"></div></section>
+<section><details class="guide"><summary>Execution detail: day plan and refill stops</summary><div id="dp"></div></details></section>
+<section><details class="guide"><summary>Water and knapsacks for the area</summary><div id="plan"></div></details></section>
+<button class="next" data-go="ctl">Next: Control Check ›</button></div>
+<div class="tab" id="t-chem"><div class="banner"><svg class="ic"><use href="#i-flask"/></svg><div><b>Chemical Plan</b><span>Products, doses and the mix for each knapsack.</span></div></div>
+<div class="note" id="chemArea"></div>
+<section><h2>4. mL Chemical per Knapsack</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Add each herbicide with its label rate and unit.</li><li>One water calibration applies to every product.</li><li>Read the mL (or g) per full knapsack, and for the last part knapsack.</li><li>Confirm tank-mix order and compatibility with the label or the Forester.</li></ol></details>
+<div class="note">One knapsack, one operator, same movement and nozzle: the water calibration is done once and applies to every product. Enter each product's rate per hectare to get the amount per knapsack. If products are sprayed in separate rounds, the amount per knapsack is the same.</div>
+<div id="chems"></div><div class="row"><button id="addc">+ Add herbicide</button></div>
+<div id="mix"></div></section>
+<div class="row"><button id="viewSheet">Calibration sheet</button></div>
+<button class="next" data-go="plan">Next: Production ›</button></div>
+
+<div class="tab" id="t-pre"><div class="banner"><svg class="ic"><use href="#i-audit"/></svg><div><b>Pre-calibration Checklist</b><span>Tools, information and checks before the test.</span></div></div>
+<div class="flag pf" style="margin-top:0">Two rules for every test: use CLEAN water only, and pump the knapsack to FULL pressure before you start.</div>
+<div class="note" style="margin-top:10px"><b class="preTxt"></b></div><div class="bar"><i id="preBar" style="display:block;height:100%;width:0;background:var(--go)"></i></div>
+<div id="preList"></div>
+<div class="row"><button id="preReset">Clear all ticks</button></div>
+<button class="next" data-go="setup">Next: Setup ›</button></div>
+<div class="tab" id="t-hist"><div class="banner"><svg class="ic"><use href="#i-audit"/></svg><div><b>Saved calibration</b><span id="hSub"></span></div></div>
+<div class="row"><button data-go="home">‹ Back</button><button id="hSheet" class="main">Calibration sheet</button></div>
+<div class="row"><button id="hCont">Continue with this calibration</button></div><div id="hMsg" class="note"></div>
+<div id="hBody"></div>
+<div class="navrow"><button class="back" data-go="home">‹ Back</button></div></div>
+<div class="tab" id="t-sheet"><div class="banner"><svg class="ic"><use href="#i-audit"/></svg><div><b>Calibration Sheet</b><span>Your completed calibration, ready to print or share.</span></div></div>
+<div class="row"><button id="sBack">Back</button><button id="sPrint">Print / PDF</button></div>
+<div class="row"><button id="sSave" class="main">Download sheet</button><button id="sCsv">Download Excel (CSV)</button></div>
+<div class="row"><button id="sShare" class="main">Share (WhatsApp)</button><button id="sMail">Email sheet</button></div>
+<div class="row"><button id="sCopy">Copy sheet text</button></div><div id="sMsg" class="note"></div><textarea id="sOut" rows="8" hidden readonly></textarea>
+<div id="sheet" class="sheet"></div></div>
+<div class="tab" id="t-ctl"><div class="banner"><svg class="ic"><use href="#i-pin"/></svg><div><b>Control Check</b><span>Verify spraying on a larger area against the calibration.</span></div></div>
+<section><h2>Control check</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Spray a measured area, for example 1 ha.</li><li>Count the full knapsacks. Enter a part-filled knapsack in litres.</li><li>The app compares water per hectare with the calibration.</li><li>In line is within 5%, acceptable within 10%. Over that, read the causes and corrections.</li></ol></details><div class="note">Spray a measured area, for example 1 ha, and count the knapsacks. Enter a part-filled knapsack in litres, never as a full one.</div>
+<div class="row"><label>Measured area (ha)<input id="c_area" type="number" inputmode="decimal" value="1" data-sv></label><label>Full knapsacks used<input id="c_full" type="number" inputmode="numeric" data-sv></label></div>
+<div class="row"><label>Litres in the part knapsack<input id="c_part" type="number" inputmode="decimal" data-sv></label><label class="unit"><span class="U">Spots</span> treated<input id="c_units" type="number" inputmode="numeric" data-sv></label></div>
+<div id="cres"></div></section>
+<section><h2>Team timing control</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Every sprayer uses the same knapsack size and the calibrated pace.</li><li>Enter how many sprayers are in the team. Each one empties one full knapsack.</li><li>The app shows the area the team should cover and the time it should take.</li><li>Start the team timer together. Stop it when the last knapsack is empty.</li><li>Enter the area covered (measure it, or use the map below) to see if the team is in line.</li></ol></details>
+<div class="note">Example: 20 sprayers with a 16 L knapsack at 300 L/ha should cover about 1.07 ha.</div>
+<div class="row"><label>Sprayers in the team<input id="tm_n" type="number" inputmode="numeric" value="20" data-sv></label><label>Full knapsacks each<input id="tm_k" type="number" inputmode="numeric" value="1" data-sv></label></div>
+<div id="tmExp"></div>
+<div class="row"><button id="tmGo" class="main">Start team timer</button><button id="tmStop">Stop timer</button></div><div id="tmClock" class="note"></div>
+<div class="row"><label>Time until the last knapsack was empty (min)<input id="tm_t" type="number" inputmode="decimal" data-sv></label><label>Area covered (ha)<input id="tm_a" type="number" inputmode="decimal" data-sv></label></div>
+<div id="tmRes"></div></section>
+<section><h2>Map check: expected and actual</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Before spraying, walk the edge of the block the team should cover. At each corner tap Mark expected point (3 or more).</li><li>After spraying, walk the edge of what was actually sprayed and tap Mark actual point at each corner.</li><li>The app compares both shapes with the area the calibration says the team should cover.</li><li>Tap Use actual area to send the sprayed area to the team control above.</li><li>GPS under trees can be out by several metres. Use a tape or measuring wheel for the final area.</li></ol></details>
+<div class="note">Plan view with a metre grid. It is not a satellite picture. Blue is the expected block, green is the sprayed block.</div>
+<canvas id="mpC"></canvas><div id="mpGps" class="note"></div>
+<div class="row"><button id="mpE" class="mpE">Mark expected point</button><button id="mpA" class="main">Mark actual point</button></div>
+<div class="row"><button id="mpUE">Undo expected</button><button id="mpUA">Undo actual</button></div>
+<div class="row"><button id="mpUse">Use actual area</button><button id="mpClr">Clear map</button></div>
+<div id="mpRes"></div></section>
+<button class="next" data-go="aud">Next: Audit ›</button></div>
+
+<div class="tab" id="t-aud"><div class="banner"><svg class="ic"><use href="#i-audit"/></svg><div><b>Audit &amp; Report</b><span>Calibration versus actual results.</span></div></div>
+<section><h2>Post-operation audit</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>After the operation, enter the hectares completed and the knapsacks used.</li><li>Enter the chemical used for each product, operators and hours worked.</li><li>The analysis below compares these with the calibration and the Plan.</li></ol></details><div class="note">Enter the actual results. Expected results come from the calibration and the Plan tab.</div>
+<div class="row"><label>Hectares completed<input id="a_ha" type="number" inputmode="decimal" data-sv></label><label class="unit"><span class="U">Spots</span> treated<input id="a_units" type="number" inputmode="numeric" data-sv></label></div>
+<div class="row"><label>Full knapsacks used<input id="a_full" type="number" inputmode="numeric" data-sv></label><label>Litres in the part knapsack<input id="a_part" type="number" inputmode="decimal" data-sv></label></div>
+<div class="row"><label>Operators<input id="a_ops" type="number" inputmode="numeric" data-sv></label><label>Hours worked, each operator<input id="a_hrs" type="number" inputmode="decimal" data-sv></label></div>
+<div id="achems"></div></section>
+<section><h2>Analysis</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Each line shows OK or the deviation, with probable causes and corrections.</li><li>Add the reasons for deviations and the corrective actions.</li><li>Add the supervisor and contractor approval, then tap Copy audit.</li></ol></details><div id="ares"></div>
+<label>Reasons for deviations<textarea id="a_why" rows="2" data-sv></textarea></label>
+<label>Corrective actions<textarea id="a_fix" rows="2" data-sv></textarea></label>
+<div class="row"><label>Supervisor approval<input id="a_sup" data-sv></label><label>Contractor approval<input id="a_con" data-sv></label></div>
+<div class="row"><button id="copy" class="main">Copy audit</button></div><div id="msg" class="note"></div><textarea id="out" rows="8" hidden readonly></textarea></section></div>
+</main>
+<nav><button data-go="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-go="setup"><svg class="ic"><use href="#i-operation"/></svg>Operation</button><button data-go="walk"><svg class="ic"><use href="#i-drop"/></svg>Calibrate</button><button data-go="plan"><svg class="ic"><use href="#i-flask"/></svg>Plan</button><button data-go="aud"><svg class="ic"><use href="#i-audit"/></svg>Audit</button></nav>
+<style id="d3">
+:root{--bg:#f4f7f2;--card:#fff;--ink:#10301c;--mute:#52635a;--line:#dbe4d8;--go:#2a7a3e;--okbg:#e3f3e5;--ok:#14501f;--wbg:#fff3dc;--warn:#8a4b00;--bbg:#fbe3e3;--bad:#7a1212;--page:#f7f6f1}
+@media(prefers-color-scheme:dark){:root{--bg:#f4f7f2;--card:#fff;--ink:#10301c;--mute:#52635a;--line:#dbe4d8;--go:#2a7a3e;--okbg:#e3f3e5;--ok:#14501f;--wbg:#fff3dc;--warn:#8a4b00;--bbg:#fbe3e3;--bad:#7a1212;--page:#f7f6f1}}
+html{color-scheme:light}body{background:#f7f6f1!important;color:#10301c}
+main{padding:10px 14px 120px}
+header{background:linear-gradient(115deg,#b9d7c1 0%,#e3efe4 55%,#f7f6f1 100%)!important;color:#10301c!important;border-radius:0 0 26px 0;padding:14px 16px!important}
+header b{color:#14391f!important;font-size:22px!important;letter-spacing:.5px}header small{color:#43604b!important;font-weight:600;letter-spacing:1px}
+#steps{background:#fff!important;padding:12px 2px 10px!important;box-shadow:0 4px 12px rgba(16,48,28,.06)}
+#steps button{color:#5a6a5f!important;font-weight:600}
+#steps i{background:#eef2ec!important;color:#6a7a6f!important;border:1.5px solid #d6ded3;box-shadow:none!important}
+#steps button:not(:last-child)::after{background:#dbe3d8!important;height:2px!important}
+#steps button.done i{background:#d9eddb!important;color:#1f6b36!important;border-color:#a8d3ae}
+#steps button.done::after{background:#8fc99a!important}
+#steps button.done{color:#2a6b3b!important}
+#steps button.on i{background:#1f6b36!important;color:#fff!important;border-color:#1f6b36;box-shadow:0 0 0 4px rgba(42,122,62,.18)!important}
+#steps button.on{color:#10301c!important;font-weight:800}
+.banner{background:#fff!important;color:#10301c!important;border:1px solid #e8eee5;box-shadow:0 2px 12px rgba(16,48,28,.07)!important;border-radius:20px;padding:14px 16px}
+.banner b{color:#10301c!important;font-size:22px}.banner span{color:#52635a!important}
+.banner .ic{background:#e6f2e4!important;color:#2a7a3e;border-radius:16px!important;width:36px;height:36px}
+section{background:#fff;border:1px solid #e8eee5;border-radius:20px;box-shadow:0 2px 12px rgba(16,48,28,.06)!important}
+section>h2{border-left:0!important;padding-left:0!important;font-size:20px;color:#10301c;display:flex;align-items:center;gap:8px}
+section>h2::before{content:'';width:8px;height:22px;border-radius:4px;background:#2a7a3e}
+.guide{background:#eef6ec!important;border:1px solid #d3e6cf!important;border-radius:14px!important}.guide summary{color:#1f6b36!important}
+label{color:#24382c;font-weight:600}
+input,select,textarea{background:#fff;border:1.5px solid #d5dfd2;border-radius:14px;color:#10301c;box-shadow:inset 0 1px 2px rgba(16,48,28,.04)}
+input:focus,select:focus,textarea:focus{border-color:#2a7a3e;outline:3px solid rgba(42,122,62,.22)}
+input[readonly]{background:#f0f5ee}
+input[type=date],input[type=time]{font-size:18px;padding-inline:10px}
+input::placeholder,textarea::placeholder{color:#a3afa0}
+label:not(.chk):has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;font-size:15px}
+label:not(.chk):has(>input[type=checkbox]) input[type=checkbox]{width:24px;height:24px;min-height:0;padding:0;accent-color:#2a7a3e;flex:none}
+button{background:#fff;color:#1f5d31;border:1.5px solid #d5dfd2;border-radius:14px;box-shadow:0 1px 3px rgba(16,48,28,.06)}
+.main{background:linear-gradient(180deg,#2f8a45,#24703a);border-color:#24703a;color:#fff;box-shadow:0 4px 12px rgba(42,122,62,.3)}
+.next{background:linear-gradient(90deg,#256e38,#34a054)!important;border:0!important;border-radius:16px!important;box-shadow:0 5px 14px rgba(42,122,62,.3);color:#fff!important}
+.stats div{background:#fff;border:1px solid #e6ece3;border-radius:16px;box-shadow:0 1px 5px rgba(16,48,28,.06);padding:12px;color:#52635a}
+.stats b{color:#10301c}
+.flag{border-radius:14px}.bar{background:#e3ebe0;height:12px}.bar i,.knob{background:linear-gradient(90deg,#2a7a3e,#58b36a)!important}
+nav{background:#fff!important;border-top:0!important;box-shadow:0 -6px 20px rgba(16,48,28,.1);border-radius:22px 22px 0 0}
+nav button{color:#6a786e!important;background:none!important;border:0!important;box-shadow:none!important;position:relative}
+nav button.on{background:none!important;color:#1f6b36!important;font-weight:800}
+nav button.on::before{content:'';position:absolute;top:-6px;left:22%;right:22%;height:3px;border-radius:3px;background:#2a7a3e}
+.hero{background:linear-gradient(115deg,#b9d7c1 0%,#e3efe4 60%,#f3f4ee 100%)!important;color:#10301c!important;text-align:left!important;display:grid;grid-template-columns:78px 1fr;column-gap:14px;align-items:center;border-radius:22px;padding:22px 18px!important;box-shadow:0 2px 12px rgba(16,48,28,.08)}
+.hero svg{grid-row:1/4;width:74px!important;height:74px!important}
+.hero h1{color:#14391f!important;font-size:27px!important;margin:0}.hero div{color:#3d5a45!important;font-size:14px;letter-spacing:1.5px}.hero small{color:#52635a!important;margin-top:4px!important}
+.tiles .tile{background:#fff!important;color:#10301c!important;border:1px solid #e8eee5!important;box-shadow:0 2px 12px rgba(16,48,28,.07)!important;border-radius:20px}
+.tile b{color:#10301c!important;font-size:18px}.tile span{color:#52635a!important;opacity:1!important}
+.tile::after{color:#2a7a3e!important}
+.tile em{width:50px!important;height:50px!important;border-radius:50%!important;background:#e6f2e4!important;color:#2a7a3e}.tile .ic{width:26px!important;height:26px!important}
+.tile.t2 em{background:#dcf0ee!important;color:#1b7a76}.tile.t3 em{background:#efe5f7!important;color:#6a3d98}.tile.t4 em{background:#fbe8d6!important;color:#c26a10}.tile.t5 em{background:#e0ebf8!important;color:#2a64a8}.tile.t6 em{background:#e6ebef!important;color:#4a5a68}
+.tile.wide{display:grid!important;grid-template-columns:66px 1fr;column-gap:14px;align-items:center;min-height:0}
+.tile.wide em{grid-row:1/4}.tile.wide b{color:#1f5d31!important;font-size:20px}
+.pbar{display:block;height:9px;border-radius:5px;background:#e3ebe0;margin-top:8px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#2a7a3e,#58b36a);border-radius:5px}
+.tile.wide .pbar b{font-size:0;margin:0}
+#t-home{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin-top:0!important}
+#t-home section{background:#fff!important;border:1px solid #e8eee5!important;box-shadow:0 2px 12px rgba(16,48,28,.06)!important}
+section>h2{background:none!important;border-radius:0!important;padding:0!important}
+.hero h1{font-size:25px!important;letter-spacing:1px!important;text-shadow:none!important;line-height:1.15}
+.tile{line-height:1.3!important}.tile b{line-height:1.2!important;margin-top:8px!important}.tile span{line-height:1.35!important;display:block;margin-top:4px}
+.tile.wide b{margin-top:0!important}
+#steps button{box-shadow:none!important;background:none!important;border:0!important;min-height:0!important}
+#steps{margin-top:-14px;border-radius:0 0 18px 18px;position:relative}
+.navrow{display:flex;gap:10px;margin:12px 0;align-items:stretch}.navrow .next{flex:1;width:auto;margin:0;font-size:16px;padding:14px 10px}.navrow .back{flex:0 0 30%;margin:0;font-size:17px;border-radius:16px;min-height:52px}
+:root{--bg:#eef2f4;--card:#fff;--ink:#0e1a2b;--mute:#5a6b7d;--line:#dde4ea;--go:#0f8a5a;--okbg:#e3f5ec;--ok:#0b5c3b;--wbg:#fff4de;--warn:#7a4300;--bbg:#fde8e8;--bad:#7a1212;--page:#eef2f4}
+@media(prefers-color-scheme:dark){:root{--bg:#eef2f4;--card:#fff;--ink:#0e1a2b;--mute:#5a6b7d;--line:#dde4ea;--go:#0f8a5a;--okbg:#e3f5ec;--ok:#0b5c3b;--wbg:#fff4de;--warn:#7a4300;--bbg:#fde8e8;--bad:#7a1212;--page:#eef2f4}}
+html body{background:linear-gradient(180deg,#e4eaee 0%,#edf1f3 38%,#e8edf0 100%) fixed!important;color:#0e1a2b;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:-.005em}
+html body header{background:#0a1429!important;color:#fff!important;border-radius:0!important;padding:14px 16px!important;border-bottom:1px solid rgba(255,255,255,.08)}
+html body header b{color:#fff!important;font-size:21px!important;font-weight:800;letter-spacing:.06em!important}
+html body header small{color:#9db0c6!important;letter-spacing:.14em!important;font-weight:600;text-transform:uppercase;font-size:10.5px!important}
+html body #steps{background:#fff!important;margin-top:0!important;border-radius:0!important;padding:12px 2px 10px!important;box-shadow:0 1px 0 #dfe6ec,0 8px 20px rgba(10,20,41,.06)!important}
+html body #steps button{color:#6b7b8d!important;font-weight:600;letter-spacing:0}
+html body #steps i{background:#f1f4f7!important;color:#6b7b8d!important;border:1.5px solid #d6dee6!important;font-weight:800}
+html body #steps button:not(:last-child)::after{background:#d9e1e8!important;height:2px!important}
+html body #steps button.done i{background:#dcf3e7!important;color:#0b6b43!important;border-color:#8fd0b0!important}
+html body #steps button.done::after{background:#12a06a!important}
+html body #steps button.done{color:#0b6b43!important}
+html body #steps button.on i{background:linear-gradient(135deg,#0f8a5a,#12a06a)!important;color:#fff!important;border-color:#0f8a5a!important;box-shadow:0 0 0 4px rgba(18,160,106,.18),0 4px 10px rgba(15,138,90,.35)!important}
+html body #steps button.on{color:#0a1429!important;font-weight:800}
+html body .banner{background:#fff!important;border:1px solid #e1e7ed!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(10,20,41,.05),0 10px 26px rgba(10,20,41,.07)!important}
+html body .banner b{color:#0a1429!important;font-weight:800;letter-spacing:-.015em}
+html body .banner span{color:#5a6b7d!important}
+html body .banner .ic{background:linear-gradient(135deg,#0f8a5a,#12a06a)!important;color:#fff!important;border-radius:14px!important;box-shadow:0 6px 14px rgba(15,138,90,.3)}
+html body section,html body #t-home section{background:#fff!important;border:1px solid #e1e7ed!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(10,20,41,.05),0 10px 26px rgba(10,20,41,.06)!important}
+html body section>h2{color:#0a1429!important;font-weight:800;letter-spacing:-.015em}
+html body section>h2::before{width:4px!important;height:20px!important;border-radius:2px!important;background:linear-gradient(#12a06a,#0f8a5a)!important}
+html body .guide{background:#f3f8f6!important;border:1px solid #d8e7e1!important;border-radius:12px!important}
+html body .guide summary{color:#0b6b43!important;font-weight:700}
+html body label{color:#223245;font-weight:700;letter-spacing:0}
+html body input,html body select,html body textarea{background:#fbfcfd!important;border:1.5px solid #ccd6df!important;border-radius:12px!important;color:#0a1429;font-weight:700;box-shadow:inset 0 1px 2px rgba(10,20,41,.05)!important}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#0f8a5a!important;background:#fff!important;outline:3px solid rgba(18,160,106,.22)!important}
+html body input[readonly]{background:#eef3f6!important;color:#0a1429}
+html body input::placeholder,html body textarea::placeholder{color:#9aa8b6;font-weight:500}
+html body .ex{color:#94a3b2!important}
+html body button{background:#fff;color:#0b6b43;border:1.5px solid #cfd9e1;border-radius:13px;font-weight:700;box-shadow:0 1px 2px rgba(10,20,41,.06)}
+html body .main{background:linear-gradient(135deg,#12a06a,#0d7f54)!important;color:#fff!important;border:0!important;box-shadow:0 8px 18px rgba(15,138,90,.3),inset 0 1px 0 rgba(255,255,255,.22)!important;font-weight:800}
+html body .next{background:linear-gradient(135deg,#12a06a,#0d7f54)!important;border:0!important;border-radius:14px!important;box-shadow:0 8px 18px rgba(15,138,90,.3),inset 0 1px 0 rgba(255,255,255,.22)!important;font-weight:800;color:#fff!important}
+html body .back{background:#fff!important;color:#0a1429!important;border:1.5px solid #cfd9e1!important}
+html body .stats div{background:#fff;border:1px solid #e1e7ed;border-radius:14px;box-shadow:0 1px 2px rgba(10,20,41,.05);color:#5a6b7d}
+html body .stats b{color:#0a1429;font-weight:800;letter-spacing:-.02em}
+html body .flag{border-radius:12px;border-left:4px solid currentColor}
+html body .bar{background:#e2e8ee;height:10px}html body .bar i,html body .knob{background:linear-gradient(90deg,#0f8a5a,#2fcb8a)!important}
+html body nav{background:#fff!important;border-top:1px solid #e1e7ed!important;box-shadow:0 -10px 28px rgba(10,20,41,.08)!important;border-radius:0!important}
+html body nav button{color:#6b7b8d!important;font-weight:600}
+html body nav button.on{background:#e6f5ee!important;color:#0b6b43!important;border-radius:16px!important;font-weight:800}
+html body nav button.on::before{display:none!important}
+html body .hero{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),linear-gradient(135deg,#0a1429 0%,#0e2a3f 52%,#0c7a52 100%)!important;color:#fff!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;box-shadow:0 14px 34px rgba(10,20,41,.32)!important;padding:24px 20px!important}
+html body .hero h1{color:#fff!important;font-weight:800;font-size:25px!important;letter-spacing:.04em!important}
+html body .hero div{color:#8fe3bd!important;font-weight:700;letter-spacing:.16em!important;font-size:12.5px!important}
+html body .hero small{color:#b9c8d8!important;font-weight:500}
+html body .tiles .tile{background:#fff!important;border:1px solid #e1e7ed!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(10,20,41,.05),0 10px 26px rgba(10,20,41,.07)!important}
+html body .tile b{color:#0a1429!important;font-weight:800;letter-spacing:-.015em}
+html body .tile span{color:#5a6b7d!important}
+html body .tile::after{color:#8a99aa!important}
+html body .tile em{background:linear-gradient(135deg,#12a06a,#0d7f54)!important;color:#fff!important;box-shadow:0 8px 16px rgba(15,138,90,.3)}
+html body .tile.t2 em{background:linear-gradient(135deg,#14b0a6,#0b8a82)!important;box-shadow:0 8px 16px rgba(11,138,130,.3)}
+html body .tile.t3 em{background:linear-gradient(135deg,#a05be6,#7a3fc4)!important;box-shadow:0 8px 16px rgba(122,63,196,.3)}
+html body .tile.t4 em{background:linear-gradient(135deg,#f5a623,#e8870e)!important;box-shadow:0 8px 16px rgba(232,135,14,.32)}
+html body .tile.t5 em{background:linear-gradient(135deg,#3b82f0,#2563d6)!important;box-shadow:0 8px 16px rgba(37,99,214,.3)}
+html body .tile.t6 em{background:linear-gradient(135deg,#1a2a48,#0a1429)!important;box-shadow:0 8px 16px rgba(10,20,41,.35)}
+html body .tile.wide em{background:#dff4e8!important;color:#0b8a58!important;box-shadow:none}
+html body .tile.wide b{color:#0a1429!important}
+html body .pbar{height:9px;border-radius:0;background:#dde4ea;-webkit-mask:repeating-linear-gradient(90deg,#000 0,#000 calc(14.2857% - 3px),transparent calc(14.2857% - 3px),transparent 14.2857%);mask:repeating-linear-gradient(90deg,#000 0,#000 calc(14.2857% - 3px),transparent calc(14.2857% - 3px),transparent 14.2857%)}
+html body .pbar b{border-radius:0;background:linear-gradient(90deg,#0f8a5a,#12a06a)}
+html body .op{border:1px solid #e1e7ed;border-radius:14px;background:#fff}
+html body .cond .rt button.on{background:linear-gradient(135deg,#12a06a,#0d7f54);border-color:#0d7f54}
+html body .photoBtn{background:linear-gradient(135deg,#12a06a,#0d7f54);box-shadow:0 8px 18px rgba(15,138,90,.3)}
+body{background:radial-gradient(900px 500px at 15% -5%,rgba(170,200,178,.45),transparent 60%),linear-gradient(180deg,#e4e9e0 0%,#d5dfd2 55%,#c8d5c5 100%) fixed!important}
+</style>
+<style id="compact">
+/* Compact + crisp: smaller type, tighter spacing, flat fills, 1px hairlines, no blurry shadows */
+html body{font-size:14px!important;line-height:1.35!important;background:#e9eef1!important;letter-spacing:0!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body main{padding:6px 8px 76px!important}
+html body h2{font-size:15px!important;margin:0 0 6px!important}
+html body h3{font-size:13px!important;margin:10px 0 3px!important}
+html body section,html body #t-home section{padding:10px!important;margin:8px 0!important;border-radius:10px!important;border:1px solid #c9d3da!important;box-shadow:none!important}
+html body section>h2{padding:0!important}
+html body section>h2::before{width:3px!important;height:15px!important}
+html body label{font-size:12px!important;margin:6px 0 0!important;font-weight:700!important}
+html body .row>label{font-size:12px!important}
+html body .row{gap:6px!important;margin-top:6px!important}
+html body input,html body select,html body textarea{font-size:15px!important;font-weight:600!important;min-height:38px!important;padding:7px 10px!important;border-radius:8px!important;border:1px solid #b9c5ce!important;box-shadow:none!important}
+html body input[type=date],html body input[type=time]{font-size:14px!important;padding-inline:8px!important}
+html body input::placeholder,html body textarea::placeholder{font-size:12.5px!important}
+html body input:focus,html body select:focus,html body textarea:focus{outline:2px solid rgba(15,138,90,.35)!important;outline-offset:0}
+html body button{font-size:14px!important;min-height:38px!important;padding:7px 10px!important;border-radius:8px!important;border:1px solid #b9c5ce!important;box-shadow:none!important;font-weight:700!important}
+html body .main,html body .next{background:#0f8a5a!important;border:1px solid #0b6b43!important;box-shadow:none!important;color:#fff!important}
+html body .next{min-height:42px!important;font-size:15px!important;border-radius:8px!important;margin:8px 0!important;padding:8px!important}
+html body .navrow{margin:8px 0!important;gap:6px!important}
+html body .navrow .next{font-size:14px!important;padding:8px!important;margin:0!important}
+html body .navrow .back{min-height:42px!important;font-size:14px!important;border-radius:8px!important}
+html body .note{font-size:12px!important;line-height:1.35!important}
+html body .flag{font-size:12.5px!important;padding:6px 8px!important;margin-top:6px!important;border-radius:8px!important;border-left-width:3px!important}
+html body .flag ul{margin:2px 0;padding-left:16px}
+html body .stats{gap:6px!important;margin-top:6px!important}
+html body .stats div{font-size:11px!important;padding:6px 8px!important;border-radius:8px!important;box-shadow:none!important;border:1px solid #d3dce2!important;line-height:1.25!important}
+html body .stats b{font-size:17px!important;font-weight:800!important}
+html body table{font-size:12px!important;margin-top:6px!important}
+html body th,html body td{padding:4px 3px!important}
+html body .bar{height:8px!important;margin-top:8px!important}
+html body .guide{margin:4px 0 6px!important;border-radius:8px!important}
+html body .guide summary{padding:7px 10px!important;font-size:12.5px!important}
+html body .guide summary .ic{width:15px!important;height:15px!important}
+html body .guide ol{font-size:12.5px!important;padding:0 10px 8px 28px!important}
+html body .guide li{margin:3px 0!important}
+html body .ic{width:18px;height:18px;stroke-width:1.8}
+/* header, step bar, nav */
+html body header{padding:7px 12px!important;gap:8px!important;box-shadow:none!important}
+html body header svg{width:28px!important;height:28px!important}
+html body header b{font-size:15px!important;letter-spacing:.04em!important}
+html body header small{font-size:9px!important}
+html body #steps{padding:6px 2px 5px!important;box-shadow:0 1px 0 #d3dce2!important}
+html body #steps button{font-size:9.5px!important;min-height:0!important;padding:0!important;border:0!important}
+html body #steps i{width:22px!important;height:22px!important;font-size:11px!important;margin:0 auto 2px!important;border-width:1px!important;box-shadow:none!important}
+html body #steps button.on i{box-shadow:0 0 0 2px rgba(18,160,106,.25)!important}
+html body #steps button:not(:last-child)::after{top:11px!important;height:2px!important}
+html body nav{padding:3px 4px calc(3px + env(safe-area-inset-bottom))!important;gap:2px!important;box-shadow:0 -1px 0 #d3dce2!important}
+html body nav button{font-size:10.5px!important;min-height:0!important;padding:4px 2px!important;gap:1px!important;border-radius:8px!important;border:0!important}
+html body nav .ic{width:20px!important;height:20px!important}
+/* banners */
+html body .banner{padding:8px 10px!important;margin:8px 0!important;gap:9px!important;border-radius:10px!important;box-shadow:none!important;border:1px solid #c9d3da!important}
+html body .banner b{font-size:16px!important}
+html body .banner span{font-size:12px!important}
+html body .banner .ic{width:18px!important;height:18px!important;padding:6px!important;border-radius:9px!important;box-shadow:none!important}
+/* home */
+html body .hero{padding:12px 12px!important;grid-template-columns:50px 1fr!important;column-gap:10px!important;border-radius:12px!important;box-shadow:none!important}
+html body .hero svg{width:46px!important;height:46px!important;filter:none!important}
+html body .hero h1{font-size:19px!important;letter-spacing:.04em!important}
+html body .hero div{font-size:10.5px!important}
+html body .hero small{font-size:11px!important;margin-top:2px!important}
+html body .tiles{gap:6px!important;margin:8px 0!important}
+html body .tiles .tile{min-height:0!important;padding:8px 22px 8px 9px!important;border-radius:10px!important;box-shadow:none!important;border:1px solid #c9d3da!important}
+html body .tile b{font-size:13.5px!important;margin-top:5px!important}
+html body .tile span{font-size:11px!important;margin-top:2px!important;line-height:1.25!important}
+html body .tile::after{font-size:20px!important;right:8px!important;bottom:6px!important}
+html body .tile em{width:32px!important;height:32px!important;border-radius:50%!important;box-shadow:none!important;border:0!important}
+html body .tile .ic{width:18px!important;height:18px!important}
+html body .tile.wide{grid-template-columns:38px 1fr!important;column-gap:10px!important}
+html body .tile.wide em{width:34px!important;height:34px!important}
+html body .tile.wide b{font-size:14.5px!important;margin-top:0!important}
+html body .pbar{height:6px!important;margin-top:5px!important}
+html body .op{gap:8px!important;padding:6px 8px!important;border-radius:8px!important}
+html body .op .opi{width:38px!important;height:38px!important;padding:4px!important}
+html body .op div{font-size:12px!important}
+html body .op div b{font-size:14px!important}
+html body .op .badge{font-size:11px!important;padding:4px 8px!important;border-radius:6px!important;min-height:0!important}
+html body #t-home section>h2{font-size:15px!important}
+/* walk and water test buttons */
+html body #tap,html body #pump{height:110px!important;font-size:20px!important;margin-top:8px!important}
+html body #phase{height:48px!important;font-size:15px!important;margin-top:6px!important}
+/* checklists, conditions, photos, map */
+html body .chk{font-size:13.5px!important;padding:8px 0!important;gap:9px!important;line-height:1.3!important}
+html body .chk input{width:22px!important;height:22px!important}
+html body label:not(.chk):has(>input[type=checkbox]){font-size:13px!important;gap:8px!important}
+html body label:not(.chk):has(>input[type=checkbox]) input[type=checkbox]{width:20px!important;height:20px!important;min-height:0!important}
+html body .cond .rt{gap:6px!important;margin:0 0 6px 6px!important}
+html body .cond .rt button{font-size:12.5px!important;padding:5px 4px!important;min-height:0!important;border-width:1px!important}
+html body .cond .cx{font-size:12px!important;min-height:0!important;padding:2px 6px!important;border:0!important}
+html body .photoBtn{padding:9px!important;font-size:14px!important;border-radius:8px!important;box-shadow:none!important}
+html body #photos img{width:68px!important;height:68px!important;border-radius:8px!important}
+html body #photos button{width:22px!important;height:22px!important;min-height:0!important;padding:0!important;font-size:11px!important}
+html body #mpC{height:230px!important;border:1px solid #b9c5ce!important;border-radius:8px!important}
+/* calibration sheet */
+html body .sheet{padding:8px!important}
+html body .sheet table{font-size:12px!important}
+html body .sheet th,html body .sheet td{padding:4px!important}
+html body .sheet h2{font-size:13px!important;margin:10px 0 4px!important;padding:4px 8px!important}
+html body .sheet h1{font-size:16px!important}
+</style>
+<style id="bank">
+/* Banking-app type scale: slightly larger, muted small labels, strong figures, roomy tap targets */
+html body{font-size:15.5px!important;line-height:1.4!important;font-variant-numeric:tabular-nums}
+html body main{padding:8px 10px 82px!important}
+html body h2{font-size:17.5px!important;margin:0 0 8px!important;letter-spacing:-.01em!important}
+html body h3{font-size:15px!important;margin:14px 0 5px!important;font-weight:800!important}
+html body section,html body #t-home section{padding:13px!important}
+html body label,html body .row>label{font-size:13.5px!important;font-weight:600!important;color:#5a6b7d!important;margin:8px 0 0!important}
+html body .row{gap:8px!important;margin-top:8px!important}
+html body input,html body select,html body textarea{font-size:17.5px!important;font-weight:600!important;min-height:46px!important;padding:9px 12px!important;border-radius:10px!important;color:#0a1429!important}
+html body input[type=date],html body input[type=time]{font-size:16px!important}
+html body input::placeholder,html body textarea::placeholder{font-size:14.5px!important;font-weight:400!important}
+html body button{font-size:15.5px!important;min-height:46px!important;padding:9px 12px!important;border-radius:10px!important}
+html body .next{font-size:17px!important;min-height:50px!important;border-radius:10px!important}
+html body .navrow .next{font-size:16px!important}
+html body .navrow .back{font-size:16px!important;min-height:50px!important}
+html body .note{font-size:13.5px!important;line-height:1.4!important;color:#5a6b7d!important;font-weight:500!important}
+html body .flag{font-size:14.5px!important;padding:9px 11px!important;line-height:1.4!important}
+html body .stats div{font-size:12.5px!important;padding:8px 10px!important;color:#5a6b7d!important}
+html body .stats b{font-size:21px!important;letter-spacing:-.02em!important}
+html body table{font-size:13.5px!important}
+html body th,html body td{padding:6px 4px!important}
+html body .guide summary{font-size:14px!important;padding:9px 11px!important}
+html body .guide ol{font-size:14px!important}
+html body .guide summary .ic{width:17px!important;height:17px!important}
+html body header b{font-size:17px!important}
+html body header small{font-size:10px!important}
+html body #steps button{font-size:10.5px!important}
+html body #steps i{width:24px!important;height:24px!important;font-size:12px!important}
+html body #steps button:not(:last-child)::after{top:12px!important}
+html body nav button{font-size:11.5px!important}
+html body nav .ic{width:22px!important;height:22px!important}
+html body .banner b{font-size:18px!important}
+html body .banner span{font-size:13.5px!important}
+html body .hero h1{font-size:21px!important}
+html body .hero div{font-size:11.5px!important}
+html body .hero small{font-size:12.5px!important}
+html body .tile b{font-size:15.5px!important}
+html body .tile span{font-size:12.5px!important}
+html body .tile.wide b{font-size:16px!important}
+html body .op div{font-size:13.5px!important}
+html body .op div b{font-size:16px!important}
+html body .op .badge{font-size:12.5px!important}
+html body #t-home section>h2{font-size:17.5px!important}
+html body .chk{font-size:15.5px!important;padding:10px 0!important}
+html body label:not(.chk):has(>input[type=checkbox]){font-size:14.5px!important;color:#0a1429!important}
+html body .cond .rt button{font-size:14px!important;min-height:40px!important}
+html body .cond .cx{font-size:13px!important}
+html body .photoBtn{font-size:15.5px!important;padding:12px!important}
+html body #tap,html body #pump{font-size:22px!important}
+html body #phase{font-size:16.5px!important}
+#compDesc.flag{font-size:15px!important;line-height:1.45!important}
+</style>
+<style id="hd">
+/* heading style taken from the Home hero: white heavy spaced capitals on navy to green, mint subtitle */
+html body .banner{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),linear-gradient(135deg,#0a1429 0%,#0e2a3f 52%,#0c7a52 100%)!important;border:1px solid rgba(255,255,255,.08)!important;color:#fff!important}
+html body .banner b{color:#fff!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase;font-size:17px!important;line-height:1.2}
+html body .banner span{color:#8fe3bd!important;font-weight:600!important;letter-spacing:.02em!important}
+html body .banner .ic{background:rgba(255,255,255,.14)!important;color:#8fe3bd!important;box-shadow:none!important}
+html body section>h2,html body #t-home section>h2{color:#0a1429!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase;font-size:15px!important}
+html body section>h2::before{background:#12a06a!important}
+
+/* Header and logo styled after the reference: deep green, white title, bright subtitle, larger logo with swoosh */
+html body header#hdr{background:linear-gradient(135deg,#051a10 0%,#0b3322 55%,#145030 100%)!important;color:#fff!important;padding:12px 14px!important;gap:12px!important;border-bottom:1px solid rgba(123,224,74,.28)!important;box-shadow:0 4px 14px rgba(5,26,16,.35)!important}
+html body header#hdr svg{width:52px!important;height:46px!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))!important;flex:none}
+html body header#hdr b{color:#fff!important;font-size:20px!important;font-weight:800!important;letter-spacing:.02em!important;line-height:1.15!important;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+/* Saved calibrations and current operation: compact cards, one row of actions */
+html body .svc{border:1px solid #dde4ea;background:#f8fafb;border-radius:12px;padding:10px 11px 11px;margin-top:9px}
+html body .svh{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+html body .svh b{font-size:15px!important;font-weight:700!important;line-height:1.3;color:#0a1429}
+html body .svr{font-size:13px;font-weight:700;color:#0b6b43;background:#e3f5ec;border-radius:8px;padding:2px 9px}
+html body .svc .row{gap:7px!important;margin-top:9px!important}
+html body .svc .row button{font-size:14px!important;min-height:40px!important;padding:6px 4px!important;border-radius:9px!important;white-space:nowrap}
+html body .svc .row button.main{flex:1.5}
+html body .op{padding:10px 12px!important;gap:12px!important}
+html body .op .opi{width:46px!important;height:46px!important}
+html body .op div{font-size:14px!important;line-height:1.5!important}
+html body .op div b{font-size:16px!important;line-height:1.3!important}
+html body .hero svg,html body .hero h1,html body .hero div{display:none!important}
+html body .hero{display:block!important;padding:11px 14px!important;text-align:center!important}
+html body .hero small{font-size:14px!important;font-weight:600!important;margin:0!important;color:#e4f2e8!important}
+html body header#hdr small{color:#d4ead9!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:.03em!important;text-transform:none!important;display:block;margin-top:2px}
+</style>
+<style id="premium">
+/* Premium banking theme: deep navy, emerald and gold. Bolder type, high contrast, clear navigation */
+html body{font-family:Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;background:#edf1f6!important;color:#0b1f3a!important;font-weight:500!important}
+html body header#hdr{background:linear-gradient(135deg,#06132a 0%,#0b2748 60%,#123a66 100%)!important;border-bottom:3px solid #d4a64a!important;box-shadow:0 6px 18px rgba(6,19,42,.35)!important}
+html body header#hdr b{color:#fff!important;font-size:21px!important;font-weight:800!important;letter-spacing:.04em!important}
+html body header#hdr b{font-size:25px!important;font-weight:800!important;letter-spacing:.07em!important;line-height:1.1!important;text-transform:uppercase!important;text-shadow:none!important;color:#fff!important}
+html body header#hdr small{color:#f0c869!important;font-size:12.5px!important;font-weight:800!important;letter-spacing:.2em!important;text-transform:uppercase!important;margin-top:4px!important;text-shadow:none!important}
+html body header#hdr svg{width:58px!important;height:52px!important}
+html body .hero small{font-size:14px!important;font-weight:700!important;letter-spacing:.05em!important}
+/* crisp rendering: no shadows on text, sharp antialiasing, firmer weights */
+html body,html body *{text-shadow:none!important;-webkit-font-smoothing:antialiased!important;-moz-osx-font-smoothing:grayscale!important;text-rendering:optimizeLegibility!important}
+html body h2,html body .banner b,html body .tile b{font-weight:800!important;letter-spacing:.005em!important}
+html body .banner b{letter-spacing:.03em!important}
+html body .note,html body .tile span{font-weight:500!important}
+/* Badge: navy to emerald diagonal-striped gradient, white heavy title, mint spaced subtitle */
+html body header#hdr{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),linear-gradient(135deg,#0a1429 0%,#0e2a3f 52%,#0c7a52 100%)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;box-shadow:0 6px 18px rgba(10,20,41,.35)!important}
+html body header#hdr b{color:#fff!important;font-weight:800!important;letter-spacing:.04em!important;font-size:25px!important}
+html body header#hdr small{color:#8fe3bd!important;font-weight:700!important;letter-spacing:.16em!important;font-size:12.5px!important}
+html body header#hdr svg path:nth-of-type(1){fill:#8fe3bd!important}
+html body header#hdr svg path:nth-of-type(2){fill:#d6f5e4!important;opacity:.9!important}
+html body .hero{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px),linear-gradient(135deg,#0a1429 0%,#0e2a3f 52%,#0c7a52 100%)!important}
+html body .hero small{color:#b9c8d8!important;font-weight:600!important;letter-spacing:.03em!important}
+html body header#hdr svg path:nth-of-type(1){fill:#d4a64a!important}
+html body header#hdr svg path:nth-of-type(2){fill:#f0c869!important;opacity:1!important}
+html body #steps{background:#fff!important;box-shadow:0 2px 0 #dbe3ec,0 8px 18px rgba(11,31,58,.08)!important}
+html body #steps button{color:#5a6b80!important;font-weight:700!important}
+html body #steps i{background:#eef2f7!important;color:#5a6b80!important;border:1.5px solid #c9d4e0!important}
+html body #steps button.done i{background:#0a7a52!important;color:#fff!important;border-color:#0a7a52!important}
+html body #steps button.done::after{background:#0a7a52!important}
+html body #steps button.done{color:#0a7a52!important}
+html body #steps button.on i{background:#0b1f3a!important;color:#f0c869!important;border-color:#d4a64a!important;box-shadow:0 0 0 3px rgba(212,166,74,.32)!important}
+html body #steps button.on{color:#0b1f3a!important;font-weight:800!important}
+html body .banner{background:linear-gradient(135deg,#0b1f3a 0%,#143b66 100%)!important;border:0!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(11,31,58,.28)!important;padding:12px 14px!important}
+html body .banner b{color:#fff!important;font-size:19px!important;font-weight:800!important}
+html body .banner span{color:#b9c9dd!important;font-size:13.5px!important}
+html body .banner .ic{background:linear-gradient(135deg,#f0c869,#d4a64a)!important;color:#0b1f3a!important;box-shadow:none!important}
+html body section,html body #t-home section{border:1px solid #d9e2ec!important;border-radius:16px!important;box-shadow:0 2px 10px rgba(11,31,58,.08)!important}
+html body section>h2,html body #t-home section>h2{color:#0b1f3a!important;font-size:19px!important;font-weight:800!important}
+html body section>h2::before{width:5px!important;height:22px!important;background:linear-gradient(#f0c869,#d4a64a)!important;border-radius:3px!important}
+html body h3{color:#0b1f3a!important;font-size:15.5px!important;font-weight:800!important}
+html body label,html body .row>label{color:#44566d!important;font-weight:700!important}
+html body input,html body select,html body textarea{background:#fff!important;border:1.5px solid #c3cfdc!important;color:#0b1f3a!important;font-weight:700!important;border-radius:11px!important}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#0a7a52!important;outline:3px solid rgba(10,122,82,.2)!important}
+html body input[readonly]{background:#eef2f7!important}
+html body input[type=checkbox]{accent-color:#0a7a52}
+html body button{color:#0b1f3a!important;background:#fff!important;border:1.5px solid #c3cfdc!important;font-weight:800!important;border-radius:11px!important}
+html body .main,html body .next{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important;border:0!important;box-shadow:0 6px 14px rgba(10,122,82,.32)!important;font-weight:800!important;border-radius:12px!important}
+html body .next{font-size:17px!important;min-height:52px!important}
+html body .back{background:#fff!important;color:#0b1f3a!important;border:1.5px solid #c3cfdc!important;box-shadow:none!important}
+html body .guide{background:#f1f5fa!important;border:1px solid #d5dfeb!important}
+html body .guide summary{color:#0a7a52!important;font-weight:800!important}
+html body .stats div{background:#fff!important;border:1px solid #d9e2ec!important;color:#4a5b70!important;font-weight:600!important}
+html body .stats b{color:#0b1f3a!important;font-size:22px!important;font-weight:800!important}
+html body .note{color:#4a5b70!important}
+html body .flag{font-weight:600!important}
+html body .bar{background:#dde5ee!important}
+html body .bar i,html body .knob{background:linear-gradient(90deg,#0a7a52,#d4a64a)!important}
+html body table th{color:#4a5b70!important}
+html body td{color:#0b1f3a!important}
+html body nav{background:#fff!important;border-top:1px solid #d9e2ec!important;box-shadow:0 -8px 24px rgba(11,31,58,.1)!important}
+html body nav button{color:#5a6b80!important;font-weight:700!important;background:none!important;border:0!important;box-shadow:none!important}
+html body nav button.on{background:#eef3f9!important;color:#0b1f3a!important;font-weight:800!important;border-radius:12px!important}
+html body nav button.on .ic{stroke:#0a7a52}
+html body nav button.on::before{display:block!important;content:'';position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:#d4a64a}
+html body .hero{background:linear-gradient(135deg,#0b1f3a,#143b66)!important;border:0!important;border-radius:14px!important;box-shadow:0 8px 20px rgba(11,31,58,.28)!important}
+html body .hero small{color:#f0c869!important;font-weight:800!important;letter-spacing:.06em!important}
+html body .tiles .tile{border:1px solid #d9e2ec!important;box-shadow:0 2px 10px rgba(11,31,58,.08)!important;border-radius:16px!important}
+html body .tile b{color:#0b1f3a!important;font-size:16.5px!important;font-weight:800!important}
+html body .tile span{color:#4a5b70!important}
+html body .tile::after{color:#d4a64a!important}
+html body .tile.t1 em{background:linear-gradient(135deg,#12a06a,#0a7a52)!important}
+html body .tile.t2 em{background:linear-gradient(135deg,#2a7be0,#154a96)!important}
+html body .tile.t3 em{background:linear-gradient(135deg,#1f4577,#0b1f3a)!important}
+html body .tile.t4 em{background:linear-gradient(135deg,#e8bd5a,#b8862b)!important}
+html body .tile.t5 em{background:linear-gradient(135deg,#14aeb4,#0c7479)!important}
+html body .tile.t6 em{background:linear-gradient(135deg,#566a85,#2c3e57)!important}
+html body .tile.wide b{color:#0b1f3a!important}
+html body .tile.wide em{background:#e3f5ec!important;color:#0a7a52!important}
+html body .pbar b,html body #preBar{background:linear-gradient(90deg,#0a7a52,#d4a64a)!important}
+html body .op{border:1px solid #d9e2ec!important}
+html body .op div b{color:#0b1f3a!important}
+html body .op .badge{background:linear-gradient(135deg,#12a06a,#0a7a52)!important}
+html body .svc{border-color:#d9e2ec!important;background:#f6f9fc!important}
+html body .svh b{color:#0b1f3a!important}
+html body .svr{background:#fbf0d3!important;color:#7a5408!important}
+html body .cond .rt button.on{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important;border-color:#0a7a52!important}
+html body .photoBtn{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important}
+html body input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;min-height:44px!important;padding:0!important;margin:4px 0 8px!important;border:0!important;box-shadow:none!important;background:transparent!important;--tc:#0a7a52;touch-action:pan-y}
+html body input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--trk,#c3cfdc)}
+html body input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--tc);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);margin-top:-13px}
+html body input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:var(--trk,#c3cfdc)}
+html body input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--tc);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+html body input[type=range]:disabled{opacity:.45}
+html body label .rd{display:block;font-size:17px!important;font-weight:800!important;color:#0b1f3a!important;margin-bottom:2px}
+.tl{position:relative;height:26px;border-radius:8px;background:#dfe6ee;overflow:hidden;margin:8px 0 0}.tlw{position:absolute;left:0;top:0;bottom:0;background:#2a9d57}.tl i{position:absolute;top:0;bottom:0}.tlh{position:relative;height:18px;font-size:11px;color:#4a5b70;margin-bottom:4px}.tlh span{position:absolute;transform:translateX(-50%);top:2px}
+</style>
+</style>
+<script>
+const SRC0='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id),KEY='psc-infield-v1';
+let S={f:{},walks:[],waters:[],chems:[]},T=null,C=null,actx;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S=Object.assign(S,o)}catch(e){}
+let HOLD=false;const keep=()=>{if(HOLD)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const raw=id=>{const e=$(id);const v=e?parseFloat(e.value):NaN;return isFinite(v)?v:null};
+const num=id=>{const v=raw(id);return v>0?v:0};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const f=(v,d=1)=>isFinite(v)&&v>0?v.toFixed(d):'–';
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=()=>$('method').value==='strip',uname=()=>$('method').value==='cone'?'tree':'spot';
+const theo=()=>num('rowsp')&&num('treesp')?10000/(num('rowsp')*num('treesp')):0,cnted=()=>num('cnt')&&num('carea')?num('cnt')/num('carea'):0;
+const dens=()=>num('dens')||cnted()||theo();
+function densInfo(){const c=cnted(),t=theo(),u=uname();if(!dens())return'';
+ let h=`Using ${f(dens(),0)} ${u}s per hectare (${num('dens')?'your override':c?'counted':'from spacing'}).`;
+ if(c)h+=` Counted ${f(c,0)}/ha.`;if(t)h+=` Spacing gives ${f(t,0)}/ha.`;
+ if(c&&t){const p=(c-t)/t*100;if(Math.abs(p)>10)h+=`</div><div class="flag">Counted and spacing differ by ${p>0?'+':''}${p.toFixed(0)}%. Supervisor to check for missing or dead trees, roads or unplanted areas. The counted figure is used.`}
+ return h}
+const solid=u=>u==='kg'||u==='g';
+/* sound: the same two tones are used for taps in the walk and for beeps in the water test */
+const DOWN=500,UP=900;
+function tone(fr,d=.14){if(!$('buzz').checked)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=fr;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function cue(up){tone(up?UP:DOWN);try{$('buzz').checked&&navigator.vibrate&&navigator.vibrate(up?25:50)}catch(e){}}
+function bar(up,dur){document.querySelectorAll('.knob').forEach(k=>{k.style.transition=`width ${dur}s linear`;k.style.width=up?'100%':'0'})}
+const band=(m,e)=>{if(!m||!e)return null;const p=(m-e)/e*100;return{p,st:Math.abs(p)<=10?'ok':Math.abs(p)<=25?'adj':'far'}};
+/* walk timer and pump taps */
+const intervals=t=>t.slice(1).map((v,i)=>v-t[i]);
+function live(){const now=T?(T.end??performance.now()):0,sec=T?(now-T.t0)/1000:0,i=T?avg(intervals(T.taps))/1000:0;
+ $('el').textContent=sec.toFixed(1)+' s';$('st').textContent=T?T.taps.length:0;$('iv').textContent=i?i.toFixed(2)+' s':'–';$('spm').textContent=f(60/i)}
+function tapLabel(){const up=T&&!T.end&&T.next==='up';$('tap').textContent=up?'Tap: handle UP':'Tap: handle DOWN';$('tap').classList.toggle('up',!!up)}
+function phaseLabel(){const on=T&&T.spraying;$('phase').textContent=on?'SPRAYING: tap when this one is done':'WALKING: tap to start spraying';$('phase').classList.toggle('main',!!on)}
+setInterval(()=>{if(!T||T.end)return;live();if(!strip()||!$('pace').checked)return;
+ const sec=(performance.now()-T.t0)/1000,v=raw('expw')||1,at=Math.min(sec*v,num('dist'));$('paceNow').className='flag';$('paceNow').hidden=false;
+ $('paceNow').textContent=`Operator should be at ${at.toFixed(0)} m of ${num('dist')} m`;
+ const mark=Math.floor(at/10);if(mark>T.mark){T.mark=mark;tone(1500,.06);setTimeout(()=>tone(1500,.06),130)}},100);
+$('start').onclick=()=>{if(T)return;T={t0:performance.now(),taps:[],tops:[],ups:[],downs:[],next:'down',mark:0,spray:0,sprays:0,spraying:false};
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}phaseLabel();tapLabel();live()};
+$('tap').onpointerdown=()=>{if(!T||T.end)return;const t=performance.now(),b=T.taps[T.taps.length-1],u=T.tops[T.tops.length-1];
+ if(T.next==='down'){if(u)T.downs.push(t-u);T.taps.push(t);T.next='up';cue(false);bar(true,T.ups.length?avg(T.ups)/1000:.5)}
+ else{T.ups.push(t-b);T.tops.push(t);T.next='down';cue(true);bar(false,T.downs.length?avg(T.downs)/1000:.5)}
+ tapLabel();live()};
+$('phase').onclick=()=>{if(!T||T.end)return;const t=performance.now();if(T.spraying){T.spray+=t-T.since;T.sprays++}else T.since=t;T.spraying=!T.spraying;tone(700,.08);phaseLabel()};
+$('stop').onclick=()=>{if(!T||T.end)return;T.end=performance.now();if(T.spraying){T.spray+=T.end-T.since;T.sprays++;T.spraying=false}phaseLabel();tapLabel();live();
+ if(strip()){const sec=(T.end-T.t0)/1000,sp=num('dist')/sec,v=raw('expw')||1,b=band(sp,v);
+  $('paceNow').hidden=false;$('paceNow').className='flag '+(b.st==='ok'?'ok':b.st==='far'?'bad':'');
+  $('paceNow').textContent=b.st==='ok'?`Pace ${sp.toFixed(2)} m/s is on the ${v} m/s guide.`:`Walking too ${sp>v?'fast':'slow'}: ${sp.toFixed(2)} m/s against ${v} m/s. Aim for ${(num('dist')/v).toFixed(0)} s over ${num('dist')} m.`}};
+$('reset').onclick=()=>{T=null;$('paceNow').hidden=true;tapLabel();phaseLabel();live()};
+function msg(id,m){renderAll();$(id).insertAdjacentHTML('afterbegin','<div class="flag">'+m+'</div>')}
+$('save').onclick=()=>{if(!T||!T.end){msg('walks','Start and stop the timer before saving.');return}
+ if(S.walks.length>=3){msg('walks','Three walks are saved. Remove one first.');return}
+ if(!strip()&&!T.sprays){msg('walks','Use the lower button to mark each spray, then save.');return}
+ const sec=(T.end-T.t0)/1000,iv=intervals(T.taps);
+ S.walks.push({sec,strokes:T.taps.length,interval:avg(iv)/1000,spray:T.spray/1000,sprays:T.sprays,up:avg(T.ups)/1000,down:avg(T.downs)/1000});
+ T=null;$('paceNow').hidden=true;tapLabel();phaseLabel();live();keep();renderAll()};
+function W(){const w=S.walks,iv=w.filter(x=>x.interval>0),sprays=w.reduce((a,x)=>a+x.sprays,0);
+ return{up:avg(w.map(x=>x.up).filter(v=>v>0)),down:avg(w.map(x=>x.down).filter(v=>v>0)),sec:avg(w.map(x=>x.sec)),interval:avg(iv.map(x=>x.interval)),
+  spray:sprays?w.reduce((a,x)=>a+x.spray,0)/sprays:0,walk:sprays?w.reduce((a,x)=>a+x.sec-x.spray,0)/sprays:0}}
+const collectSecs=()=>strip()?W().sec:W().spray*num('n');
+/* water collection with beeps that copy the walk rhythm */
+function stopC(){if(C){C.t.forEach(clearTimeout);clearInterval(C.id);C=null;bar(false,0)}$('pump').textContent='Start collection'}
+$('pump').onclick=()=>{if(C){stopC();return}const dur=collectSecs(),w=W(),iv=w.interval;
+ if(!dur){msg('waters','Save a walk first.');return}
+ const upT=iv&&w.up&&w.down?iv*w.up/(w.up+w.down):iv/2;C={t:[]};
+ [0,1,2].forEach(i=>C.t.push(setTimeout(()=>{tone(700,.08);$('pump').innerHTML='Pump to full pressure<br>Start in '+(3-i)},i*1000)));
+ C.t.push(setTimeout(()=>{const t0=performance.now();let last='',count=0;
+  C.id=setInterval(()=>{const s=(performance.now()-t0)/1000;
+   if(s>=dur){stopC();tone(300,.2);setTimeout(()=>tone(300,.2),250);$('pump').textContent='STOP SPRAYING. Done';$('ws').value=count||'';return}
+   let say='Spray';
+   if(iv){const atUp=s%iv>=upT,key=Math.floor(s/iv)+(atUp?'u':'d');say=atUp?'Handle UP':'Handle DOWN';
+    if(key!==last){last=key;if(!atUp)count++;cue(atUp);bar(!atUp,atUp?iv-upT:upT)}}
+   $('pump').innerHTML=say+'<br>'+(dur-s).toFixed(1)+' s left'},30)},3000))};
+$('addw').onclick=()=>{const l=num('ml');if(!l){msg('waters','Enter the water collected in Litres.');return}
+ if(S.waters.length>=3){msg('waters','Three trials are saved. Remove one first.');return}
+ S.waters.push({ml:l*1000,strokes:num('ws'),sec:collectSecs(),n:strip()?0:num('n')});$('ml').value=$('ws').value='';keep();renderAll()};
+/* calculations */
+function results(){const w=W(),ml=avg(S.waters.map(x=>x.ml)),cap=num('cap'),r={};
+ if(strip()){r.area=num('dist')*num('width');r.rate=ml&&r.area?ml/1000/r.area*10000:0;r.speed=w.sec?num('dist')/w.sec:0}
+ else{r.perUnit=avg(S.waters.filter(x=>x.n).map(x=>x.ml/x.n));r.rate=r.perUnit*dens()/1000;r.perSack=r.perUnit?cap*1000/r.perUnit:0;r.speed=w.walk&&num('treesp')?num('treesp')/w.walk:0}
+ r.sacks=cap?r.rate/cap:0;const st=S.waters.filter(x=>x.strokes);r.perStroke=avg(st.map(x=>x.ml/x.strokes));
+ r.perMin=avg(S.waters.filter(x=>x.sec).map(x=>x.ml/1000/x.sec*60));return r}
+function fc(){const r=results(),w=W(),cap=num('cap');if(!r.rate||!cap)return null;let work;
+ if(strip()){if(!r.speed||!num('width'))return null;work=(cap/r.rate*10000)/(r.speed*num('width'))}
+ else{if(!r.perSack||!(w.spray+w.walk))return null;work=r.perSack*(w.spray+w.walk)}
+ const cycle=work+num('refill')*60,hrs=num('hrs'),al=1-(num('allow')||0)/100,sT=hrs?hrs*3600/cycle:0,sR=sT*al,sHa=r.sacks;
+ return{work,cycle,sacksDayT:sT,sacksDay:sR,haDayT:sT/sHa,haDay:sR/sHa,unitsDay:strip()?0:sR*r.perSack}}
+const UNITS=[['L','L per ha'],['mL','mL per ha'],['kg','kg per ha'],['g','g per ha'],['pct','% of spray water']];
+const opt=(l,s)=>l.map(([v,t])=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`).join('');
+const qty=(v,u)=>{const s=solid(u);return v>=1000?(v/1000).toFixed(2)+(s?' kg':' L'):v.toFixed(v<10?1:0)+(s?' g':' mL')};
+function mix(area){const cap=num('cap'),cal=results().rate,out=[];
+ ['1'].forEach(p=>{const list=S.chems.filter(c=>parseFloat(c.dose)>0);if(!list.length)return;
+  const rate=cal,water=rate*area,full=cap?Math.floor(water/cap+1e-9):0,part=water-full*cap;
+  out.push({pass:p,rate,water,full,part,products:list.map(c=>{const d=parseFloat(c.dose),b=c.unit==='L'||c.unit==='kg'?1000:1,perHa=c.unit==='pct'?d/100*rate*1000:d*b;
+   return{name:c.name||'Unnamed',unit:c.unit,rate,perHa,perSack:rate?perHa*cap/rate:0,perPart:rate?perHa*part/rate:0,total:perHa*area}})})});return out}
+const prods=area=>mix(area).flatMap(m=>m.products);
+function chemRows(){if(!S.chems.length)S.chems.push({name:'',dose:'',unit:'L',pass:'1'});
+ $('chems').innerHTML=S.chems.map((c,i)=>`<div data-c="${i}" style="border-top:1px solid var(--line);margin-top:10px"><label>Herbicide ${i+1} name<input data-p="name" value="${esc(c.name)}"></label>
+ <div class="row"><label>Dose<input data-p="dose" type="number" inputmode="decimal" value="${esc(c.dose)}"></label><label>Unit<select data-p="unit">${opt(UNITS,c.unit)}</select></label></div>
+ <div class="row"><button data-del="${i}">Remove</button></div></div>`).join('');chemInputs()}
+function chemInputs(){const list=prods(1);['achems|ac|a_'].forEach(s=>{const[box,pre]=s.split('|');
+ $(box).innerHTML=list.map((p,i)=>`<label>Actual ${esc(p.name)} used (${solid(p.unit)?'g':'mL'})<input id="${pre}${i}" type="number" inputmode="decimal" data-sv value="${esc(S.f[pre+i]??'')}"></label>`).join('')})}
+/* tables */
+function row(l,p,a,u,d=1){if(!(p>0)||a==null||!isFinite(a))return{l,p,a:null,u,d};const pct=(a-p)/p*100;return{l,p,a,u,d,pct,st:Math.abs(pct)<=10?'OK':'NOT OK'}}
+const tbl=rows=>'<table><tr><th></th><th>Planned</th><th>Actual</th><th>Variance</th></tr>'+rows.map(r=>`<tr><td>${r.l}</td><td>${f(r.p,r.d)}${r.u}</td><td>${r.a==null?'–':f(r.a,r.d)+r.u}</td><td>${r.pct==null?'–':(r.pct>0?'+':'')+r.pct.toFixed(0)+'%<br><span class="st '+(r.st==='NOT OK'?'bd':'gd')+'">'+r.st+'</span>'}</td></tr>`).join('')+'</table>';
+const stat=(l,v)=>`<div>${l}<b>${v}</b></div>`;
+const flag=(c,t)=>`<div class="flag ${c}">${t}</div>`;
+function spread(a,label){if(a.length<2)return'';const m=avg(a),d=Math.max(...a.map(v=>Math.abs(v-m)))/m*100;return d>10?flag('',`${label} differ by up to ${d.toFixed(0)}% from the average. Supervisor to check or repeat.`):''}
+const list=(key,text)=>S[key].map((x,i)=>`<div class="row"><span style="flex:4">${key==='walks'?'Walk':'Water'} ${i+1}: ${text(x)}</span><button data-k="${key}" data-i="${i}" aria-label="Remove">✕</button></div>`).join('');
+const totals=(a,t,m,u,d)=>a.length?`<div class="stats">${stat(t,(avg(a)*a.length).toFixed(d)+' '+u)}${stat(m,avg(a).toFixed(d)+' '+u)}</div>`:'';
+function checks(){const w=W(),r=results(),o=[],ew=raw('expw')||1,ep=raw('expp'),u=uname();
+ if(r.speed){const b=band(r.speed,ew),fast=r.speed>ew;
+  const fix=strip()?`Walk ${num('dist')} m in about ${(num('dist')/ew).toFixed(0)} s.`:`Take about ${(num('treesp')/ew).toFixed(1)} s between ${u}s.`;
+  o.push(b.st==='ok'?flag('ok',`Walking speed ${r.speed.toFixed(2)} m/s is on the ${ew} m/s guide.`):flag(b.st==='far'?'bad':'',`Walking too ${fast?'fast':'slow'}: ${r.speed.toFixed(2)} m/s against ${ew} m/s (${b.p>0?'+':''}${b.p.toFixed(0)}%). ${fast?'Slow down.':'Speed up.'} ${fix} ${fast?'Walking faster puts less water on each hectare.':'Walking slower puts more water on each hectare.'}${b.st==='far'?' Repeat the walk.':''}`))}
+ else if(!strip()&&w.walk)o.push(flag('','Enter the spacing in the row in Setup to check walking speed.'));
+ if(w.interval){const pm=60/w.interval;if(ep){const b=band(pm,ep),fast=pm>ep;
+  o.push(b.st==='ok'?flag('ok',`Pumping ${pm.toFixed(0)} per minute is on the expected ${ep}.`):flag(b.st==='far'?'bad':'',`Pumping too ${fast?'fast':'slow'}: ${pm.toFixed(0)} per minute against ${ep} (${b.p>0?'+':''}${b.p.toFixed(0)}%). ${fast?'Pump slower':'Pump faster'}: one pumping action every ${(60/ep).toFixed(1)} s. Repeat the walk and the water test after changing.`))}
+  else o.push(flag('',`Pumping ${pm.toFixed(0)} per minute. Enter the expected rate in Setup to compare.`))}
+ return o.join('')}
+function rateCheck(r){const lo=raw('tmin'),hi=raw('tmax'),w=W();if(!r.rate||!lo||!hi)return'';
+ if(r.rate>=lo&&r.rate<=hi)return flag('ok',`Does the calibrated rate fall within ${lo} to ${hi} L/ha? YES`);
+ const mid=(lo+hi)/2,fix=strip()?`Walk ${num('dist')} m in about ${(w.sec*mid/r.rate).toFixed(0)} s (now ${w.sec.toFixed(0)} s).`:`Spray about ${(w.spray*mid/r.rate).toFixed(1)} s on each ${uname()} (now ${w.spray.toFixed(1)} s).`;
+ return flag('bad',`Does the calibrated rate fall within ${lo} to ${hi} L/ha? NO. ${r.rate>hi?'Too much water.':'Too little water.'} ${fix} Keep the same nozzle and pumping, use a fresh form and repeat. Do not change the product dose.`)}
+const speedLine=x=>strip()?`, ${(num('dist')/x.sec).toFixed(2)} m/s`:'';
+function renderCal(){$('dist').value=(num('leg1')+num('leg2'))||'';const s=strip(),w=W(),u=uname();
+ document.querySelectorAll('.strip').forEach(e=>e.hidden=!s);document.querySelectorAll('.unit').forEach(e=>e.hidden=s);document.querySelectorAll('.U').forEach(e=>e.textContent=u[0].toUpperCase()+u.slice(1)+'s');
+ $('densNote').innerHTML=densInfo();
+ $('how1').textContent=s?'Walk the going distance, turn safely without stopping, then walk back. Spray water at normal working pace. Tap when the handle is DOWN, tap again when it is UP.':`Treat the test ${u}s as normal. Use the lower button to mark when each spray starts and ends, and the big button when the handle is DOWN and again when it is UP.`;
+ $('how2').textContent=(s?'Stand still and spray into a jug for the average walking time':`Spray into a jug for the average spray time × ${num('n')} ${u}s`)+(collectSecs()?` (${collectSecs().toFixed(1)} s). `:'. ')+(w.interval?`Pump on each beep: low beep handle DOWN, high beep handle UP. One pumping action every ${w.interval.toFixed(2)} s.`:'');
+ $('walks').innerHTML=list('walks',x=>`${x.sec.toFixed(1)} s, ${x.strokes} pumps${speedLine(x)}`)+totals(S.walks.map(x=>x.sec),'Total Time','Average Walking Time','s',1)+spread(S.walks.map(x=>x.sec/(s?1:x.sprays||1)),'Walk times')+spread(S.walks.map(x=>x.interval).filter(Boolean),'Pump intervals');
+ $('waters').innerHTML=list('waters',x=>`${(x.ml/1000).toFixed(2)} L${x.strokes?`, ${x.strokes} pumps`:''}`)+totals(S.waters.map(x=>x.ml/1000),'Total Water Collected','Average Water Collected','L',2)+spread(S.waters.map(x=>x.ml/(x.n||1)),'Water amounts');
+ const r=results();let h=stat('Water used per ha (Application Rate)',f(r.rate,0)+' L')+stat('Number of knapsacks per hectare',f(r.sacks,2));
+ if(s)h+=stat('Sample Area',f(r.area,0)+' m²')+stat('Walking speed',f(r.speed,2)+' m/s')+stat('Metres per minute',f(r.speed*60))+stat('Kilometres per hour',f(r.speed*3.6,2));
+ else h+=stat('Water per '+u,f(r.perUnit)+' mL')+stat(u[0].toUpperCase()+u.slice(1)+'s per knapsack',f(Math.floor(r.perSack),0))+stat('Spray time each',f(w.spray)+' s')+stat('Walk time between',f(w.walk)+' s')+stat('Walking speed',f(r.speed,2)+' m/s');
+ h+=stat('Water per pumping action',f(r.perStroke,0)+' mL')+stat('Output per minute',f(r.perMin,2)+' L');
+ const mixed=(!s&&S.waters.some(x=>!x.n))||(s&&S.waters.some(x=>x.n));
+ $('res').innerHTML=((S.walks.length<3||S.waters.length<3)?flag('',`Provisional: ${S.walks.length} of 3 walks, ${S.waters.length} of 3 water collections.`):'')+(mixed?flag('','Saved trials are from another method. Press New calibration.'):'')+`<div class="stats">${h}</div>`;
+ $('rchk').innerHTML=rateCheck(r);$('chk').innerHTML=checks()}
+function renderPlan(){const A=num('area'),r=results(),F=fc(),cap=num('cap'),ops=num('ops')||1,hrs=num('hrs');$('chemArea').textContent=A?`Planned area: ${A} ha. Change it in Production.`:'Enter the planned area in Production to see totals.';
+ if(!A||!r.rate){$('plan').innerHTML=flag('',!r.rate?'Complete the calibration first.':'Enter the planned area.');mixShow(A);return}
+ const water=r.rate*A,full=Math.floor(water/cap+1e-9),part=water-full*cap;
+ let h=stat('Water per ha',f(r.rate,0)+' L')+stat('Expected water',f(water,0)+' L')+stat('Expected knapsacks',full+(part>0.05?' + 1 part':''))+stat('Knapsacks per ha',f(r.sacks,2));
+ if(!strip())h+=stat(uname()[0].toUpperCase()+uname().slice(1)+'s per ha',f(dens(),0))+stat('Expected '+uname()+'s',f(dens()*A,0))+stat(uname()[0].toUpperCase()+uname().slice(1)+'s per knapsack',f(Math.floor(r.perSack),0));
+ let p='';if(false){const team=F.haDay*ops;p=`<h3>Production per operator per day</h3><div class="stats">${stat('Realistic hectares',f(F.haDay,2)+' ha')}${stat('Theoretical hectares',f(F.haDayT,2)+' ha')}${stat('Knapsacks per day',f(F.sacksDay,1))}${strip()?'':stat('Number of '+uname()+'s per day',f(Math.floor(F.unitsDay),0))}${stat('Team hectares per day',f(team,2)+' ha')}${stat('Days needed',f(A/team,1))}</div>
+  <div class="note">Theoretical is spraying and refilling only. Realistic takes off the allowance for breaks and terrain.</div>`}
+ $('plan').innerHTML=`<div class="stats">${h}</div>`+p;mixShow(A)}
+function mixShow(A){$('mix').innerHTML=mix(A||0).map(m=>{if(!m.rate)return flag('','Complete the water calibration first.');const part=m.part>0.05;
+ return`<h3>Mix per knapsack</h3><div class="note">${num('cap')} L water per knapsack at ${m.rate.toFixed(0)} L/ha${m.water?`. ${m.water.toFixed(0)} L: ${m.full} full knapsacks${part?` + 1 with ${m.part.toFixed(1)} L`:''}`:''}</div>`+
+ m.products.map(x=>`<div class="stats"><div style="grid-column:1/-1">${esc(x.name)}<b>${qty(x.perSack,x.unit)} per full knapsack</b>${qty(x.perHa,x.unit)} per ha${m.water?`, ${qty(x.total,x.unit)} total${part?`, ${qty(x.perPart,x.unit)} in the part knapsack`:''}`:''}</div></div>`).join('')}).join('')}
+function base(A){const r=results(),cap=num('cap'),F=fc();return{r,cap,F,hrs:num('hrs'),haHr:F&&num('hrs')?F.haDay/num('hrs'):0,water:r.rate*A,sacks:cap?r.rate*A/cap:0}}
+const pct=(a,p)=>(a-p)/p*100,sg=p=>(p>0?'+':'')+p.toFixed(0)+'%';
+function waterCause(p){const more=p>0,ew=raw('expw')||1,u=uname(),S2=strip();
+ return more?{c:[S2?`Walking slower than the calibrated ${ew} m/s, or stopping while spraying`:`Spraying too long on each ${u}`,'Pumping harder or faster than in the calibration (higher pressure)','Worn or wrong nozzle, or a leaking hose or connection','Area measured too small, or extra refills not counted'],
+  x:[S2?`Walk at ${ew} m/s`:`Keep to the calibrated spray time on each ${u}`,'Keep the calibrated pumping rhythm','Compare the nozzle with a new one, check for leaks','Re-measure the area and recount knapsacks']}
+ :{c:[S2?`Walking faster than the calibrated ${ew} m/s`:`Spraying too short on each ${u}, or ${u}s missed`,'Pumping slower or lower pressure than in the calibration','Blocked nozzle or filter','Area measured too big, or part of it skipped'],
+  x:[S2?`Slow down to ${ew} m/s`:`Keep to the calibrated spray time on each ${u}`,'Keep the calibrated pumping rhythm','Clean the nozzle and filter','Re-measure the area and walk the strips again']}}
+function lvl(p){const a=Math.abs(p);return a<=5?['ok','In line with the calibration']:a<=10?['ok','Acceptable deviation']:a<=25?['bad','Not acceptable']:['bad','Not acceptable: repeat the calibration']}
+function note(cls,title,c,x,l1='Probable causes:',l2='How to correct:'){return flag(cls,`<b>${title}</b>`+(c?`<br>${l1}<ul>${c.map(t=>`<li>${t}</li>`).join('')}</ul>${l2}<ul>${x.map(t=>`<li>${t}</li>`).join('')}</ul>`:''))}
+function renderCtl(){const A=raw('c_area');if(!A||A<=0){$('cres').innerHTML=flag('','Enter the measured area.');return}
+ const P=base(A);if(!P.r.rate){$('cres').innerHTML=flag('','Complete the calibration first.');return}
+ const full=raw('c_full'),part=raw('c_part')||0,un=raw('c_units');if(full==null){$('cres').innerHTML=flag('','Enter the full knapsacks used.');return}
+ const L=full*P.cap+part,act=L/A,p=pct(act,P.r.rate),[c,t]=lvl(p),rows=[row('Water per ha',P.r.rate,act,' L',0),row('Knapsacks per ha',P.r.sacks,L/P.cap/A,'',2)];
+ let extra='';
+ if(!strip()&&un){rows.push(row(uname()+'s per ha',dens(),un/A,'',0),row('Water per '+uname(),P.r.perUnit,L*1000/un,' mL',0));const q=pct(un/A,dens());
+  if(Math.abs(q)>10)extra=note('bad',`${uname()}s treated per ha is ${sg(q)} from the plan`,q<0?[`${uname()}s missed`,'Planting density lower than entered']:['Planting density higher than entered','Same '+uname()+' sprayed twice'],q<0?[`Go back and treat the missed ${uname()}s`,'Check the density in Setup']:['Check the density in Setup','Mark treated '+uname()+'s'])}
+ const wc=waterCause(p);
+ $('cres').innerHTML=flag('',`${full} full knapsacks${part?' + '+part+' L in the part knapsack':''} on ${A} ha`)+tbl(rows)+
+  (c==='ok'?flag('ok',`<b>${t}</b><br>Water per hectare ${sg(p)} from the calibration.`):note('bad',`${t}: water per hectare ${sg(p)} (${p>0?'too much':'too little'})`,wc.c,wc.x.concat(['Do not change the product dose to fix this'])))+extra+
+  '<div class="note">In line: within 5%. Acceptable: within 10%. Over 10% is not acceptable. Over 25%, repeat the calibration.</div>'}
+let audRows=[],audText=[];
+function renderAud(){const A=num('area'),P=base(A);if(!P.r.rate||!A){$('ares').innerHTML=flag('','Complete the calibration and enter the planned area in Plan.');audRows=[];audText=[];return}
+ const a=raw('a_ha'),full=raw('a_full'),part=raw('a_part')||0,cap=P.cap,L=full!=null?full*cap+part:null,ao=raw('a_ops'),ah=raw('a_hrs'),un=raw('a_units'),r=P.r,ps=prods(A);
+ const rows=[row('Hectares',A,a,' ha',2),row('Water (L)',r.rate*A,L,' L',0),row('Knapsacks',P.sacks,L!=null?L/cap:null,'',1)];
+ if(L!=null&&a)rows.splice(2,0,row('Water per ha',r.rate,L/a,' L',0));
+ ps.forEach((x,i)=>rows.push(row(esc(x.name)+' total',x.total,raw('ac'+i),solid(x.unit)?' g':' mL',0)));
+ if(!strip())rows.push(row(uname()+'s treated',dens()*(a||A),un,'',0));
+ if(P.F&&ao&&ah&&a)rows.push(row('Hectares per operator per day',P.F.haDay,a/ao/ah*P.hrs,' ha',2));
+ if(P.F&&ao&&ah&&a)rows.push(row('Units per ha',1/P.F.haDay,(ao*ah/P.hrs)/a,'',2));
+ if(P.F&&ao&&ah&&a)rows.push(row('Units used (person-days)',a/P.F.haDay,ao*ah/P.hrs,'',1));
+ const waterOK=L!=null&&a&&Math.abs(pct(L/a,r.rate))<=10;
+ rows.forEach(q=>{const dir=q.l==='Hectares per operator per day'?1:(q.l==='Units per ha'||q.l==='Units used (person-days)')?-1:0;if(dir&&waterOK&&q.pct!=null&&q.st==='NOT OK'&&q.pct*dir>0)q.st='BETTER'});
+ audRows=rows;const F=[];
+ if(L!=null&&a){const p=pct(L/a,r.rate),[c,t]=lvl(p);F.push(c==='ok'?['ok',`Water per hectare: ${t} (${sg(p)})`]:['bad',`Water per hectare ${sg(p)}: ${t}`].concat(Object.values(waterCause(p)).map(l=>l)))}
+ ps.forEach((x,i)=>{const ac=raw('ac'+i);if(ac==null||!a||L==null||!L)return;const conc=pct(ac/L,x.perHa/x.rate),perHa=pct(ac/a,x.perHa);
+  if(Math.abs(conc)>10)F.push(['bad',`${x.name}: mix strength ${sg(conc)} from the plan`,['Wrong amount measured into the knapsack','Measuring jug not marked or misread','Part knapsack dosed as a full one'],['Use the mL per knapsack from the Plan tab','Supervisor checks the first mix of the day','Mark the measuring jug']]);
+  else if(Math.abs(perHa)>10)F.push(['bad',`${x.name}: ${sg(perHa)} per hectare, but the mix strength is correct`,['The deviation follows the water rate'],['Fix the water per hectare first']]);
+  else F.push(['ok',`${x.name}: mix strength and rate per hectare within 10%`])});
+ if(a){const p=pct(a,A);if(Math.abs(p)>10)F.push(['bad',`Hectares completed ${sg(p)} from the plan`,p<0?['Slower than forecast: breaks, weather, rough ground or distance to the water point','Fewer operators or hours than planned']:['Area measured differently from the plan','Under-application: check water per hectare'],p<0?['Compare actual and forecast production in the table','Move the water point closer, update the allowance in Plan']:['Re-measure the area','Check the water per hectare above']]);else F.push(['ok',`Hectares completed within 10% of the plan (${sg(p)})`])}
+ if(!strip()&&un&&(a||A)){const p=pct(un,dens()*(a||A));if(Math.abs(p)>10)F.push(['bad',`${uname()}s treated ${sg(p)} from the plan`,p<0?[`${uname()}s missed`,'Planting density lower than entered']:['Planting density higher than entered'],p<0?[`Go back and treat the missed ${uname()}s`,'Check the density in Setup']:['Check the density in Setup']]);else F.push(['ok',`${uname()}s treated within 10% of the plan`])}
+ if(P.F&&ao&&ah&&a){const p=pct(a/ao/ah*P.hrs,P.F.haDay);if(p>10&&waterOK)F.push(['ok',`Good productivity: ${sg(p)} above the forecast, with water per hectare correct. The forecast was wrong, not the work`,['Allowance in Plan too high: breaks, terrain or delays were allowed for but did not happen','Walk to the water, refill time or walking speed entered too cautious','Hours or operators in the forecast differ from the real ones','Good ground, short walk to the water or a well organised team'],['Set the allowance in Plan from this result','Enter the measured refill times and the real walk to the water','Use the units per ha from this audit to forecast the next job','Keep the same method: the water per hectare shows quality was not given up for speed'],'Why the forecast was wrong:','To forecast better:']);
+ else if(Math.abs(p)>10)F.push(['bad',`Production per operator ${sg(p)} from the forecast`,p<0?['Rough ground or long walk to the water','More breaks than the allowance','Equipment problems']:['Operators rushing: check the water per hectare is not too low','Allowance in Plan too high'],p<0?['Reduce the walking distance to the water point','Set the allowance in Plan from this result']:['Check walking speed against the calibration','Lower the allowance in Plan']]);else F.push(['ok','Production per operator within 10% of the forecast'])}
+ audText=F.map(x=>x[1]+(x[2]?'\nCauses: '+x[2].join('; ')+'\nCorrect: '+x[3].join('; '):''));
+ $('ares').innerHTML=tbl(rows)+(F.length?F.map(x=>x[0]==='ok'&&!x[2]?flag('ok',x[1]):note(x[0],x[1],x[2],x[3],x[4],x[5])).join(''):flag('','Enter the actual results above.'))+'<div class="note">Variance: within 10% is acceptable, over 10% needs action, over 25% repeat the calibration. BETTER means faster or fewer units than forecast with the water per hectare correct: the forecast needs updating.</div>'}
+function renderAll(){renderHome();renderCal();renderPlan();renderCtl();renderAud()}
+/* events */
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.sv!==undefined){S.f[el.id]=el.value;keep();if(el.id==='method'){if((S.walks.length||S.waters.length)&&S.prev!==el.value){el.value=S.prev;S.f.method=S.prev;$('mnote').textContent='Press New calibration (Calibrate tab) before changing the method.'}else{S.prev=el.value;$('mnote').textContent=''}}keep();renderAll()}
+ const r=el.closest('[data-c]');if(r&&el.dataset.p){S.chems[+r.dataset.c][el.dataset.p]=el.value;keep();if($('achems').children.length!==prods(1).length)chemInputs();renderPlan();renderCtl();renderAud()}});
+document.addEventListener('change',e=>{if(e.target.closest('[data-c]'))chemInputs();if(e.target.id==='method')renderAll()});
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){S[k.dataset.k].splice(+k.dataset.i,1);keep();renderAll()}
+ const d=e.target.dataset.del;if(d!==undefined){S.chems.splice(+d,1);keep();chemRows();renderAll()}
+ const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+const NAV={home:'home',setup:'setup',walk:'walk',water:'walk',plan:'plan',ctl:'plan',aud:'aud',chem:'plan',sheet:'plan',hist:'home'},STEP=['pre','setup','walk','water','chem','plan','ctl','aud'];
+function show(n){if(!NAV[n])n='home';S.tab=n;keep();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+n));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.go===NAV[n]));
+ const k=STEP.indexOf(n);$('hdr').hidden=false;$('steps').hidden=n==='home'||n==='sheet'||n==='hist';
+ document.querySelectorAll('#steps button').forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)});scrollTo(0,0)}
+function renderHome(){const st=!S.walks.length&&!S.waters.length?'Not started':(S.walks.length<3||S.waters.length<3)?'Calibrating':'Calibrated';
+ $('cur').innerHTML=`<div class="op"><svg class="opi" viewBox="0 0 64 64"><use href="#tree"/></svg><div><b>Compartment: ${esc($('comp').value)||'–'}</b><span>Method: ${esc($('method').selectedOptions[0].text)}</span><span>Date: ${esc($('date').value)}</span><span>${S.walks.length}/3 walks, ${S.waters.length}/3 water${results().rate?', '+f(results().rate,0)+' L/ha':''}</span></div><span class="badge">${st==='Calibrating'?'In Progress':st}</span></div>`;renderSaved()}
+$('addc').onclick=()=>{S.chems.push({name:'',dose:'',unit:'L',pass:'1'});keep();chemRows();renderAll()};
+$('copy').onclick=()=>{const lines=['PSC CHEM OPS audit',`Date\t${$('date').value}`,`Compartment\t${$('comp').value}`,`Supervisor\t${$('sup').value}`,`Method\t${$('method').value}`,'','Item\tPlanned\tActual\tVariance %']
+ .concat(audRows.map(r=>[r.l.replace(/&amp;/g,'&'),r.p.toFixed(r.d),r.a==null?'':r.a.toFixed(r.d),r.pct==null?'':r.pct.toFixed(0)].join('\t')),['','Analysis'],audText,['',`Reasons\t${$('a_why').value}`,`Corrective actions\t${$('a_fix').value}`,`Supervisor approval\t${$('a_sup').value}`,`Contractor approval\t${$('a_con').value}`]),text=lines.join('\n');
+ const showOut=()=>{$('out').hidden=false;$('out').value=text;$('out').select();$('msg').textContent='Press and hold to copy the audit.'};
+ try{navigator.clipboard.writeText(text).then(()=>$('msg').textContent='Audit copied. Paste into Excel, email or WhatsApp.',showOut)}catch(e){showOut()}};
+let armed=0;$('new').onclick=()=>{if(!armed){armed=1;$('new').textContent='Tap again to clear';setTimeout(()=>{armed=0;$('new').textContent='New calibration'},4000);return}
+ armed=0;$('new').textContent='New calibration';S.walks=[];S.waters=[];T=null;stopC();$('paceNow').hidden=true;keep();live();tapLabel();phaseLabel();renderAll()};
+
+const COND0=['Clean','Overgrown','Harvesting debris','Rocky','Logs'];S.cond=S.cond||{custom:[],sel:{},photos:[]};
+function renderCond(){const C=S.cond;C.sel=C.sel||{};C.custom=C.custom||[];C.photos=C.photos||[];const all=COND0.concat(C.custom);
+ $('condList').innerHTML=all.map((n,i)=>{const k=esc(n),o=C.sel[n];return `<div class="cond"><label class="chk"><input type="checkbox" data-cond="${k}"${o?' checked':''}><span>${k}</span></label>${i>=COND0.length?`<button class="cx" data-cdel="${k}">Remove ${k}</button>`:''}${o?`<div class="rt">${['Light','Medium','Heavy'].map(r=>`<button data-crate="${k}" data-r="${r}" class="${o.r===r?'on':''}">${r}</button>`).join('')}</div>`:''}</div>`}).join('');
+ $('photos').innerHTML=C.photos.map((p,i)=>`<div><img src="${p}" alt="Compartment photo"><button data-pdel="${i}">✕</button></div>`).join('')||'<div class="note" style="width:100%">No photos yet.</div>'}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cond!==undefined){const n=t.dataset.cond;if(t.checked)S.cond.sel[n]={r:''};else delete S.cond.sel[n];keep();renderCond()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.crate!==undefined){S.cond.sel[d.crate]={r:d.r};keep();renderCond()}
+ else if(d.cdel!==undefined){e.preventDefault();S.cond.custom=S.cond.custom.filter(x=>x!==d.cdel);delete S.cond.sel[d.cdel];keep();renderCond()}
+ else if(d.pdel!==undefined){S.cond.photos.splice(+d.pdel,1);keep();renderCond()}
+ else if(b.id==='condAdd'){const v=$('condNew').value.trim();if(v&&!COND0.concat(S.cond.custom).some(x=>x.toLowerCase()===v.toLowerCase())){S.cond.custom.push(v);S.cond.sel[v]={r:''};keep()}$('condNew').value='';renderCond()}});
+$('photoIn').addEventListener('change',e=>{[...e.target.files].forEach(fl=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.cond.photos=(S.cond.photos||[]).concat(c.toDataURL('image/jpeg',.6)).slice(-8);keep();renderCond()};im.src=r.result};r.readAsDataURL(fl)});e.target.value=''});
+function uiNotes(){const A=num('area'),bu=num('bud_uha'),bt=num('bud_units');let t='';
+ if(A&&bu&&!bt)t=`${f(bu,2)} units per ha on ${f(A,1)} ha is ${f(bu*A,1)} units planned.`;
+ else if(A&&bt&&!bu)t=`${f(bt,1)} units on ${f(A,1)} ha is ${f(bt/A,2)} units per ha.`;
+ else if(A&&bu&&bt)t=`${f(bu,2)} units per ha on ${f(A,1)} ha would be ${f(bu*A,1)} units.`+(Math.abs(bu*A-bt)>0.05*bt?' This does not match the units planned you entered.':'');
+ $('budNote').textContent=t;
+ const tot=['ter_flat','ter_steep','ter_var'].reduce((a,id)=>a+(num(id)||0),0);
+ $('terNote').textContent=tot?`Total ${f(tot,0)}%`+(Math.abs(tot-100)<0.5?' ✓':'. It should add up to 100%.'):'Enter the share of the compartment for each terrain type. It should add up to 100%.';budAuto();descRender()}
+function budHtml(){const U=window.UC;if(!U)return '';const A=num('area'),bu=num('bud_uha'),bt=num('bud_units'),b=bu||(bt&&A?bt/A:0);
+ if(!b)return flag('','Enter the budgeted units per ha in Setup to check if it is achievable.');
+ const ok=U.uex<=b*1.0001,btot=bt||b*A,dv=(U.uex/b-1)*100;
+ return flag(ok?'ok':'bad',`<b>Budget: ${f(b,2)} units per ha (${f(btot,1)} units). ${ok?'Achievable':'Not achievable'}.</b><br>The execution plan needs ${f(U.uex,2)} units per ha (${f(U.tot,1)} units) and the calibration alone gives ${f(U.ucal,2)}.`+(ok?'':`<br>That is ${f(U.tot-btot,1)} units (${f(dv,0)}%) over budget. Add days, move the water closer, refill faster or review the budget.`))}
+function budAuto(id){const u=$('bud_units');
+ if(id==='bud_units'){S.f.bud_man=true;return}
+ if(id==='area'||id==='bud_uha')delete S.f.bud_man;
+ if(S.f.bud_man)return;const A=num('area'),b=num('bud_uha');
+ if(A&&b&&(id||!u.value)){const v=String(+(A*b).toFixed(2));if(u.value!==v){u.value=v;S.f.bud_units=v;keep()}}}
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='area'||id==='bud_uha'||id==='bud_units'){budAuto(id);keep();renderAll()}});
+function descRender(){const el=$('compDesc');if(!el)return;const C=S.cond||{},sel=C.sel||{},all=COND0.concat(C.custom||[]).filter(n=>sel[n]);
+ if(!all.length){el.className='note';el.textContent='Tick the conditions above and rate them. A short description of the compartment appears here.';return}
+ const jn=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],G={Heavy:[],Medium:[],Light:[],'':[]},SC={Light:1,Medium:2,Heavy:3};
+ all.forEach(n=>G[sel[n].r||''].push(n.toLowerCase()));
+ const A=num('area'),p=[];if(A)p.push(+A.toFixed(1)+' ha compartment.');
+ ['Heavy','Medium','Light'].forEach(r=>{if(G[r].length)p.push(r+': '+jn(G[r])+'.')});
+ if(G[''].length)p.push(jn(G[''])+(G[''].length>1?' are':' is')+' present, not rated.');
+ const rated=all.filter(n=>sel[n].r);
+ if(rated.length){const m=avg(rated.map(n=>SC[sel[n].r]));p.push(m<1.5?'Overall: mostly light conditions.':m<2.25?'Overall: moderate conditions.':'Overall: heavy conditions.')}
+ const t=[['ter_flat','flat'],['ter_steep','steep'],['ter_var','variable']].filter(x=>num(x[0])).map(x=>f(num(x[0]),0)+'% '+x[1]);
+ if(t.length)p.push('Terrain: '+jn(t)+'.');
+ el.className='flag ok';el.innerHTML=p.map(esc).join(' ')}
+{const _rc=renderCond;renderCond=function(){_rc();descRender()}}
+{const _r3=renderAll;renderAll=function(){_r3();uiNotes()}}
+(function(){const DEF={cap:'16',leg1:'25',leg2:'25',width:'1',n:'10',expw:'1',goalDays:'1',t_start:'07:00',t_end:'16:00',allow:'20',refill:'5',c_area:'1',tm_n:'20',tm_k:'1'};
+ const mark=()=>{S.ex=S.ex||{};Object.keys(DEF).forEach(id=>{const e=$(id);if(e)e.classList.toggle('ex',!!S.ex[id])})};
+ function newOp(){stopC();T=null;S.f={};S.walks=[];S.waters=[];S.chems=[];S.pre={};S.map={E:[],A:[]};S.ex={};
+  document.querySelectorAll('[data-sv]').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});
+  Object.keys(DEF).forEach(id=>{const e=$(id);if(e){e.value=DEF[id];S.ex[id]=1}});$('date').value=new Date().toLocaleDateString('en-CA');
+  document.querySelectorAll('[data-sv]').forEach(el=>{S.f[el.id]=el.value});
+  const al=$('align');if(al){al.checked=false;S.f.align_on=false}
+  document.querySelectorAll('[data-pre]').forEach(c=>c.checked=false);
+  S.prev=$('method').value;$('paceNow').hidden=true;$('mnote').textContent='';
+  S.cond={custom:(S.cond&&S.cond.custom)||[],sel:{},photos:[]};$('condNew').value='';keep();chemRows();live();tapLabel();phaseLabel();renderAll();mark();updPre();renderCond()}
+ document.addEventListener('input',e=>{const el=e.target;if(S.ex&&S.ex[el.id]){delete S.ex[el.id];el.classList.remove('ex')}},true);
+ document.addEventListener('focusin',e=>{const el=e.target;if(S.ex&&S.ex[el.id]&&el.select){try{el.select()}catch(_){}}});
+ document.querySelector('#newOpTile').addEventListener('click',newOp,true);
+ if(!S.ex){S.ex={};if(!Object.keys(S.f||{}).length)Object.keys(DEF).forEach(id=>{S.ex[id]=1})}
+ const _lc=loadCal;loadCal=function(id){_lc(id);S.ex={};mark()};
+ mark();renderCond();uiNotes()})();
+(function(){const ORD=['home','pre','setup','walk','water','chem','plan','ctl','aud'];
+ ORD.forEach((id,i)=>{if(i===0)return;const t=$('t-'+id);if(!t)return;const nx=t.querySelector(':scope>.next'),bk=document.createElement('button');
+  bk.className='back';bk.dataset.go=ORD[i-1];bk.textContent='‹ Back';
+  if(nx){const w=document.createElement('div');w.className='navrow';nx.parentNode.insertBefore(w,nx);w.appendChild(bk);w.appendChild(nx)}
+  else{const w=document.createElement('div');w.className='navrow';w.appendChild(bk);t.appendChild(w)}})})();
+const SHEETCSS=`.sheet{background:#fff;color:#000;padding:12px;border-radius:8px;font-family:system-ui,sans-serif;font-weight:500}.sheet *{color:#000}.sheet h1{font-size:20px;margin:0}.sheet .sub{font-size:12px;margin-bottom:8px}.sheet h2{background:#174b35;padding:6px 10px;border-radius:4px;font-size:16px;margin:14px 0 6px}.sheet h2{color:#fff!important}.sheet table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}.sheet th,.sheet td{border:1px solid #333;padding:7px 6px;text-align:left;vertical-align:top}.sheet th{background:#e6efe6;font-weight:700}.sheet .big td{font-size:17px;font-weight:700;height:36px}.sheet .sign{margin-top:20px;font-size:15px}.sheet p{margin:4px 0;font-size:14px}`;
+$('sheetcss').textContent=SHEETCSS;
+function sheetDoc(){const st=strip(),w=W(),r=results(),cap=num('cap'),u=uname(),V=(x,d=1,t='')=>x>0?x.toFixed(d)+t:'';
+ const walkT=[0,1,2].map(i=>S.walks[i]?S.walks[i].sec:0),waterL=[0,1,2].map(i=>S.waters[i]?S.waters[i].ml/1000:0),wN=S.walks.length,lN=S.waters.length;
+ const wTot=walkT.reduce((a,b)=>a+b,0),lTot=waterL.reduce((a,b)=>a+b,0),val=id=>$(id).value||'',pcs=S.chems.filter(c=>parseFloat(c.dose)>0),pr=prods(1);
+ const tmp=document.createElement('div');tmp.innerHTML=checks();const notes=[...tmp.children].map(x=>x.textContent.trim().replace(/\s+/g,' '));
+ const lo=raw('tmin'),hi=raw('tmax'),yn=lo&&hi&&r.rate?(r.rate>=lo&&r.rate<=hi?'YES':'NO'):'';
+ const d=[{h:'KNAPSACK CALIBRATION CHECK SHEET'},
+  {kv:[['Date',val('date')],['Compartment',val('comp')],['Supervisor',val('sup')],['Operator',val('oper')],['Application method',$('method').selectedOptions[0].text],['Knapsack and nozzle',val('equip')],['Knapsack size (L)',val('cap')],['Pre-calibration checklist',PRE.flatMap(g=>g[1]).filter(x=>S.pre[x[0]]).length+' of '+PRE.flatMap(g=>g[1]).length+' ticked']]},
+  {h:'1. WALK AND TIME'},
+  {kv:st?[['Distance for ONE walk (m)',`${V(num('dist'),0)} (going ${num('leg1')} + return ${num('leg2')})`],['Swathe width (m)',val('width')]]:[[`${u[0].toUpperCase()+u.slice(1)}s in ONE test`,val('n')]]},
+  {head:['Walk 1 (s)','Walk 2 (s)','Walk 3 (s)','Total Time (s)','Average Walking Time (s)'],rows:[[...walkT.map(x=>V(x)),V(wTot),V(wN?wTot/wN:0)]]},
+  {kv:[['Walking speed measured (m/s)',V(r.speed,2)],['Walking speed expected (m/s)',val('expw')],['Pumping actions per minute measured',V(w.interval?60/w.interval:0,0)],['Pumping actions per minute expected',val('expp')]].concat(st?[]:[['Spray time each (s)',V(w.spray)],['Walk time between (s)',V(w.walk)]])},
+  {h:'2. MEASURE WATER AND CALCULATE'},
+  {head:['Walking time (s)','Water 1 (L)','Water 2 (L)','Water 3 (L)','Total Water Collected (L)','Average Water Collected (L)'],rows:[[V(collectSecs()),...waterL.map(x=>V(x,2)),V(lTot,2),V(lN?lTot/lN:0,2)]]},
+  {kv:st?[['[1] SAMPLE AREA (m²) = walking distance × swathe width',V(r.area,0)],['[2] WATER USED PER HA (Application Rate, L/ha) = water collected ÷ sample area × 10 000',V(r.rate,0)]]:[[`Water per ${u} (mL)`,V(r.perUnit)],[`${u[0].toUpperCase()+u.slice(1)}s per hectare`,V(dens(),0)],['[2] WATER USED PER HA (Application Rate, L/ha)',V(r.rate,0)]]},
+  {kv:[['Number of knapsacks per hectare',V(r.sacks,2)]]},
+  {h:'3. STOP AND CHECK'},
+  {head:['Suggested rate (L/ha)','Calibrated rate [2] (L/ha)','Within suggested rate? YES / NO'],rows:[[lo&&hi?`${lo} – ${hi}`:'',V(r.rate,0),yn]]},
+  {txt:notes.length?notes:['']},
+  {h:'4. CALCULATE mL PER KNAPSACK'},
+  {kv:[['Knapsack size (L)',val('cap')],['Water per hectare (L)',V(r.rate,0)],['[3] NUMBER OF KNAPSACKS PER HECTARE',V(r.sacks,2)]]},
+  {head:['Chemical','Label rate','mL or g per hectare','mL or g per full knapsack'],rows:pcs.length?pcs.map((c,i)=>[c.name||'Unnamed',`${c.dose} ${UNITS.find(x=>x[0]===c.unit)[1]}`,qty(pr[i].perHa,c.unit),qty(pr[i].perSack,c.unit)]):[['','','','']]},
+  {sign:['Supervisor approval: ____________________','Final mL per knapsack: ____________________']}];
+ return d}
+const hx=t=>esc(t);
+function sheetHTML(d){return d.map(x=>x.h?(x.h.startsWith('KNAPSACK')?`<h1>${hx(x.h)}</h1><div class="sub">PSC CHEM OPS · INFIELD CALIBRATION APP</div>`:`<h2>${hx(x.h)}</h2>`):
+  x.kv?`<table>${x.kv.map(k=>`<tr><th>${hx(k[0])}</th><td>${hx(k[1])}</td></tr>`).join('')}</table>`:
+  x.head?`<table class="big"><tr>${x.head.map(h=>`<th>${hx(h)}</th>`).join('')}</tr>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${hx(c)}</td>`).join('')}</tr>`).join('')}</table>`:
+  x.txt?x.txt.map(t=>`<p>${hx(t)}</p>`).join(''):x.sign?`<div class="sign">${x.sign.map(t=>`<p>${hx(t)}</p>`).join('')}</div>`:'').join('')}
+function sheetText(d){return d.map(x=>x.h?`\n${x.h}`:x.kv?x.kv.map(k=>`${k[0]}: ${k[1]}`).join('\n'):x.head?x.head.join(' | ')+'\n'+x.rows.map(r=>r.join(' | ')).join('\n'):x.txt?x.txt.join('\n'):x.sign?x.sign.join('\n'):'').join('\n')}
+function sheetCsv(d){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[];d.forEach(x=>{if(x.h)L.push([x.h]);else if(x.kv)x.kv.forEach(k=>L.push(k));else if(x.head){L.push(x.head);x.rows.forEach(r=>L.push(r))}else if(x.txt)x.txt.forEach(t=>L.push([t]));else if(x.sign)x.sign.forEach(t=>L.push([t]))});return L.map(r=>r.map(q).join(',')).join('\r\n')}
+let fname=ext=>`Calibration sheet ${($('comp').value||'').replace(/[^\w .-]/g,'')} ${$('date').value}.${ext}`.replace(/\s+/g,' ');
+async function saveFile(name,data,type){const m=$('sMsg');
+ try{if(typeof claude!=='undefined'&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data});m.textContent='Saved.';return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent='If no file appears, use Copy sheet text.'}
+ catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='host_unavailable'?'This app cannot save files. Use Copy sheet text, or open the page in a browser.':'Could not save the file. Use Copy sheet text.'}}
+function openSheet(){const d=sheetDoc();$('sheet').innerHTML=sheetHTML(d);$('sMsg').textContent='';$('sOut').hidden=true;show('sheet')}
+$('viewSheet').onclick=openSheet;$('sBack').onclick=()=>show('water');
+$('sPrint').onclick=()=>{try{window.print();$('sMsg').textContent='If nothing opens, use Download sheet and open it in Chrome.'}catch(e){$('sMsg').textContent='Printing is not available here. Use Download sheet.'}};
+$('sSave').onclick=()=>saveFile(fname('html'),`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calibration sheet</title><style>${SHEETCSS}</style></head><body class="sheet">${sheetHTML(sheetDoc())}</body></html>`,'text/html');
+$('sCsv').onclick=()=>saveFile(fname('csv'),'﻿'+sheetCsv(sheetDoc()),'text/csv');
+$('sShare').onclick=async()=>{const t='PSC CHEM OPS calibration sheet\n'+sheetText(sheetDoc()),m=$('sMsg');
+ try{if(navigator.share){await navigator.share({title:fname('txt').replace(/\.txt$/,''),text:t});m.textContent='Choose WhatsApp, Gmail or another app.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();m.textContent='Opening WhatsApp. If nothing opens, use Copy sheet text.'};
+$('sMail').onclick=()=>{const t=sheetText(sheetDoc()),a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent(fname('txt').replace(/\.txt$/,''))+'&body='+encodeURIComponent(t);document.body.appendChild(a);a.click();a.remove();$('sMsg').textContent='Opening your email app. If nothing opens, use Copy sheet text.'};
+$('sCopy').onclick=()=>{const t=sheetText(sheetDoc()),o=()=>{$('sOut').hidden=false;$('sOut').value=t;$('sOut').select();$('sMsg').textContent='Press and hold to copy.'};try{navigator.clipboard.writeText(t).then(()=>$('sMsg').textContent='Sheet copied. Paste into email or WhatsApp.',o)}catch(e){o()}};
+/* additions: pre-calibration checklist, team timing control, map check */
+NAV.pre='setup';S.pre=S.pre||{};S.map=S.map||{E:[],A:[]};
+const PRE=[['Tools needed',[
+['t1','Knapsack sprayer in good order: no leaks, clean filter. Use the same one for the whole calibration'],
+['t2','The nozzle you will use in the field, fitted and clean. Keep a spare'],
+['t3','50 m measuring tape or measuring wheel'],
+['t4','Pegs or flags for the start, the turn at 25 m and the finish'],
+['t5','Phone with this app, charged. A stopwatch as back-up'],
+['t6','Clear measuring jug marked in litres (2 L or bigger)'],
+['t7','Funnel and enough CLEAN water to fill the knapsack for every test'],
+['t8','Pen and a printed calibration sheet, or use the sheet in this app']]],
+['Information needed',[
+['i1','Application method: strip, spot or cone'],
+['i2','Date, compartment, supervisor and operator name'],
+['i3','Knapsack size in litres and the nozzle type'],
+['i4','Swathe width the nozzle sprays on the ground (strip)'],
+['i5','Trees or spots per hectare, or the planting spacing (spot and cone)'],
+['i6','Expected walking speed (guide 1 m/s) and expected pumping actions per minute'],
+['i7','Suggested water rate range in L/ha for the job, from your form'],
+['i8','Chemical label checked: product names, label rate per ha, mixing order and protective clothing']]],
+['Before each test',[
+['b1','CLEAN water only. Never chemical, never dirty water. Dirt blocks the nozzle and changes the output'],
+['b2','PUMP TO FULL PRESSURE before every test, the walks and the water collection'],
+['b3','Same operator, knapsack, nozzle and pumping for all 3 walks and all 3 water tests'],
+['b4','Test route marked and measured, 25 m going and 25 m return, on ground like the real work'],
+['b5','Nozzle gives an even spray and the hose has no leaks'],
+['b6','Operator walks and pumps at normal working pace, not faster or slower'],
+['b7','Chemical label read again before any chemical goes into the knapsack']]]];
+function updPre(){const a=PRE.flatMap(g=>g[1]),n=a.filter(x=>S.pre[x[0]]).length;{const e=$('pbarFill');if(e)e.style.width=(n/a.length*100)+'%'}document.querySelectorAll('.preTxt').forEach(e=>e.textContent=n+' of '+a.length+' ticked'+(n===a.length?'. Ready to calibrate':''));$('preBar').style.width=n/a.length*100+'%'}
+function drawPre(){$('preList').innerHTML=PRE.map(g=>`<section><h2>${g[0]}</h2>${g[1].map(x=>`<label class="chk"><input type="checkbox" data-pre="${x[0]}"${S.pre[x[0]]?' checked':''}><span>${x[1]}</span></label>`).join('')}</section>`).join('');updPre()}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pre;if(k){S.pre[k]=e.target.checked;keep();updPre()}});
+$('preReset').onclick=()=>{S.pre={};keep();drawPre()};
+/* team control */
+const mm=s=>Math.floor(s/60)+' min '+String(Math.round(s%60)).padStart(2,'0')+' s';
+function teamExp(){const r=results(),cap=num('cap'),n=num('tm_n'),k=num('tm_k')||1,F=fc();if(!r.rate||!cap||!n)return null;const water=n*k*cap,area=water/r.rate;return{n,k,water,area,rate:r.rate,work:F?F.work*k:0,per:area/n}}
+let TM=null;
+$('tmGo').onclick=()=>{if(TM)return;TM={t0:performance.now()};TM.id=setInterval(()=>{$('tmClock').textContent='Team timer: '+mm((performance.now()-TM.t0)/1000)},250);$('tmClock').textContent='Team timer running. Everyone starts together.'};
+$('tmStop').onclick=()=>{if(!TM)return;clearInterval(TM.id);const m=(performance.now()-TM.t0)/60000;TM=null;$('tm_t').value=m.toFixed(2);S.f.tm_t=$('tm_t').value;keep();$('tmClock').textContent='Stopped at '+mm(m*60)+'.';renderAll()};
+function teamRes(e){const a=raw('tm_a'),t=raw('tm_t');let h='';
+ if(a>0){const p=pct(a,e.area),rt=e.water/a,pr=pct(rt,e.rate),[c,tx]=lvl(pr),wc=waterCause(pr);
+  h+=tbl([row('Area covered',e.area,a,' ha',2),row('Water per ha',e.rate,rt,' L/ha',0)]);
+  h+=c==='ok'?flag('ok',`<b>${tx}</b><br>Area covered is ${sg(p)} from the expected area.`):note('bad',`${tx}: area covered is ${sg(p)} from the expected area`,wc.c,wc.x.concat(['Do not change the product dose to fix this']))}
+ if(t>0&&e.work){const b=band(t*60,e.work),long=t*60>e.work;
+  h+=b.st==='ok'?flag('ok',`Team time ${mm(t*60)} is on the calibrated ${mm(e.work)}.`):flag(b.st==='far'?'bad':'',`Team time ${mm(t*60)} against ${mm(e.work)} from the calibration (${sg(b.p)}). ${long?'Slower than calibrated: stops, rough ground, slow pumping or sprayers waiting.':'Faster than calibrated: walking or pumping too fast puts less water on each hectare.'} Check the slowest and the fastest sprayer.`)}
+ return h||flag('','Enter the time and the area covered after the team has emptied its knapsacks.')}
+function renderTeam(){const e=teamExp();
+ if(!e){$('tmExp').innerHTML=flag('','Complete the water calibration first, then enter the number of sprayers.');$('tmRes').innerHTML=''}
+ else{$('tmExp').innerHTML=`<div class="note">${e.n} sprayers × ${e.k} knapsack${e.k>1?'s':''} × ${num('cap')} L ÷ ${e.rate.toFixed(0)} L/ha</div><div class="stats">${stat('Water for the team',f(e.water,0)+' L')}${stat('Expected area',f(e.area,2)+' ha')}${stat('Area per sprayer',f(e.per*10000,0)+' m²')}${stat('Expected time to empty',e.work?mm(e.work):'–')}</div>`;$('tmRes').innerHTML=teamRes(e)}
+ drawMap(e)}
+/* map check */
+let WID=null,LAST=null;const MP=()=>S.map;
+const gpsOK=()=>typeof navigator!=='undefined'&&!!navigator.geolocation;
+function gpsErr(er){$('mpGps').textContent=er&&er.code===1?'GPS is blocked. Allow location for this page, or open the app in your phone browser.':'No GPS fix. Move to open sky and try again. If this window cannot use GPS, open the app in your phone browser, or enter the area you measured.'}
+function startWatch(){if(WID!=null||!gpsOK())return;try{WID=navigator.geolocation.watchPosition(p=>{LAST={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};$('mpGps').textContent='GPS on. Accuracy about ±'+Math.round(LAST.acc)+' m.'+(LAST.acc>10?' Weak signal: wait for a better fix before marking.':'');drawMap(teamExp())},gpsErr,{enableHighAccuracy:true,maximumAge:2000})}catch(e){gpsErr(e)}}
+function mark(k){if(!gpsOK()){gpsErr();return}startWatch();const add=q=>{MP()[k].push({lat:q.lat,lon:q.lon,acc:q.acc});keep();renderAll()};
+ if(LAST&&Date.now()-LAST.t<4000){add(LAST);return}
+ navigator.geolocation.getCurrentPosition(p=>add({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy}),gpsErr,{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+$('mpE').onclick=()=>mark('E');$('mpA').onclick=()=>mark('A');
+$('mpUE').onclick=()=>{MP().E.pop();keep();renderAll()};$('mpUA').onclick=()=>{MP().A.pop();keep();renderAll()};
+let mpArm=0;$('mpClr').onclick=()=>{if(!mpArm){mpArm=1;$('mpClr').textContent='Tap again to clear';setTimeout(()=>{mpArm=0;$('mpClr').textContent='Clear map'},3000);return}mpArm=0;$('mpClr').textContent='Clear map';S.map={E:[],A:[]};keep();renderAll()};
+const toXY=(p,o)=>[(p.lon-o.lon)*111320*Math.cos(o.lat*Math.PI/180),(p.lat-o.lat)*110540];
+const pArea=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2};
+const pIn=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+function mapGeo(){const o=MP().E[0]||MP().A[0];if(!o)return null;const E=MP().E.map(p=>toXY(p,o)),A=MP().A.map(p=>toXY(p,o));return{o,E,A,ae:E.length>2?pArea(E):0,aa:A.length>2?pArea(A):0}}
+function overlapOf(E,A){const all=E.concat(A),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),N=160,dx=(Math.max(...xs)-x0)/N,dy=(Math.max(...ys)-y0)/N;let e=0,a=0,b=0;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=x0+(i+.5)*dx,y=y0+(j+.5)*dy,ie=pIn(E,x,y),ia=pIn(A,x,y);if(ie)e++;if(ia)a++;if(ie&&ia)b++}return{inE:b/(e||1),outA:a?1-b/a:0}}
+$('mpUse').onclick=()=>{const g=mapGeo();if(!g||!g.aa){$('mpGps').textContent='Mark 3 or more actual points first.';return}$('tm_a').value=(g.aa/10000).toFixed(2);S.f.tm_a=$('tm_a').value;keep();renderAll()};
+function drawMap(e){const c=$('mpC'),w=c.clientWidth,h=c.clientHeight,el=$('mpRes');if(!w||!h)return;const d=devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ const g=mapGeo();
+ if(!g){x.fillStyle='#34402f';x.font='600 16px system-ui,sans-serif';x.textAlign='center';x.fillText('No points marked yet',w/2,h/2);el.innerHTML=flag('','Mark 3 or more points for the expected block and for the sprayed block.');return}
+ let ideal=null;if(g.E.length<3&&e){const s=Math.sqrt(e.area*10000)/2,cx=g.A.length?avg(g.A.map(p=>p[0])):0,cy=g.A.length?avg(g.A.map(p=>p[1])):0;ideal=[[cx-s,cy-s],[cx+s,cy-s],[cx+s,cy+s],[cx-s,cy+s]]}
+ const cur=LAST?[toXY(LAST,g.o)]:[],pts=g.E.concat(g.A,ideal||[],cur),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const bw=Math.max(x1-x0,20),bh=Math.max(y1-y0,20),pad=30,sc=Math.min((w-2*pad)/bw,(h-2*pad)/bh),ox=(w-bw*sc)/2-x0*sc,oy=(h+bh*sc)/2+y0*sc,X=p=>p[0]*sc+ox,Y=p=>oy-p[1]*sc;
+ const rw=60/sc,mag=Math.pow(10,Math.floor(Math.log10(rw))),step=[1,2,5,10].map(m=>m*mag).find(s=>s>=rw);
+ x.strokeStyle='rgba(60,90,60,.18)';x.lineWidth=1;for(let gx=Math.ceil(((0-ox)/sc)/step)*step;gx<=(w-ox)/sc;gx+=step){x.beginPath();x.moveTo(gx*sc+ox,0);x.lineTo(gx*sc+ox,h);x.stroke()}
+ for(let gy=Math.ceil(((oy-h)/sc)/step)*step;gy<=oy/sc;gy+=step){x.beginPath();x.moveTo(0,oy-gy*sc);x.lineTo(w,oy-gy*sc);x.stroke()}
+ const path=(P,fill,stroke,dash)=>{if(P.length<2)return;x.beginPath();P.forEach((p,i)=>i?x.lineTo(X(p),Y(p)):x.moveTo(X(p),Y(p)));if(P.length>2)x.closePath();if(fill){x.fillStyle=fill;x.fill()}x.setLineDash(dash||[]);x.strokeStyle=stroke;x.lineWidth=2.5;x.stroke();x.setLineDash([])};
+ if(ideal)path(ideal,null,'#6b6b6b',[8,6]);path(g.E,'rgba(29,92,140,.16)','#1d5c8c',[8,5]);path(g.A,'rgba(47,160,79,.28)','#1f7a3a');
+ const dots=(P,col,t)=>P.forEach((p,i)=>{x.beginPath();x.arc(X(p),Y(p),6,0,7);x.fillStyle=col;x.fill();x.fillStyle='#10301f';x.font='700 12px system-ui,sans-serif';x.textAlign='left';x.fillText(t+(i+1),X(p)+9,Y(p)-7)});
+ dots(g.E,'#1d5c8c','E');dots(g.A,'#1f7a3a','A');cur.forEach(p=>{x.beginPath();x.arc(X(p),Y(p),7,0,7);x.fillStyle='#e0901d';x.fill()});
+ x.strokeStyle='#10301f';x.lineWidth=3;x.beginPath();x.moveTo(12,h-12);x.lineTo(12+step*sc,h-12);x.stroke();x.fillStyle='#10301f';x.font='700 12px system-ui,sans-serif';x.textAlign='left';x.fillText(step+' m',12,h-18);x.textAlign='right';x.fillText('N ↑',w-10,18);
+ const calc=e?e.area:0,ov=g.ae&&g.aa?overlapOf(g.E,g.A):null,ref=g.ae?g.ae/10000:calc;let o=`<div class="stats">${stat('Expected block, marked',g.ae?f(g.ae/10000,2)+' ha':'–')}${stat('Expected area, calculated',calc?f(calc,2)+' ha':'–')}${stat('Sprayed block, marked',g.aa?f(g.aa/10000,2)+' ha':'–')}${stat('Expected block covered',ov?(ov.inE*100).toFixed(0)+'%':'–')}</div>`;
+ if(g.ae&&calc){const q=pct(g.ae/10000,calc);if(Math.abs(q)>10)o+=flag('',`The marked expected block is ${sg(q)} from the ${f(calc,2)} ha the calibration says this team should cover. Adjust the block or the number of sprayers.`)}
+ if(g.aa&&ref){const p=pct(g.aa/10000,ref),good=Math.abs(p)<=10&&(!ov||(ov.inE>=.9&&ov.outA<=.1));
+  o+=good?flag('ok','<b>Confirmed</b><br>The sprayed block matches the expected block on the map ('+sg(p)+' in area).'):note('bad',`Map does not match: sprayed area ${sg(p)} from expected${ov?`, ${(ov.inE*100).toFixed(0)}% of the expected block covered, ${(ov.outA*100).toFixed(0)}% sprayed outside it`:''}`,[p<0?'Part of the block was missed or skipped':'Sprayed outside the planned block','Weak GPS fixes under the trees','Block edges not walked the same way when marking'],['Walk the edges again and mark the corners clearly','Go back and spray the missed parts','Check the area with a tape or measuring wheel'])}
+ const marks=MP().E.concat(MP().A),ma=marks.length?avg(marks.map(p=>p.acc||0)):0;if(ma>8)o+=flag('',`The marked points have a GPS accuracy of about ±${Math.round(ma)} m. Treat the map as a guide and confirm the area with a tape or measuring wheel.`);
+ el.innerHTML=o}
+const fc0=fc;
+const tmin=id=>{const v=$(id)&&$(id).value;if(!v)return null;const p=v.split(':');return +p[0]*60+ +p[1]};
+const clk=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+let MEAL=[{s:540,d:30},{s:750,d:30}];
+function shift(){const s=tmin('t_start');let e=tmin('t_end'),pm=false;if(s!=null&&e!=null&&e<=s&&e+720>s){e+=720;pm=true}if(s==null||e==null||e<=s)return null;
+ const br=MEAL.map(x=>({...x})).sort((a,b)=>a.s-b.s),meal=br.reduce((a,x)=>a+x.d,0);
+ return{s,e,br,meal,pm,hrs:(e-s-meal)/60}}
+function syncHrs(){const h=shift();$('hrs').value=h?h.hrs.toFixed(2):''}
+function cfg(){const r=results(),cap=num('cap'),F=fc0(),sh=shift();if(!r.rate||!cap||!F||!sh)return null;const rf=[raw('rf1'),raw('rf2')].filter(v=>v>0);
+ return{sh,cap,per:cap/r.rate,work:F.work/60,trip:raw('trip')||0,refill:rf.length?avg(rf):(raw('refill')||0),rfm:rf.length,tank:num('tank'),tankt:raw('tankt')||0,loss:(num('allow')||0)/100,align:false}}
+/* one working day for N people who share one water supply */
+function sim(N,c,unl){const k=1/(1-c.loss),w=c.work*k,cyc=(c.work+c.trip+c.refill)*k,T=unl?0:c.tank,need=N*c.cap;
+ let t=c.sh.s,tank=T||Infinity,rounds=0,fin=t;const ev=[{k:'start',a:t}],pend=c.sh.br.map(b=>({...b}));
+ if(!(cyc>0))return{rounds:0,ha:0,ev,fin,water:0};
+ for(let g=0;g<3000;g++){
+  if(c.align&&tank<need&&pend.length&&pend[0].s-t<=90){const n=Math.ceil((need-tank)/T),b=pend.shift(),d=Math.max(n*c.tankt,b.d);ev.push({k:'both',a:t,b:t+d});t+=d;tank+=n*T}
+  if(pend.length&&t>=pend[0].s-1){const b=pend.shift();
+   if(isFinite(tank)&&Math.floor(tank/need)*cyc<=60){const n=Math.max(1,Math.ceil((need-tank)/T)),d=Math.max(b.d,n*c.tankt);tank=need<=T?T:tank+n*T;ev.push({k:'both',a:t,b:t+d});t+=d}
+   else{ev.push({k:'meal',a:t,b:t+b.d});t+=b.d}
+   continue}
+  if(tank<need){if(tank>0&&isFinite(tank)){const fr=tank/need;if(t+w*fr<=c.sh.e){rounds+=fr;fin=t+w*fr;t+=cyc*fr;tank=0;continue}}
+   const n=Math.ceil((need-tank)/T),dur=n*c.tankt;if(t+dur+w>c.sh.e)break;ev.push({k:'supply',a:t,b:t+dur});t+=dur;tank+=n*T}
+  if(t+w>c.sh.e)break;
+  rounds++;fin=t+w;t+=cyc;tank-=need}
+ return{rounds,ha:rounds*N*c.per,ev,fin,water:rounds*need}}
+fc=function(){const c=cfg();if(!c)return null;const o=sim(1,c,true),F=fc0(),ps=results().perSack||0;
+ return{work:F.work,cycle:(c.work+c.trip+c.refill)*60/(1-c.loss),sacksDayT:o.rounds,sacksDay:o.rounds,haDayT:o.ha,haDay:o.ha,unitsDay:o.rounds*ps}};
+function needPeople(A,days,c){const per=sim(1,c,true).ha;if(!per)return null;for(let N=Math.max(1,Math.floor(A/(per*days)));N<=600;N++)if(sim(N,c).ha*days>=A-1e-9)return N;return null}
+function dayPlan(t){const L=t.ev.filter(e=>e.k!=='start'),show=L.slice(0,14).map(e=>e.k==='meal'?`Meal break ${clk(e.a)} to ${clk(e.b)}`:e.k==='supply'?`Water supply empty at ${clk(e.a)}, back at ${clk(e.b)}`:`Meal break and supply refill together ${clk(e.a)} to ${clk(e.b)}`);
+ return `<ul><li>Start ${clk(t.ev[0].a)}</li>${show.map(x=>`<li>${x}</li>`).join('')}${L.length>14?`<li>and ${L.length-14} more stops</li>`:''}<li>Last knapsack empty about ${clk(t.fin)}</li></ul>`}
+function renderUnits(){const A=num('area'),c=cfg();if(!A)return;const box=$('plan');
+ if(!c){box.insertAdjacentHTML('beforeend',flag('','Complete the calibration and enter the start and finish times to see people, days and the water plan.'));return}
+ const one=sim(1,c,true),hp=one.ha,ops=num('ops');if(!hp){return}
+ let h=`<h3>Per person per day</h3><div class="stats">${stat('Working hours',f(c.sh.hrs,2)+' h')}${stat('One knapsack, from calibration',mm(c.work*60))}${stat('Walk and refill each time',f(c.trip+c.refill,0)+' min')}${stat('Knapsacks per person',one.rounds)}${stat('Hectares per person',f(hp,2)+' ha')}${stat('Units per ha (people per ha)',f(1/hp,2))}</div><div class="note">Refill time used: ${c.rfm?'average of your measured refills':'your estimate'} (${f(c.refill,1)} min).</div>`;
+ const rows=[1,2,3,5].map(d=>[d,needPeople(A,d,c)]);
+ h+=`<h3>People needed for ${f(A,1)} ha</h3><table><tr><th>Finish in days</th><th>People</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]??'–'}</td></tr>`).join('')}</table>${c.tank?'<div class="note">Includes the water supply stops.</div>':''}`;
+ if(ops){const t=sim(ops,c),d=t.ha?A/t.ha:0;
+  h+=`<h3>Team of ${ops} people</h3><div class="stats">${stat('Hectares per day',f(t.ha,2)+' ha')}${stat('Days to finish',f(d,1))}${stat('Knapsacks per day',t.rounds*ops)}${stat('Water used per day',f(t.water,0)+' L')}</div><h3>Day plan for the team</h3>${dayPlan(t)}`;
+  if(c.tank){const nm=sim(ops,{...c,sh:{...c.sh,br:[]}}),sp=nm.ev.filter(e=>e.k==='supply').slice(0,4);
+   h+=sp.length?flag('',`Water supply is expected to run out at ${sp.map(e=>clk(e.a)).join(', ')}. Plan the meal breaks at these times so the team eats while the supply is refilled, or tick the box above to let the app do it.`):flag('ok','The water supply lasts the whole day for this team.')}}
+ else h+=flag('','Enter the people available to see how many days they need.');
+ box.insertAdjacentHTML('beforeend',h)}
+$('align').checked=!!S.f.align_on;document.addEventListener('change',e=>{if(e.target.id==='align'){S.f.align_on=e.target.checked;keep();renderAll()}});
+let RT=null;
+$('rtGo').onclick=()=>{if(RT)return;RT={t0:performance.now()};RT.id=setInterval(()=>{$('rtClock').textContent='Refill timer: '+mm((performance.now()-RT.t0)/1000)},250);$('rtClock').textContent='Refill timer running. Stop it when the whole team has filled and is ready to leave.'};
+$('rtStop').onclick=()=>{if(!RT)return;clearInterval(RT.id);const m=((performance.now()-RT.t0)/60000).toFixed(1);RT=null;
+ const a=$('rf1'),b=$('rf2');let n=1;if(!a.value)a.value=m;else if(!b.value){b.value=m;n=2}else{a.value=m;b.value=''}
+ S.f.rf1=a.value;S.f.rf2=b.value;keep();$('rtClock').textContent='Saved '+m+' min as measured refill '+n+'.';renderAll()};
+
+function sums(){const h=shift(),rf=[raw('rf1'),raw('rf2')].filter(v=>v>0);
+ $('st2s').textContent=h?' · '+clk(h.s)+' to '+clk(h.e)+', '+h.hrs.toFixed(1)+' h'+(h.pm?' (finish read as afternoon)':''):'Set the start and finish times';
+ $('st3s').textContent=' · refill '+f(rf.length?avg(rf):(raw('refill')||0),1)+' min'+(num('tank')?', supply '+num('tank')+' L':'')}
+function renderUnits2(){const A=num('area'),c=cfg(),mode=S.f.mode||'days',ans=$('ans'),dp=$('dp');
+ $('lbDays').hidden=mode!=='days';$('lbOps').hidden=mode!=='people';$('mDays').classList.toggle('main',mode==='days');$('mPeople').classList.toggle('main',mode==='people');sums();
+ const big=t=>`<div class="flag ok" style="font-size:19px;line-height:1.45">${t}</div>`;
+ if(!A){ans.innerHTML=flag('','Enter the planned area.');dp.innerHTML='';return}
+ if(!c){ans.innerHTML=flag('','Complete the calibration first, then check the working day in Step 2.');dp.innerHTML='';return}
+ const one=sim(1,c,true),hp=one.ha;if(!hp){ans.innerHTML=flag('','The working day is too short for one knapsack. Check the times in Step 2.');dp.innerHTML='';return}
+ let team=null,t='';
+ if(mode==='days'){const d=Math.max(1,Math.round(num('goalDays'))||1),n=needPeople(A,d,c);
+  if(n){team=sim(n,c);t=big(`<b>${n} people</b> finish ${f(A,1)} ha in ${d} day${d>1?'s':''}.<br><span style="font-size:15px">That is ${f(n/(A/d),2)} people per ha per day.${c.tank?' Includes the water supply stops.':''}</span>`)}
+  else t=flag('bad',`Not possible in ${d} day${d>1?'s':''} with this water supply. Add days or increase the supply capacity in Step 3.`)}
+ else{const o=num('ops');
+  if(!o)t=flag('','Enter the people available above.');
+  else{team=sim(o,c);if(!team.ha)t=flag('bad','This team cannot finish a round in the working day. Check Step 2 and Step 3.');
+   else{const d=A/team.ha,w=Math.ceil(d-1e-9);t=big(`<b>${f(d,1)} days</b> for ${o} people to finish ${f(A,1)} ha.<br><span style="font-size:15px">Plan ${w} working day${w>1?'s':''}. The team does ${f(team.ha,1)} ha a day.</span>`)}}}
+ ans.innerHTML=t;
+ let h=`<div class="stats">${stat('Hectares per person per day',f(hp,2)+' ha')}${stat('Units per ha (people per ha per day)',f(1/hp,2))}${stat('Knapsacks per person per day',one.rounds)}${stat('One knapsack, from calibration',mm(c.work*60))}</div><div class="note">Refill time used: ${c.rfm?'average of your measured refills':'your estimate'} (${f(c.refill,1)} min). Walk to the water and back: ${f(c.trip,0)} min.</div>`;
+ if(team&&team.ha){const n=Math.round(team.water/(team.rounds*c.cap))||0;
+  h+=`<h3>The team${n?' of '+n+' people':''}</h3><div class="stats">${stat('Hectares per day',f(team.ha,2)+' ha')}${stat('Water used per day',f(team.water,0)+' L')}</div>${dayPlan(team)}`;
+  if(c.tank){const nm=sim(n,{...c,sh:{...c.sh,br:[]}}),sp=nm.ev.filter(e=>e.k==='supply').slice(0,4);
+   h+=sp.length?flag('',`Water supply is expected to run out at ${sp.map(e=>clk(e.a)).join(', ')}. Plan the meal breaks at these times so the team eats while the supply is refilled, or tick the box in Step 3 to let the app do it.`):flag('ok','The water supply lasts the whole day for this team.')}}
+ const rows=[1,2,3,5].map(d=>[d,needPeople(A,d,c)]);
+ h+=`<h3>People needed for ${f(A,1)} ha</h3><table><tr><th>Finish in days</th><th>People</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]??'–'}</td></tr>`).join('')}</table>`;
+ dp.innerHTML=h}
+function renderUnits3(){window.UC=null;const A=num('area'),c=cfg(),mode='people',ans=$('ans'),dp=$('dp'),jo=$('jo');
+ sums();
+ $('joComp').textContent='Compartment: '+($('comp').value||'enter it in Setup')+'  |  '+(A?f(A,1)+' ha':'enter the hectares in Setup');
+ const big=t=>`<div class="flag ok" style="font-size:19px;line-height:1.45">${t}</div>`,none=m=>{jo.innerHTML=flag('',m);ans.innerHTML='';dp.innerHTML=''};
+ if(!c)return none('Complete the calibration and set the start and finish times in the working day below.');
+ if(!A)return none('Enter the compartment size (ha) in Setup.');
+ const r=results(),F0=fc0(),workH=r.sacks*F0.work/3600,hrs=c.sh.hrs,ucal=workH/hrs,tot=A*ucal;
+ jo.innerHTML=`<div class="stats">${stat('Units per ha, from calibration',f(ucal,2))}${stat('Total units needed',f(tot,1))}</div><div class="note">1 unit = 1 person for 1 working day (${f(hrs,1)} h). This counts spraying time only: ${f(workH,1)} h per ha, with no walking to the water, refills or meals yet.</div>`;
+ const one=sim(1,c,true),hp=one.ha;if(!hp){ans.innerHTML=flag('','The working day is too short for one knapsack. Check the working day times.');dp.innerHTML='';return}
+ const uex=1/hp;window.UC={ucal,uex,tot:A/hp};let team=null,t='';
+ if(mode==='days'){const d=Math.max(1,Math.round(num('goalDays'))||1),n=needPeople(A,d,c);
+  if(n){team=sim(n,c);t=big(`<b>${n} people</b> finish ${f(A,1)} ha in ${d} day${d>1?'s':''}.${c.tank?'<br><span style="font-size:15px">Includes the water supply stops.</span>':''}`)}
+  else t=flag('bad',`Not possible in ${d} day${d>1?'s':''} with this water supply. Add days or increase the supply capacity in Water and refilling.`)}
+ else{const o=num('ops');
+  if(!o)t=flag('','Enter the team size.');
+  else{team=sim(o,c);if(!team.ha)t=flag('bad','This team cannot finish a round in the working day. Check the working day and water and refilling.');
+   else{const d=A/team.ha,w=Math.ceil(d-1e-9);t=big(`<b>${f(d,1)} days</b> for ${o} people to finish ${f(A,1)} ha.<br><span style="font-size:15px">Plan ${w} working day${w>1?'s':''}. The team does ${f(team.ha,1)} ha a day.</span>`)}}}
+ const dlt=(uex/ucal-1)*100,cyc=c.work+c.trip+c.refill;
+ t+=flag(Math.abs(dlt)<=10?'ok':'',`<b>Execution plan arrives at ${f(uex,2)} units per ha</b>, ${f(A/hp,1)} units for the job.<br>The calibration said ${f(ucal,2)} (${sg(dlt)}).<br>Each knapsack round is ${mm(cyc*60)}: ${mm(c.work*60)} spraying and ${f(c.trip+c.refill,0)} min walking to the water and refilling. Meals take ${f(c.sh.meal,0)} min a day and other lost time is ${f(c.loss*100,0)}%.${Math.abs(dlt)>10?'<br>To get closer to the calibration figure: move the water closer or refill faster. Plan the job with the execution figure.':''}`);
+ ans.innerHTML=t+budHtml();
+ let h=`<div class="note">Refill time used: ${c.rfm?'average of your measured refills':'your estimate'} (${f(c.refill,1)} min). Walk to the water and back: ${f(c.trip,0)} min. Each person does ${one.rounds} knapsacks a day.</div>`;
+ if(team&&team.ha){const n=Math.round(team.water/(team.rounds*c.cap))||0;
+  h+=`<h3>Day plan for ${n} people</h3><div class="stats">${stat('Hectares per day',f(team.ha,2)+' ha')}${stat('Water used per day',f(team.water,0)+' L')}</div>${dayPlan(team)}`;
+  if(c.tank){const sp=team.ev.filter(e=>e.k==='supply').slice(0,4);
+   h+=sp.length?flag('',`The truck still has to fill outside meal breaks at ${sp.map(e=>clk(e.a)).join(', ')}. To save this time, move a meal to one of these times in Meal breaks.`):flag('ok','No truck fill stops the work outside meal breaks.')}}
+ dp.innerHTML=h}
+{const _ra=renderAll;renderAll=function(){syncHrs();_ra();renderTeam();renderUnits3()};const _sh=show;show=function(n){_sh(n);if(n==='ctl'){renderTeam();setTimeout(renderTeam,60)}}}
+drawPre();
+async function dlApp(){const m=$('dlMsg'),name='PSC CHEM OPS.html';
+ try{if(typeof claude!=='undefined'&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:SRC0});m.textContent='Saved. Open the file in Chrome, tap the menu, then Add to Home screen.';return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SRC0],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent='Download started. Open the file in Chrome, tap the menu, then Add to Home screen.'}
+ catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save the file here. Open this page in your phone browser and try again.'}}
+$('dlApp').onclick=dlApp;
+/* one hour of meals: suggested around truck fills, supervisor can override */
+function mealUpdate(){const one=$('meal_mode').value==='one',d1=one?60:Math.min(45,Math.max(15,Math.round(raw('b1d')||30))),d2=60-d1;
+ $('m2row').hidden=one;$('lbB1d').hidden=one;$('b2d').value=d2;$('m1name').textContent=one?'Meal starts':'Breakfast starts';
+ const u1=hm(S.f.m1s),u2=hm(S.f.m2s);let s1=u1??(one?720:540),s2=u2??750;
+ const set=()=>{MEAL=one?[{s:s1,d:d1}]:[{s:s1,d:d1},{s:s2,d:d2}]};set();
+ let c=cfg(),matched=false;
+ if(c&&c.tank&&num('area')){const N=num('ops');
+  if(N){const find=(br,lo,hi)=>sim(N,{...c,sh:{...c.sh,br}}).ev.find(e=>e.k==='supply'&&e.a>=lo&&e.a<=hi);
+   if(u1==null){const x=find([],one?630:510,one?840:660);if(x){s1=Math.round(x.a);matched=true}}
+   if(!one&&u2==null){const x=find([{s:s1,d:d1}],Math.max(690,s1+d1+30),870);if(x){s2=Math.round(x.a);matched=true}}}}
+ if(!one&&u2==null&&s2<s1+d1)s2=s1+d1+120;
+ set();
+ $('b1s').value=clk(s1);$('b2s').value=clk(s2);
+ const sh=shift();let h=flag('ok',u1!=null||(!one&&u2!=null)?'Using the supervisor\'s meal times.':matched?'Suggested from the truck fill times.':'Usual meal times suggested. Enter the water supply capacity and refill time to match them to the truck fills.');
+ if(sh&&MEAL.some(m=>m.s<sh.s||m.s+m.d>sh.e))h+=flag('bad','A meal is outside the working day. Change the time.');
+ if(!one&&s2<s1+d1&&s1<s2+d2)h+=flag('bad','Breakfast and lunch overlap. Change one of the times.');
+ $('mealNote').innerHTML=h;mealFitShow()}
+function hm(v){if(!v)return null;const p=v.split(':');return +p[0]*60+ +p[1]}
+document.addEventListener('input',e=>{const id=e.target.id;if(id==='b1s'||id==='b2s'){S.f[id==='b1s'?'m1s':'m2s']=e.target.value;keep();renderAll()}});
+function mealClear(){delete S.f.m1s;delete S.f.m2s;keep();renderAll()}
+$('mealReset').onclick=mealClear;$('meal_mode').addEventListener('change',mealClear);
+/* meal shifter: move meals against the truck fills and see the effect */
+function mealFitShowOld(){const el=$('mealFit'),c=cfg(),N=num('ops');
+ if(!c||!N||!num('area')){el.innerHTML='';return}
+ const t=sim(N,c),out=t.ev.filter(e=>e.k==='supply'),inM=t.ev.filter(e=>e.k==='both');
+ let h=`<b>With these meal times</b> the team of ${N} does ${f(t.ha,2)} ha a day.`;
+ if(c.tank)h+=`<br>Truck fills during meals: ${inM.length?inM.map(e=>clk(e.a)).join(', '):'none'}.<br>Truck fills that stop the work: ${out.length?`<b>${out.length}</b> at ${out.slice(0,6).map(e=>clk(e.a)).join(', ')}${out.length>6?' and more':''}`:'none'}.`;
+ else h+='<br>Enter the water supply capacity and refill time in Water and refilling to see the truck fills.';
+ el.innerHTML=flag(c.tank&&out.length?'':'ok',h)}
+function mealMove(dm){const sh=shift();if(!sh)return;const w=$('mv_which').value,M=MEAL.map(x=>({...x})),idx=M.map((m,i)=>i).filter(i=>w==='all'||(w==='b'&&i===0)||(w==='l'&&i===1));
+ if(!idx.length)return;
+ const lo=Math.max(...idx.map(i=>sh.s-M[i].s)),hi=Math.min(...idx.map(i=>sh.e-M[i].d-M[i].s));
+ if(lo>hi)return;dm=Math.min(Math.max(dm,lo),hi);
+ idx.forEach(i=>{M[i].s+=dm});
+ if(M.length>1&&w==='b')M[0].s=Math.min(M[0].s,M[1].s-M[0].d);
+ if(M.length>1&&w==='l')M[1].s=Math.max(M[1].s,M[0].s+M[0].d);
+ S.f.m1s=clk(M[0].s);if(M[1])S.f.m2s=clk(M[1].s);keep();renderAll()}
+function mealBest(){const sh=shift(),c=cfg(),N=num('ops'),one=$('meal_mode').value==='one',el=$('mealFit');
+ if(!sh||!c||!N||!c.tank){el.innerHTML=flag('','To fit the meals to the truck fills, enter the team size (Execution plan) and the water supply capacity and refill time (Water and refilling).');return}
+ const D=MEAL.map(m=>m.d),win=one?[[660,810]]:[[480,630],[690,840]],cand=i=>{const a=[];for(let s=win[i][0];s<=win[i][1];s+=5)if(s>=sh.s&&s+D[i]<=sh.e)a.push(s);return a};
+ const sc=M=>{const o=sim(N,{...c,sh:{...c.sh,br:M}});return{ha:o.ha,out:o.ev.filter(e=>e.k==='supply').length}};
+ const cur=MEAL.map(m=>({...m})),now=sc(cur),L0=cand(0),L1=one?[null]:cand(1);let best=null;
+ L0.forEach(a=>L1.forEach(b=>{if(!one&&b<a+D[0])return;const M=one?[{s:a,d:D[0]}]:[{s:a,d:D[0]},{s:b,d:D[1]}],r=sc(M),mv=Math.abs(a-cur[0].s)+(one?0:Math.abs(b-cur[1].s));
+  if(!best||r.ha>best.ha+1e-9||(Math.abs(r.ha-best.ha)<=1e-9&&(r.out<best.out||(r.out===best.out&&mv<best.mv))))best={M,ha:r.ha,out:r.out,mv}}));
+ if(!best){el.innerHTML=flag('','No meal times fit inside the working day. Check the start and finish times.');return}
+ const same=best.M.every((m,i)=>m.s===cur[i].s);
+ if(same||!(best.ha>now.ha+1e-6||best.out<now.out)){el.insertAdjacentHTML('afterbegin',flag('ok','Your meal times are already the best fit for the truck fills.'));return}
+ S.f.m1s=clk(best.M[0].s);if(best.M[1])S.f.m2s=clk(best.M[1].s);keep();renderAll();
+ $('mealFit').insertAdjacentHTML('afterbegin',flag('ok',`<b>Best fit set.</b> ${one?'Meal':'Breakfast'} at ${clk(best.M[0].s)}${best.M[1]?', lunch at '+clk(best.M[1].s):''}. The team does ${f(best.ha,2)} ha a day (was ${f(now.ha,2)}). Truck fills that stop the work: ${best.out} (was ${now.out}).`))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b)mealMove(+b.dataset.mv)});
+$('mealBest').onclick=mealBest;
+/* finger sliders: meals, truck refill time, optimal fit */
+let OPTC={k:'',v:null};
+function mealOpt(){const sh=shift(),c=cfg(),N=num('ops');if(!sh||!c||!N||!c.tank)return null;
+ const one=$('meal_mode').value==='one',D=MEAL.map(m=>m.d),key=JSON.stringify([one,D,sh.s,sh.e,N,c.cap,c.per,c.work,c.trip,c.refill,c.tank,c.tankt,c.loss]);
+ if(OPTC.k===key)return OPTC.v;
+ const win=one?[[660,810]]:[[480,630],[690,840]],cand=i=>{const a=[];for(let s=win[i][0];s<=win[i][1];s+=5)if(s>=sh.s&&s+D[i]<=sh.e)a.push(s);return a};
+ const sc=M=>{const o=sim(N,{...c,sh:{...c.sh,br:M}});return{ha:o.ha,out:o.ev.filter(e=>e.k==='supply').length}};
+ const L0=cand(0),L1=one?[null]:cand(1),res=[];
+ L0.forEach(a=>L1.forEach(b=>{if(!one&&b<a+D[0])return;const r=sc(one?[{s:a,d:D[0]}]:[{s:a,d:D[0]},{s:b,d:D[1]}]);res.push({a,b,ha:r.ha,out:r.out})}));
+ let v=null;
+ if(res.length){let H=0;res.forEach(r=>{if(r.ha>H)H=r.ha});const t1=res.filter(r=>r.ha>=H-1e-9);let mo=1e9;t1.forEach(r=>{if(r.out<mo)mo=r.out});const opt=t1.filter(r=>r.out===mo),pos=[...new Set(opt.map(r=>r.a))].sort((x,y)=>x-y);
+  v={one,res,H,mo,opt,pos,sc,all:opt.length===res.length}}
+ OPTC={k:key,v};return v}
+function zone(min,max,ok){const st=5,G='#c3cfdc',Y='#2fcb8a',seg=[];if(!(max>min))return'';const pc=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));
+ for(let v=min;v<=max;v+=st){const col=ok(v)?Y:G,a=pc(v-st/2),b=pc(v+st/2);if(seg.length&&seg[seg.length-1].col===col)seg[seg.length-1].b=b;else seg.push({col,a,b})}
+ return 'linear-gradient(90deg,'+seg.map(s=>s.col+' '+s.a.toFixed(1)+'% '+s.b.toFixed(1)+'%').join(',')+')'}
+function dayBar(t,c){const s=c.sh.s,e=c.sh.e,sp=e-s,P=x=>Math.max(0,Math.min(100,(x-s)/sp*100)),col={meal:'#1d5c8c',both:'#14aeb4',supply:'#c0392b'};
+ let h='<div class="tl"><div class="tlw" style="width:'+P(t.fin)+'%"></div>';
+ t.ev.filter(x=>x.k!=='start').forEach(x=>{h+='<i style="left:'+P(x.a)+'%;width:'+Math.max(.8,P(x.b)-P(x.a))+'%;background:'+col[x.k]+'"></i>'});
+ h+='</div><div class="tlh">';for(let m=Math.ceil(s/60)*60;m<=e;m+=60)h+='<span style="left:'+P(m)+'%">'+String(Math.floor(m/60)).padStart(2,'0')+'</span>';
+ return h+'</div><div class="note"><span style="color:#2a9d57">■</span> spraying <span style="color:#1d5c8c">■</span> meal <span style="color:#14aeb4">■</span> meal and truck fill <span style="color:#c0392b">■</span> waiting for the truck</div>'}
+function sliderSync(){const box=$('slBox'),sh=shift(),c=cfg(),N=num('ops');
+ if(!sh){box.hidden=true;return}box.hidden=false;
+ const one=$('meal_mode').value==='one',link=!!S.f.link_on&&!one,O=mealOpt(),b=MEAL[0],l=MEAL[1]||null;
+ $('wrapB').hidden=link;$('wrapL').hidden=one||link;$('wrapBoth').hidden=!link;$('lnkL').hidden=one;$('lnk').checked=!!S.f.link_on;
+ const A=O?new Set(O.opt.map(o=>o.a)):null,B=O?new Set(O.opt.map(o=>o.b)):null,P=O?new Set(O.opt.map(o=>o.a+','+o.b)):null;
+ const setR=(id,lo,hi,val,ok)=>{const e=$(id);lo=Math.min(lo,val);hi=Math.max(hi,val);e.min=lo;e.max=hi;e.step=5;e.value=val;e.style.setProperty('--trk',ok&&O&&!O.all?zone(lo,hi,ok):'')};
+ if(one){setR('sl_b',Math.max(660,sh.s),Math.min(810,sh.e-b.d),b.s,v=>A.has(v));$('lblB').textContent='Meal starts '+clk(b.s)+', back at '+clk(b.s+b.d)}
+ else if(link){const gap=l.s-b.s;setR('sl_both',Math.max(480,sh.s),Math.min(630,840-gap,sh.e-l.d-gap),b.s,v=>P.has(v+','+(v+gap)));$('lblBoth').textContent='Breakfast '+clk(b.s)+' · Lunch '+clk(l.s)}
+ else{setR('sl_b',Math.max(480,sh.s),Math.min(630,sh.e-b.d,l.s-b.d),b.s,v=>A.has(v));setR('sl_l',Math.max(690,sh.s,b.s+b.d),Math.min(840,sh.e-l.d),l.s,v=>B.has(v));
+  $('lblB').textContent='Breakfast starts '+clk(b.s)+', back at '+clk(b.s+b.d);$('lblL').textContent='Lunch starts '+clk(l.s)+', back at '+clk(l.s+l.d)}
+ const tv=raw('tankt')||0,tk=$('sl_truck');tk.max=Math.max(120,tv);tk.value=tv;$('tkLbl').textContent=tv?'Truck is back '+tv+' min after it runs empty':'Truck is back at once (0 min)';
+ const tf=$('truckFit'),of=$('optFit'),so=$('sl_opt');
+ if(!c||!N||!c.tank){tf.innerHTML=flag('','Enter the team size and the water supply capacity (Water and refilling) to see when the truck runs empty.');so.disabled=true;so.min=0;so.max=0;so.value=0;$('optLbl').textContent='–';of.innerHTML='';return}
+ const nm=sim(N,{...c,sh:{...c.sh,br:[]}}),emp=nm.ev.filter(e=>e.k==='supply'),now=sim(N,c),unl=sim(N,c,true),out=now.ev.filter(e=>e.k==='supply'),wait=out.reduce((a,e)=>a+(e.b-e.a),0),loss=Math.max(0,unl.ha-now.ha);
+ tf.innerHTML=flag(emp.length?'':'ok',emp.length?'The truck runs empty at about <b>'+emp.slice(0,6).map(e=>clk(e.a)).join(', ')+'</b> if no meal is planned around it.':'The supply lasts the whole day.')+flag(out.length?'bad':'ok',out.length?'With your meal times the team waits for the truck <b>'+out.length+' time'+(out.length>1?'s':'')+'</b> ('+Math.round(wait)+' min in all) and loses <b>'+loss.toFixed(2)+' ha</b> a day ('+(unl.ha?loss/unl.ha*100:0).toFixed(0)+'%).':'With your meal times the truck never stops the work.');
+ if(!O||!O.pos.length){so.disabled=true;so.min=0;so.max=0;so.value=0;$('optLbl').textContent='No optimal times found';of.innerHTML='';return}
+ const pos=O.pos,cur=b.s,idx=pos.reduce((bi,v,i)=>Math.abs(v-cur)<Math.abs(pos[bi]-cur)?i:bi,0),a=pos[idx],l0=l?l.s:0,pair=O.opt.filter(o=>o.a===a).sort((x,y)=>Math.abs((x.b||0)-l0)-Math.abs((y.b||0)-l0))[0];
+ so.disabled=pos.length<2;so.min=0;so.max=pos.length-1;so.value=idx;
+ const isNow=b.s===pair.a&&(one||l.s===pair.b),nowR=O.sc(MEAL.map(m=>({...m})));
+ $('optLbl').textContent=(one?'Meal ':'Breakfast ')+clk(pair.a)+(one?'':' · Lunch '+clk(pair.b));
+ const gain=O.H-nowR.ha;
+ of.innerHTML=(O.all?flag('ok','Any meal time gives the same production with this truck. The supply never costs working time.'):isNow?flag('ok','<b>Your meal times are optimal.</b> The truck fills during the meals: '+O.H.toFixed(2)+' ha a day, '+O.mo+' stops outside meals.'):flag('','Slide to set an optimal fit. Managed truck: <b>'+O.H.toFixed(2)+' ha a day</b> with '+O.mo+' truck stops outside meals. Your times give '+nowR.ha.toFixed(2)+' ha'+(gain>0.005?' ('+gain.toFixed(2)+' ha less)':'')+' and '+nowR.out+' stops.'))+(pos.length>1||O.all?'':'<div class="note">Only one best fit.</div>')}
+function mealFitShow(){const el=$('mealFit'),c=cfg(),N=num('ops');sliderSync();
+ if(!c||!N||!num('area')){el.innerHTML='';return}
+ const t=sim(N,c),out=t.ev.filter(e=>e.k==='supply'),inM=t.ev.filter(e=>e.k==='both');
+ let h='<b>With these meal times</b> the team of '+N+' does '+t.ha.toFixed(2)+' ha a day.';
+ if(c.tank)h+='<br>Truck fills during meals: '+(inM.length?inM.map(e=>clk(e.a)).join(', '):'none')+'.<br>Truck fills that stop the work: '+(out.length?'<b>'+out.length+'</b> at '+out.slice(0,6).map(e=>clk(e.a)).join(', ')+(out.length>6?' and more':''):'none')+'.';
+ el.innerHTML=dayBar(t,c)+flag(c.tank&&out.length?'':'ok',h)}
+let slRaf=0;const slGo=()=>{if(slRaf)return;slRaf=requestAnimationFrame(()=>{slRaf=0;keep();renderAll()})};
+function slApply(kind,val){let b=MEAL[0].s,l=MEAL[1]?MEAL[1].s:null;const d0=MEAL[0].d;
+ if(kind==='b')b=val;else if(kind==='l')l=val;else{const gap=l-b;b=val;l=val+gap}
+ if(l!=null){if(kind==='b')b=Math.min(b,l-d0);if(kind==='l')l=Math.max(l,b+d0)}
+ S.f.m1s=clk(b);if(l!=null)S.f.m2s=clk(l);slGo()}
+[['sl_b','b'],['sl_l','l'],['sl_both','both']].forEach(x=>$(x[0]).addEventListener('input',e=>slApply(x[1],+e.target.value)));
+$('sl_truck').addEventListener('input',e=>{const v=e.target.value;$('tankt').value=v;S.f.tankt=v;slGo()});
+$('sl_opt').addEventListener('input',e=>{const O=mealOpt();if(!O||!O.pos.length)return;const a=O.pos[Math.min(+e.target.value,O.pos.length-1)],l0=MEAL[1]?MEAL[1].s:0,cs=O.opt.filter(o=>o.a===a).sort((x,y)=>Math.abs((x.b||0)-l0)-Math.abs((y.b||0)-l0));if(!cs.length)return;
+ S.f.m1s=clk(a);if(!O.one)S.f.m2s=clk(cs[0].b);slGo()});
+$('lnk').addEventListener('change',e=>{S.f.link_on=e.target.checked;keep();renderAll()});
+{const r=renderAll;renderAll=function(){mealUpdate();r()}}
+/* saved calibrations */
+function snapshot(){const f={},C=S.cond||{},extra={};document.querySelectorAll('[data-sv]').forEach(e=>f[e.id]=e.value);['m1s','m2s','bud_man','align_on'].forEach(k=>{if(S.f[k]!==undefined)extra[k]=S.f[k]});
+ return JSON.parse(JSON.stringify({f,extra,walks:S.walks,waters:S.waters,chems:S.chems,pre:S.pre,map:S.map,cond:{custom:C.custom||[],sel:C.sel||{},photos:[],photoCount:(C.photos||[]).length}}))}
+$('saveCal').onclick=()=>{if(!S.walks.length||!S.waters.length){$('saveMsg').textContent='Save at least one walk and one water collection first.';return}
+ S.saved=S.saved||[];const r=results();S.saved.unshift({id:Date.now(),name:`${$('comp').value||'No compartment'}, ${$('date').value}, ${$('method').selectedOptions[0].text}`,rate:r.rate,complete:S.walks.length>=3&&S.waters.length>=3,snap:snapshot()});
+ keep();$('saveMsg').textContent='Calibration saved. Find it on the Home screen.';renderHome()};
+function renderSaved(){const l=S.saved||[];$('saved').innerHTML=l.length?l.map(x=>`<div class="svc"><div class="svh"><b>${esc(x.name)}</b><span class="svr">${f(x.rate,0)} L/ha${x.complete?'':' (incomplete)'}</span></div><div class="row"><button data-open="${x.id}">Open</button><button data-sheet="${x.id}" class="main">View sheet</button><button data-delc="${x.id}">Delete</button></div></div>`).join(''):'<div class="note">No saved calibrations yet. Use Save calibration on the Water page.</div>'}
+function loadCal(id){const r=(S.saved||[]).find(x=>x.id===id);if(!r)return;stopC();T=null;const n=JSON.parse(JSON.stringify(r.snap));S.walks=n.walks||[];S.waters=n.waters||[];S.chems=n.chems||[];S.f=Object.assign({},n.f,n.extra||{});S.pre=n.pre||{};S.map=n.map||{E:[],A:[]};S.cond=n.cond?Object.assign({custom:[],sel:{},photos:[]},n.cond):{custom:(S.cond&&S.cond.custom)||[],sel:{},photos:[]};chemRows();
+ document.querySelectorAll('[data-sv]').forEach(el=>{if(n.f[el.id]!==undefined)el.value=n.f[el.id]});S.prev=$('method').value;keep();renderAll();renderCond();drawPre();show('water')}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openHist(+o.dataset.open);
+ const d=e.target.closest('[data-delc]');if(d){if(d.dataset.armed){S.saved=S.saved.filter(x=>x.id!==+d.dataset.delc);keep();renderHome()}else{d.dataset.armed=1;d.textContent='Tap again';setTimeout(()=>{d.dataset.armed='';d.textContent='Delete'},3000)}}});
+/* view the sheet of a saved calibration without replacing the current one */
+let VIEW=null;
+function withSaved(fn){const x=VIEW!=null&&(S.saved||[]).find(c=>c.id===VIEW);if(!x)return fn();
+ const els=[...document.querySelectorAll('[data-sv]'),$('dist')],old=els.map(e=>e.value),cur={walks:S.walks,waters:S.waters,chems:S.chems,pre:S.pre},n=x.snap;
+ try{S.walks=n.walks;S.waters=n.waters;S.chems=n.chems;S.pre=n.pre||{};els.forEach(e=>{e.value=n.f[e.id]??''});$('dist').value=(num('leg1')+num('leg2'))||'';return fn(!n.pre)}
+ finally{Object.assign(S,cur);els.forEach((e,i)=>{e.value=old[i]})}}
+{const _sd=sheetDoc,_fn=fname;
+ sheetDoc=function(){return withSaved(noPre=>{const d=_sd();if(noPre)d.forEach(b=>b.kv&&b.kv.forEach(k=>{if(k[0]==='Pre-calibration checklist')k[1]='Not recorded'}));return d})};
+ fname=ext=>withSaved(()=>_fn(ext))}
+$('viewSheet').onclick=()=>{VIEW=null;openSheet()};
+$('sBack').onclick=()=>show(VIEW!=null?(FROM==='hist'?'hist':'home'):'chem');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(b){VIEW=+b.dataset.sheet;FROM='home';openSheet()}});
+/* saved calibration history: step 1 to 8, read-only, never touches the current operation */
+let HIST=null,FROM=null;
+const MNAME={strip:'Strip spray',spot:'Spot spray',cone:'Protective cone spray'};
+const hkv=rows=>{const r=rows.filter(k=>k[1]!==''&&k[1]!=null);return r.length?'<table>'+r.map(k=>`<tr><th>${esc(k[0])}</th><td>${esc(k[1])}</td></tr>`).join('')+'</table>':''};
+const htab=(head,rows)=>'<table><tr>'+head.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</table>';
+function histHarvest(x){const n=x.snap,H={},cur={f:S.f,walks:S.walks,waters:S.waters,chems:S.chems,pre:S.pre,map:S.map,cond:S.cond},old={};
+ document.querySelectorAll('[data-sv]').forEach(e=>old[e.id]=e.value);HOLD=true;
+ try{
+  S.f=Object.assign({},n.f,n.extra||{});S.walks=n.walks||[];S.waters=n.waters||[];S.chems=n.chems||[];S.pre=n.pre||{};S.map=n.map||{E:[],A:[]};S.cond=n.cond||{custom:[],sel:{},photos:[]};
+  chemInputs();document.querySelectorAll('[data-sv]').forEach(e=>{e.value=n.f[e.id]??''});
+  renderAll();
+  const V=id=>{const e=$(id);return e?e.value:''},st=strip(),u=uname(),U=u[0].toUpperCase()+u.slice(1)+'s',dist=num('dist');
+  const all=PRE.flatMap(g=>g[1]),cnt=all.filter(i=>S.pre[i[0]]).length;
+  H.pre=n.pre?`<div class="note"><b>${cnt} of ${all.length} ticked</b></div><details class="guide"><summary>Show the checklist</summary><div style="padding:0 12px 10px">${PRE.map(g=>`<h3>${esc(g[0])}</h3>`+g[1].map(i=>`<div class="note">${S.pre[i[0]]?'✓':'–'} ${esc(i[1])}</div>`).join('')).join('')}</div></details>`:'<div class="note">The checklist was not recorded when this was saved.</div>';
+  const sel=(S.cond&&S.cond.sel)||{},conds=Object.keys(sel).map(k=>k+(sel[k].r?' ('+sel[k].r+')':'')).join(', '),pc=(S.cond&&S.cond.photoCount)||0;
+  H.setup=hkv([['Application method',MNAME[V('method')]||''],['Date',V('date')],['Compartment',V('comp')],['Supervisor',V('sup')],['Operator',V('oper')],['Knapsack and nozzle',V('equip')],['Knapsack size (L)',V('cap')],['Compartment size (ha)',V('area')],['Budgeted units per ha',V('bud_uha')],['Budgeted units planned',V('bud_units')],['Conditions',conds],['Photos taken',pc?pc+' (photos are not kept in the saved copy)':''],['Terrain: flat (%)',V('ter_flat')],['Terrain: steep (%)',V('ter_steep')],['Terrain: variable (%)',V('ter_var')],['Test route going (m)',V('leg1')],['Test route return (m)',V('leg2')],['Distance for one walk (m)',V('dist')],['Swathe width (m)',st?V('width'):''],[U+' in one test',st?'':V('n')],[U+' per ha, override',st?'':V('dens')],['Trees counted',st?'':V('cnt')],['Counted area (ha)',st?'':V('carea')],['Row spacing (m)',st?'':V('rowsp')],['Spacing in the row (m)',st?'':V('treesp')],['Expected walking speed (m/s)',V('expw')],['Expected pumping actions per minute',V('expp')],['Suggested water rate, low (L/ha)',V('tmin')],['Suggested water rate, high (L/ha)',V('tmax')]]);
+  const WW=W();
+  H.walk=S.walks.length?htab(['Walk','Time','Pumps','Per pump',st?'Speed':'Spray each'],S.walks.map((w,i)=>['Walk '+(i+1),w.sec.toFixed(1)+' s',w.strokes,w.interval?w.interval.toFixed(2)+' s':'–',st?(dist/w.sec).toFixed(2)+' m/s':(w.sprays?(w.spray/w.sprays).toFixed(1)+' s':'–')]))+`<div class="stats">${stat('Average walking time',f(avg(S.walks.map(w=>w.sec)),1)+' s')}${stat('Pumps per minute',f(WW.interval?60/WW.interval:0,0))}</div>`+$('chk').innerHTML:'';
+  H.water=S.waters.length?htab(['Trial','Collected','Pumps','Time'],S.waters.map((w,i)=>['Water '+(i+1),(w.ml/1000).toFixed(2)+' L',w.strokes||'–',w.sec?w.sec.toFixed(1)+' s':'–']))+$('res').innerHTML+$('rchk').innerHTML:'';
+  const pcs=S.chems.filter(c=>parseFloat(c.dose)>0);
+  H.chem=pcs.length?hkv(pcs.map(c=>[c.name||'Unnamed',c.dose+' '+(UNITS.find(q=>q[0]===c.unit)||[0,''])[1]]))+$('mix').innerHTML:'';
+  const one=V('meal_mode')==='one',meals=one?V('b1s')+' for 60 min':V('b1s')+' for '+V('b1d')+' min, and '+V('b2s')+' for '+V('b2d')+' min';
+  H.plan=hkv([['Planned area (ha)',V('area')],['Team size',V('ops')],['Start time',V('t_start')],['Finish time',V('t_end')],['Working hours per day',V('hrs')],['Other lost time (%)',V('allow')],['Walk to the water and back (min)',V('trip')],['Refill time, estimated (min)',V('refill')],['Measured refill 1 (min)',V('rf1')],['Measured refill 2 (min)',V('rf2')],['Water supply capacity (L)',V('tank')],['Supply refill or tanker return (min)',V('tankt')],['Meal breaks',V('b1s')?meals:'']])+$('jo').innerHTML+$('ans').innerHTML+$('dp').innerHTML+$('plan').innerHTML;
+  const hasC=V('c_full')!=='',hasT=V('tm_t')!==''||V('tm_a')!=='',g=mapGeo();let c7='';
+  if(hasC)c7+='<h3>Control check</h3>'+hkv([['Measured area (ha)',V('c_area')],['Full knapsacks used',V('c_full')],['Litres in the part knapsack',V('c_part')],[U+' treated',st?'':V('c_units')]])+$('cres').innerHTML;
+  if(hasT)c7+='<h3>Team timing control</h3>'+hkv([['Sprayers in the team',V('tm_n')],['Full knapsacks each',V('tm_k')],['Time until the last knapsack was empty (min)',V('tm_t')],['Area covered (ha)',V('tm_a')]])+$('tmExp').innerHTML+$('tmRes').innerHTML;
+  if(g)c7+='<h3>Map check</h3>'+hkv([['Expected points marked',S.map.E.length],['Actual points marked',S.map.A.length],['Expected block (ha)',g.ae?(g.ae/10000).toFixed(2):''],['Sprayed block (ha)',g.aa?(g.aa/10000).toFixed(2):'']]);
+  H.ctl=c7;
+  const pr1=prods(1),hasA=['a_ha','a_units','a_full','a_part','a_ops','a_hrs'].some(id=>V(id)!=='')||pr1.some((p,i)=>V('ac'+i)!=='');
+  H.aud=hasA?hkv([['Hectares completed',V('a_ha')],[U+' treated',st?'':V('a_units')],['Full knapsacks used',V('a_full')],['Litres in the part knapsack',V('a_part')],['Operators',V('a_ops')],['Hours worked, each operator',V('a_hrs')]].concat(pr1.map((p,i)=>['Actual '+p.name+' used ('+(solid(p.unit)?'g':'mL')+')',V('ac'+i)]),[['Reasons for deviations',V('a_why')],['Corrective actions',V('a_fix')],['Supervisor approval',V('a_sup')],['Contractor approval',V('a_con')]]))+$('ares').innerHTML:'';
+ }finally{Object.assign(S,cur);chemInputs();document.querySelectorAll('[data-sv]').forEach(e=>{if(old[e.id]!==undefined)e.value=old[e.id]});HOLD=false;renderAll()}
+ return H}
+const HSTEPS=[['1','Check','pre'],['2','Setup','setup'],['3','Walk and pump test','walk'],['4','Water output','water'],['5','Chemical plan','chem'],['6','Production plan','plan'],['7','Control check','ctl'],['8','Audit','aud']];
+function openHist(id){const x=(S.saved||[]).find(c=>c.id===id);if(!x)return;HIST=id;let H=null;
+ try{H=histHarvest(x)}catch(e){H=null}
+ const d=new Date(x.id);
+ $('hSub').textContent=x.name+' · saved '+d.toLocaleDateString('en-CA')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ $('hBody').innerHTML=H?`<div class="stats">${stat('Water per ha',f(x.rate,0)+' L')}${stat('Status',x.complete?'Complete':'Incomplete')}${stat('Walks saved',((x.snap.walks||[]).length)+' of 3')}${stat('Water collected',((x.snap.waters||[]).length)+' of 3')}</div>`+HSTEPS.map(s=>`<section><h2>${s[0]}. ${s[1]}</h2>${H[s[2]]||'<div class="note">Nothing was recorded for this step.</div>'}</section>`).join(''):flag('bad','This saved calibration could not be read.');
+ $('hMsg').textContent='';$('hCont').textContent='Continue with this calibration';$('hCont').dataset.armed='';show('hist')}
+$('hSheet').onclick=()=>{if(HIST==null)return;VIEW=HIST;FROM='hist';openSheet()};
+$('hCont').onclick=()=>{const b=$('hCont');if(HIST==null)return;if(b.dataset.armed){b.dataset.armed='';loadCal(HIST)}else{b.dataset.armed=1;b.textContent='Tap again: this replaces the current operation';setTimeout(()=>{b.dataset.armed='';b.textContent='Continue with this calibration'},4000)}};
+(function(){if(!S.mig1630){if(S.f.t_end==='15:30')S.f.t_end='16:00';S.mig1630=1;keep()}
+ document.querySelectorAll('[data-sv]').forEach(el=>{if(S.f[el.id]!==undefined)el.value=S.f[el.id]});S.prev=$('method').value;
+ if(!$('date').value)$('date').value=new Date().toLocaleDateString('en-CA');chemRows();tapLabel();phaseLabel();live();renderAll();show(S.tab||'home')})();
+</script>
+</body></html>
