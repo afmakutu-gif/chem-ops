@@ -10,6 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').then(function(r){document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update().catch(function(){})})}).catch(function(){})}catch(e){}})}</script>
+<meta name="application-name" content="PSC CHEM OPS"><meta name="apple-mobile-web-app-title" content="PSC CHEM OPS">
 <title>PSC CHEM OPS</title>
 <meta name="claude:search" content="A phone app for forestry knapsack spray calibration: strip, spot and protective cone spraying. Tap the pump up and down while walking, replay that rhythm with beeps for the water test, then plan water, chemical and production, run a control check on a hectare and audit actual against calibration.">
 <style>
@@ -145,8 +146,27 @@ html body th{font-weight:800;color:var(--mute)}
 .st{font-weight:900;letter-spacing:.3px}.gd{color:var(--ok)}.bd{color:var(--bad)}
 </style>
 
+<style id="splashcss">
+#splash{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 38%,#12385a 0,#0a1429 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:spOut .55s ease 2.55s forwards}
+#splash .spTree{width:150px;height:150px;transform-origin:50% 90%;animation:spTree 1s cubic-bezier(.2,1.4,.4,1) .15s both}
+#splash .spGlow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(123,224,74,.35),transparent 65%);animation:spGlow 1.6s ease-out .1s both}
+#splash .spWrap{position:relative;display:flex;align-items:center;justify-content:center;width:260px;height:200px}
+#splash .spName{font:800 30px/1.1 system-ui,sans-serif;letter-spacing:.12em;margin-top:6px;display:flex;gap:.06em}
+#splash .spName span{display:inline-block;opacity:0;transform:translateY(16px);animation:spLet .5s ease both}
+#splash .spSub{font:700 13px system-ui,sans-serif;letter-spacing:.2em;color:#8fe3bd;margin-top:10px;opacity:0;animation:spFade .6s ease 1.5s forwards}
+#splash .spBar{width:150px;height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:26px;overflow:hidden}
+#splash .spBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fbf4a,#d4a64a);animation:spBar 2.1s ease .35s forwards}
+@keyframes spTree{0%{transform:scale(.2) translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spGlow{0%{transform:scale(.3);opacity:0}60%{opacity:1}100%{transform:scale(1.15);opacity:.55}}
+@keyframes spLet{to{opacity:1;transform:none}}
+@keyframes spFade{to{opacity:1}}
+@keyframes spBar{to{width:100%}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
 </head>
-<body><svg style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<body><div id="splash" aria-hidden="true" onclick="this.style.display='none'"><div class="spWrap"><div class="spGlow"></div><svg class="spTree" viewBox="0 0 76 66"><use href="#tree" x="6" y="0" width="64" height="56"/><path d="M2 60C22 49 48 52 74 40C56 60 26 65 2 60Z" fill="#3fbf4a"/><path d="M10 60C28 54 50 54 68 46C52 58 30 62 10 60Z" fill="#9be35a" opacity=".85"/></svg></div><div class="spName"><span style="animation-delay:0.85s">P</span><span style="animation-delay:0.90s">S</span><span style="animation-delay:0.95s">C</span><span style="animation-delay:1.00s">&nbsp;</span><span style="animation-delay:1.05s">C</span><span style="animation-delay:1.10s">H</span><span style="animation-delay:1.15s">E</span><span style="animation-delay:1.20s">M</span><span style="animation-delay:1.25s">&nbsp;</span><span style="animation-delay:1.30s">O</span><span style="animation-delay:1.35s">P</span><span style="animation-delay:1.40s">S</span></div><div class="spSub">INFIELD CALIBRATION APP</div><div class="spBar"><i></i></div></div>
+<svg style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
 <symbol id="i-operation" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h6"/></symbol>
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
 <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></symbol>
