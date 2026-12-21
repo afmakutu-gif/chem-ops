@@ -322,6 +322,13 @@ html body th{font-weight:800;color:var(--mute)}
 <div class="row"><button id="sCopy">Copy sheet text</button></div><div id="sMsg" class="note"></div><textarea id="sOut" rows="8" hidden readonly></textarea>
 <div id="sheet" class="sheet"></div></div>
 <div class="tab" id="t-ctl"><div class="banner"><svg class="ic"><use href="#i-pin"/></svg><div><b>Control Check</b><span>Verify spraying on a larger area against the calibration.</span></div></div>
+<section data-sub="i-ruler"><h2>Control run: premark or run-out</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li><b>Method 1, run-out:</b> pick a section. The team starts together with full knapsacks. Each sprayer marks the spot where the knapsack runs empty. Measure the distance walked (tape, wheel or GPS) and enter one distance per knapsack.</li><li><b>Method 2, premark:</b> the app works out how far one knapsack should go from the calibration (for example 25 knapsacks per ha). Peg that distance for each sprayer before the run. The team sprays and marks where they actually ran empty.</li><li>Enter the distances. The app works out the area, the knapsacks per ha and the water per ha, and compares them with the calibration.</li><li>Adjust the pace and nozzle, or set the pegs for the next run from the actual result.</li></ol></details>
+<div class="note"><b>Method 1, run-out.</b> Team sprays with full knapsacks. Mark where each one runs empty. Work out ha and knapsacks per ha.<br><b>Method 2, premark.</b> Peg the area first from the calibration. Team sprays. Reconcile where they ran empty against the pegs, then adjust.</div>
+<div class="row"><label>Swathe width (m)<input id="ro_w" type="number" inputmode="decimal" data-sv></label><label>Knapsacks per ha to premark<input id="ro_k" type="number" inputmode="decimal" placeholder="calibration" data-sv></label></div>
+<div id="roPeg"></div>
+<label>Distance each sprayer walked when the knapsack ran empty (m). One per knapsack, separated by commas or spaces.<input id="ro_d" type="text" inputmode="text" placeholder="e.g. 395, 410, 380, 402" data-sv></label>
+<div class="row"><button id="roSend">Send area to team control</button><button id="roClr">Clear distances</button></div>
+<div id="roRes"></div></section>
 <section><h2>Control check</h2><details class="guide"><summary><svg class="ic"><use href="#i-info"/></svg>Guide: how to complete this section</summary><ol><li>Spray a measured area, for example 1 ha.</li><li>Count the full knapsacks. Enter a part-filled knapsack in litres.</li><li>The app compares water per hectare with the calibration.</li><li>In line is within 5%, acceptable within 10%. Over that, read the causes and corrections.</li></ol></details><div class="note">Spray a measured area, for example 1 ha, and count the knapsacks. Enter a part-filled knapsack in litres, never as a full one.</div>
 <div class="row"><label>Measured area (ha)<input id="c_area" type="number" inputmode="decimal" value="1" data-sv></label><label>Full knapsacks used<input id="c_full" type="number" inputmode="numeric" data-sv></label></div>
 <div class="row"><label>Litres in the part knapsack<input id="c_part" type="number" inputmode="decimal" data-sv></label><label class="unit"><span class="U">Spots</span> treated<input id="c_units" type="number" inputmode="numeric" data-sv></label></div>
@@ -1506,6 +1513,31 @@ function refillStatus(){$('truck_full').checked=!!S.f.truck_full_on;$('rp_ok').c
 $('rpGps').onclick=()=>{const m=$('rpMsg');if(!navigator.geolocation){m.textContent='GPS is not available here.';return}
  m.textContent='Getting the GPS fix...';navigator.geolocation.getCurrentPosition(p=>{const v=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+' (\u00b1'+Math.round(p.coords.accuracy)+' m)';$('rp_gps').value=v;S.f.rp_gps=v;keep();m.textContent='Refill point marked.';renderAll()},er=>{m.textContent=er&&er.code===1?'GPS is blocked. Allow location for this app.':'No GPS fix. Move to open sky and try again.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
 {const _rr=renderAll;renderAll=function(){_rr();refillStatus()}}
+/* run-out control: premark and reconcile */
+function runRes(){const r=results(),cap=num('cap'),wd=raw('ro_w')||num('width')||0,k0=raw('ro_k')||r.sacks||0,peg=k0>0&&wd>0?10000/(k0*wd):0,n=num('tm_n'),k=num('tm_k')||1;
+ let pg='';
+ if(!(cap>0)||!(k0>0))pg=flag('','Complete the water calibration first, or enter the knapsacks per ha to premark.');
+ else if(!(wd>0))pg=flag('','Enter the swathe width to get the peg distance.');
+ else{const area=n?n*k/k0:0;pg='<div class="stats">'+stat('Knapsacks per ha',f(k0,2))+stat('Water rate',f(k0*cap,0)+' L/ha')+stat('One knapsack covers',f(10000/k0,0)+' m²')+stat('Peg distance per knapsack',f(peg,0)+' m')+(n?stat('Team block',f(area,2)+' ha'):'')+(n?stat('Block shape',n+' strips, '+f(n*wd,0)+' m wide by '+f(peg*k,0)+' m long'):'')+'</div><div class="note">Peg each sprayer at '+f(peg,0)+' m from the start line'+(k>1?' for each knapsack':'')+'. A sprayer who runs empty before the peg is putting on too much water.</div>'}
+ const d=(($('ro_d')&&$('ro_d').value)||'').match(/\d+(\.\d+)?/g),D=d?d.map(Number).filter(x=>x>0):[];
+ let rs='';
+ if(!D.length)rs=flag('','Enter the distances walked when the knapsacks ran empty.');
+ else if(!(cap>0)||!(wd>0))rs=flag('','Enter the swathe width and complete the water calibration to reconcile.');
+ else{const av=avg(D),mn=Math.min(...D),mx=Math.max(...D),tot=D.reduce((a,b)=>a+b,0),ha=tot*wd/10000,perK=av*wd/10000,kha=1/perK,rt=cap*kha,rows=[];
+  rs='<div class="stats">'+stat('Knapsacks used',String(D.length))+stat('Area covered',f(ha,2)+' ha')+stat('Average walked per knapsack',f(av,0)+' m')+stat('Shortest to longest',f(mn,0)+' to '+f(mx,0)+' m')+stat('Actual knapsacks per ha',f(kha,2))+stat('Actual water per ha',f(rt,0)+' L/ha')+'</div>';
+  if(k0>0&&peg>0){const pr=pct(rt,k0*cap),[c,tx]=lvl(pr),wc=waterCause(pr);
+   rs+=tbl([row('Metres per knapsack',peg,av,' m',0),row('Knapsacks per ha',k0,kha,'',2),row('Water per ha',k0*cap,rt,' L/ha',0)]);
+   const sh=D.filter(x=>x<peg*.95).length,on=D.filter(x=>x>=peg*.95&&x<=peg*1.05).length,lg=D.filter(x=>x>peg*1.05).length;
+   rs+='<div class="note">Against the peg: '+sh+' ran empty short of it, '+on+' on it, '+lg+' went past it.</div>';
+   rs+=c==='ok'?flag('ok','<b>'+tx+'</b><br>The team ran empty within '+sg(pct(av,peg))+' of the peg. Pegs for the next run can stay at '+f(peg,0)+' m.'):note('bad',tx+': the team ran empty '+sg(pct(av,peg))+' from the peg ('+sg(pr)+' water per ha)',wc.c,wc.x.concat(['Do not change the product dose to fix this. Repeat the run once the pace is corrected']));
+   if(c!=='ok')rs+=flag('','<b>Next run if the pace is held as sprayed:</b> peg at '+f(av,0)+' m per knapsack ('+f(kha,2)+' knapsacks per ha, '+f(rt,0)+' L/ha). Chemical per ha changes with the water rate, so only do this if that rate is acceptable.')}
+  const odd=D.map((x,i)=>[x,i+1]).filter(q=>Math.abs(q[0]-av)/av>.15);
+  if(odd.length)rs+=flag('','Outside 15% of the average: '+odd.map(q=>'No. '+q[1]+' ('+f(q[0],0)+' m)').join(', ')+'. Check the pace, pumping and nozzle for these sprayers.');
+  if(mx>0&&(mx-mn)/av>.25)rs+=flag('bad','Large spread between sprayers ('+f((mx-mn)/av*100,0)+'% of the average). Re-train pace and pumping before judging the calibration.')}
+ $('roPeg').innerHTML=pg;$('roRes').innerHTML=rs;return D}
+$('roSend').onclick=()=>{const D=runRes(),wd=raw('ro_w')||num('width')||0;if(!D.length||!(wd>0)){$('roRes').innerHTML+=flag('bad','Enter the swathe width and distances first.');return}$('tm_a').value=(D.reduce((a,b)=>a+b,0)*wd/10000).toFixed(2);S.f.tm_a=$('tm_a').value;keep();renderAll()};
+let roArm=0;$('roClr').onclick=()=>{if(!roArm){roArm=1;$('roClr').textContent='Tap again to clear';setTimeout(()=>{roArm=0;$('roClr').textContent='Clear distances'},3000);return}roArm=0;$('roClr').textContent='Clear distances';$('ro_d').value='';S.f.ro_d='';keep();renderAll()};
+{const _rn=renderAll;renderAll=function(){_rn();runRes()}}
 /* report: outline of all steps, key points, PDF download */
 const REPCOL=['#0a7a52','#1d5c8c','#0b8a82','#2a7be0','#7a3fc4','#e8870e','#14aeb4','#0b1f3a'],PDFC={bad:['#fde8e8','#c0392b','#7a1212'],warn:['#fff3dc','#e8870e','#7a4300'],ok:['#e3f5ec','#0a7a52','#0b5c3b']};
 function fText(el){const c=el.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' '));c.querySelectorAll('li').forEach(l=>{l.prepend('- ');l.append(' ')});return c.textContent.replace(/\s+/g,' ').trim()}
@@ -1547,6 +1579,7 @@ function repData(){renderAll();
  if(V('c_full')!==''){any7=true;KV([['Measured area (ha)',V('c_area')],['Full knapsacks used',V('c_full')],['Litres in the part knapsack',V('c_part')]]);repTables($('cres')).forEach(t=>S2.push(t));fl(7,$('cres'))}
  if(V('tm_t')!==''||V('tm_a')!==''){any7=true;KV([['Sprayers in the team',V('tm_n')],['Full knapsacks each',V('tm_k')],['Minutes until the last knapsack was empty',V('tm_t')],['Area covered (ha)',V('tm_a')]]);KV(statRows($('tmExp')));repTables($('tmRes')).forEach(t=>S2.push(t));fl(7,$('tmRes'))}
  if(S.map&&(S.map.E.length||S.map.A.length)){any7=true;KV(statRows($('mpRes')));fl(7,$('mpRes'))}
+ if(V('ro_d')){any7=true;KV([['Swathe width (m)',V('ro_w')||V('width')],['Knapsacks per ha premarked',V('ro_k')],['Distances walked when empty (m)',V('ro_d')]]);KV(statRows($('roPeg')));KV(statRows($('roRes')));fl(7,$('roRes'))}
  if(!any7){if(S.waters.length>=3)put(7,'warn','Control check not done yet. Spray one measured area and count the knapsacks.');else S2.push({k:'p',t:'Control check not done yet.'})}
  /* 8 */
  H(8,'AUDIT');
