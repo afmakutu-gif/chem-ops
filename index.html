@@ -172,7 +172,7 @@ html body th{font-weight:800;color:var(--mute)}
 <button class="tile t6" data-go="aud"><em><svg class="ic"><use href="#i-audit"/></svg></em><b>Audit &amp; Report</b><span>Calibration vs actual results</span></button></div>
 <section><h2>Current Operation</h2><div id="cur"></div></section>
 <section><h2>Saved calibrations</h2><div id="saved"></div></section>
-<section><h2>Download app</h2><div class="note">Save the app as a file on this phone. Open the file in Chrome, tap the menu, then Add to Home screen. The copy starts empty: your saved calibrations stay in this version.</div><div class="row"><button id="dlApp" class="main">Download app</button></div><div id="dlMsg" class="note"></div></section>
+<section><h2>Share app</h2><div class="note">Send the app link on WhatsApp or email. Whoever opens it can install it from the Chrome menu and keeps their own data on their own phone. The app updates itself when there is signal.</div><div class="row"><button id="shApp" class="main">Share app</button></div><div id="shMsg" class="note"></div><details class="guide"><summary>Save a copy as a file</summary><div class="row"><button id="dlApp">Download app file</button></div><div id="dlMsg" class="note"></div></details></section>
 </div>
 
 <div class="tab" id="t-setup"><div class="banner"><svg class="ic"><use href="#i-operation"/></svg><div><b>Operation Setup</b><span>Capture key details for calibration and planning.</span></div></div>
@@ -1267,6 +1267,10 @@ async function dlApp(){const m=$('dlMsg'),name='PSC CHEM OPS.html';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SRC0],{type:'text/html'}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent='Download started. Open the file in Chrome, tap the menu, then Add to Home screen.'}
  catch(e){m.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save the file here. Open this page in your phone browser and try again.'}}
 $('dlApp').onclick=dlApp;
+const APP_URL='https://afmakutu-gif.github.io/chem-ops/';
+$('shApp').onclick=async()=>{const m=$('shMsg'),t='PSC CHEM OPS: infield calibration, planning, control and audit. Open the link, then in Chrome tap the menu and Install app. It works offline.';
+ try{if(navigator.share){await navigator.share({title:'PSC CHEM OPS',text:t,url:APP_URL});m.textContent='Choose WhatsApp, Gmail or another app.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t+' '+APP_URL);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();m.textContent='Opening WhatsApp. If nothing opens, copy this link: '+APP_URL};
 /* one hour of meals: suggested around truck fills, supervisor can override */
 function mealUpdate(){const one=$('meal_mode').value==='one',d1=one?60:Math.min(45,Math.max(15,Math.round(raw('b1d')||30))),d2=60-d1;
  $('m2row').hidden=one;$('lbB1d').hidden=one;$('b2d').value=d2;$('m1name').textContent=one?'Meal starts':'Breakfast starts';
