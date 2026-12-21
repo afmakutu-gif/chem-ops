@@ -156,6 +156,14 @@ html body th{font-weight:800;color:var(--mute)}
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-meal" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3v10"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.8 3 6"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9z"/><path d="M14 6l3-3 3 3-3 3"/></symbol>
 <symbol id="tree" viewBox="0 0 64 64"><polygon fill="#7be04a" points="22,4 8,30 15,30 4,50 40,50 29,30 36,30"/><polygon fill="#4fb83a" points="45,14 33,34 39,34 28,54 62,54 51,34 57,34"/><rect x="20" y="50" width="4" height="8" fill="#6b4a2b"/><rect x="43" y="54" width="4" height="6" fill="#6b4a2b"/></symbol></svg>
 <header id="hdr"><svg viewBox="0 0 76 66" aria-hidden="true"><use href="#tree" x="6" y="0" width="64" height="56"/><path d="M2 60C22 49 48 52 74 40C56 60 26 65 2 60Z" fill="#3fbf4a"/><path d="M10 60C28 54 50 54 68 46C52 58 30 62 10 60Z" fill="#9be35a" opacity=".85"/></svg><div><b>PSC CHEM OPS</b><small>INFIELD CALIBRATION APP</small></div></header>
 <div id="steps"><button data-go="pre"><i>1</i>Check</button><button data-go="setup"><i>2</i>Setup</button><button data-go="walk"><i>3</i>Walk</button><button data-go="water"><i>4</i>Water</button><button data-go="chem"><i>5</i>Chem</button><button data-go="plan"><i>6</i>Plan</button><button data-go="ctl"><i>7</i>Control</button><button data-go="aud"><i>8</i>Audit</button></div>
@@ -242,12 +250,18 @@ html body th{font-weight:800;color:var(--mute)}
 <section><h2>Execution plan</h2><div class="note">Set the working day and the water below, then see what the team can achieve.</div>
 <div class="row"><label id="lbOps">Team size<input id="ops" type="number" inputmode="numeric" placeholder="e.g. 20" data-sv></label></div>
 </section>
-<section><details class="guide"><summary><span>Working day: start, stop and meals<small id="st2s"></small></span></summary><div class="row"><label>Start time<input id="t_start" type="time" value="07:00" data-sv></label><label>Finish time<input id="t_end" type="time" value="16:00" data-sv></label></div>
+<section><h2>Working day: start, stop and meals</h2><div class="note" id="st2s"></div><div class="row"><label>Start time<input id="t_start" type="time" value="07:00" data-sv></label><label>Finish time<input id="t_end" type="time" value="16:00" data-sv></label></div>
 <label>Working hours per day (calculated)<input id="hrs" readonly placeholder="Set start and finish times"></label>
 <label>Other lost time: weather, rough ground, delays (%)<input id="allow" type="number" inputmode="decimal" value="20" data-sv></label>
 <div class="note">Starting figure. Set it from your own daily records.</div>
-</details></section>
-<section><details class="guide"><summary><span>Water and refilling<small id="st3s"></small></span></summary>
+</section>
+<section id="refillChk"><h2>Truck and refill point</h2>
+<label class="chk"><input type="checkbox" id="truck_full"><span>Truck checked and FULL of water</span></label>
+<label class="chk"><input type="checkbox" id="rp_ok"><span>Refill point confirmed: clean water and the team can reach it</span></label>
+<label>Refill point (name or description)<input id="rp_name" data-sv placeholder="e.g. Dam at gate 3, Compt 12B"></label>
+<label>Refill point GPS<input id="rp_gps" data-sv readonly placeholder="Tap the button to mark it"></label>
+<div class="row"><button id="rpGps">Mark refill point with GPS</button></div><div id="rpMsg" class="note"></div><div id="rpStat"></div></section>
+<section><h2>Water and refilling</h2><div class="note" id="st3s"></div>
 <div class="row"><label>Walk to the water and back (min)<input id="trip" type="number" inputmode="decimal" placeholder="e.g. 10" data-sv></label><label>Refill time, estimated (min)<input id="refill" type="number" inputmode="decimal" value="5" data-sv></label></div>
 <div class="row"><button id="rtGo" class="main">Start team refill timer</button><button id="rtStop">Stop and save</button></div><div id="rtClock" class="note">Time the whole team, from arriving at the water to leaving. Or enter an estimate above.</div>
 <div class="row"><label>Measured refill 1 (min)<input id="rf1" type="number" inputmode="decimal" placeholder="e.g. 5" data-sv></label><label>Measured refill 2 (min)<input id="rf2" type="number" inputmode="decimal" placeholder="e.g. 5" data-sv></label></div>
@@ -255,7 +269,7 @@ html body th{font-weight:800;color:var(--mute)}
 <label class="chk" style="border:0" hidden><input type="checkbox" id="align"><span>Plan meal breaks at the water supply refills</span></label>
 
 
-</details></section>
+</section>
 <section><h2>Meal breaks: 1 hour</h2><div class="note">Everyone takes a full hour. The app suggests times around the truck fills. The supervisor can change them.</div>
 <label>How the hour is taken<select id="meal_mode" data-sv><option value="two">Breakfast and lunch</option><option value="one">One break of 1 hour</option></select></label>
 <div class="row"><label id="lbB1s"><span id="m1name">Breakfast starts</span><input id="b1s" type="time"></label><label id="lbB1d">Minutes<input id="b1d" type="number" inputmode="numeric" placeholder="30" data-sv></label></div>
@@ -736,6 +750,15 @@ html body .svh b{color:#0b1f3a!important}
 html body .svr{background:#fbf0d3!important;color:#7a5408!important}
 html body .cond .rt button.on{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important;border-color:#0a7a52!important}
 html body .photoBtn{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important}
+html body section[data-sub]{border-left:6px solid var(--sc,#0a7a52)!important;padding-top:12px!important}
+html body section[data-sub]>h2{display:flex!important;align-items:center;gap:12px;margin:0 0 8px!important;padding:0!important;text-transform:none!important;letter-spacing:0!important;font-size:19px!important;line-height:1.2!important;background:none!important;color:#0b1f3a!important}
+html body section[data-sub]>h2::before{display:none!important}
+html body .sic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--sc,#0a7a52);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(11,31,58,.25)}
+html body .sic .ic{width:26px!important;height:26px!important;stroke:#fff;stroke-width:2}
+html body .stx{display:block;min-width:0}
+html body .stx small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sc,#0a7a52);margin-bottom:2px}
+html body .sdo{background:#f1f5fa;border-radius:10px;padding:8px 10px;font-size:14.5px;font-weight:600;color:#223245;margin:2px 0 8px;border:1px solid #dbe4ee}
+html body .sdo b{color:var(--sc,#0a7a52)}
 html body input[type=range]{-webkit-appearance:none;appearance:none;height:44px!important;min-height:44px!important;padding:0!important;margin:4px 0 8px!important;border:0!important;box-shadow:none!important;background:transparent!important;--tc:#0a7a52;touch-action:pan-y}
 html body input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--trk,#c3cfdc)}
 html body input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--tc);border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);margin-top:-13px}
@@ -1209,8 +1232,8 @@ $('rtStop').onclick=()=>{if(!RT)return;clearInterval(RT.id);const m=((performanc
  S.f.rf1=a.value;S.f.rf2=b.value;keep();$('rtClock').textContent='Saved '+m+' min as measured refill '+n+'.';renderAll()};
 
 function sums(){const h=shift(),rf=[raw('rf1'),raw('rf2')].filter(v=>v>0);
- $('st2s').textContent=h?' · '+clk(h.s)+' to '+clk(h.e)+', '+h.hrs.toFixed(1)+' h'+(h.pm?' (finish read as afternoon)':''):'Set the start and finish times';
- $('st3s').textContent=' · refill '+f(rf.length?avg(rf):(raw('refill')||0),1)+' min'+(num('tank')?', supply '+num('tank')+' L':'')}
+ $('st2s').textContent=h?'Working day '+clk(h.s)+' to '+clk(h.e)+', '+h.hrs.toFixed(1)+' h'+(h.pm?' (finish read as afternoon)':''):'Set the start and finish times';
+ $('st3s').textContent='Refill '+f(rf.length?avg(rf):(raw('refill')||0),1)+' min'+(num('tank')?', supply '+num('tank')+' L':'')}
 function renderUnits2(){const A=num('area'),c=cfg(),mode=S.f.mode||'days',ans=$('ans'),dp=$('dp');
  $('lbDays').hidden=mode!=='days';$('lbOps').hidden=mode!=='people';$('mDays').classList.toggle('main',mode==='days');$('mPeople').classList.toggle('main',mode==='people');sums();
  const big=t=>`<div class="flag ok" style="font-size:19px;line-height:1.45">${t}</div>`;
@@ -1383,7 +1406,7 @@ $('sl_opt').addEventListener('input',e=>{const O=mealOpt();if(!O||!O.pos.length)
 $('lnk').addEventListener('change',e=>{S.f.link_on=e.target.checked;keep();renderAll()});
 {const r=renderAll;renderAll=function(){mealUpdate();r()}}
 /* saved calibrations */
-function snapshot(){const f={},C=S.cond||{},extra={};document.querySelectorAll('[data-sv]').forEach(e=>f[e.id]=e.value);['m1s','m2s','bud_man','align_on'].forEach(k=>{if(S.f[k]!==undefined)extra[k]=S.f[k]});
+function snapshot(){const f={},C=S.cond||{},extra={};document.querySelectorAll('[data-sv]').forEach(e=>f[e.id]=e.value);['m1s','m2s','bud_man','align_on','truck_full_on','rp_ok_on','truck_full_t'].forEach(k=>{if(S.f[k]!==undefined)extra[k]=S.f[k]});
  return JSON.parse(JSON.stringify({f,extra,walks:S.walks,waters:S.waters,chems:S.chems,pre:S.pre,map:S.map,cond:{custom:C.custom||[],sel:C.sel||{},photos:[],photoCount:(C.photos||[]).length}}))}
 $('saveCal').onclick=()=>{if(!S.walks.length||!S.waters.length){$('saveMsg').textContent='Save at least one walk and one water collection first.';return}
  S.saved=S.saved||[];const r=results();S.saved.unshift({id:Date.now(),name:`${$('comp').value||'No compartment'}, ${$('date').value}, ${$('method').selectedOptions[0].text}`,rate:r.rate,complete:S.walks.length>=3&&S.waters.length>=3,snap:snapshot()});
@@ -1427,7 +1450,7 @@ function histHarvest(x){const n=x.snap,H={},cur={f:S.f,walks:S.walks,waters:S.wa
   const pcs=S.chems.filter(c=>parseFloat(c.dose)>0);
   H.chem=pcs.length?hkv(pcs.map(c=>[c.name||'Unnamed',c.dose+' '+(UNITS.find(q=>q[0]===c.unit)||[0,''])[1]]))+$('mix').innerHTML:'';
   const one=V('meal_mode')==='one',meals=one?V('b1s')+' for 60 min':V('b1s')+' for '+V('b1d')+' min, and '+V('b2s')+' for '+V('b2d')+' min';
-  H.plan=hkv([['Planned area (ha)',V('area')],['Team size',V('ops')],['Start time',V('t_start')],['Finish time',V('t_end')],['Working hours per day',V('hrs')],['Other lost time (%)',V('allow')],['Walk to the water and back (min)',V('trip')],['Refill time, estimated (min)',V('refill')],['Measured refill 1 (min)',V('rf1')],['Measured refill 2 (min)',V('rf2')],['Water supply capacity (L)',V('tank')],['Supply refill or tanker return (min)',V('tankt')],['Meal breaks',V('b1s')?meals:'']])+$('jo').innerHTML+$('ans').innerHTML+$('dp').innerHTML+$('plan').innerHTML;
+  H.plan=hkv([['Planned area (ha)',V('area')],['Team size',V('ops')],['Start time',V('t_start')],['Finish time',V('t_end')],['Working hours per day',V('hrs')],['Other lost time (%)',V('allow')],['Walk to the water and back (min)',V('trip')],['Refill time, estimated (min)',V('refill')],['Measured refill 1 (min)',V('rf1')],['Measured refill 2 (min)',V('rf2')],['Water supply capacity (L)',V('tank')],['Truck checked full',S.f.truck_full_on?'Yes'+(S.f.truck_full_t?' at '+S.f.truck_full_t:''):''],['Refill point',V('rp_name')],['Refill point GPS',V('rp_gps')],['Supply refill or tanker return (min)',V('tankt')],['Meal breaks',V('b1s')?meals:'']])+$('jo').innerHTML+$('ans').innerHTML+$('dp').innerHTML+$('plan').innerHTML;
   const hasC=V('c_full')!=='',hasT=V('tm_t')!==''||V('tm_a')!=='',g=mapGeo();let c7='';
   if(hasC)c7+='<h3>Control check</h3>'+hkv([['Measured area (ha)',V('c_area')],['Full knapsacks used',V('c_full')],['Litres in the part knapsack',V('c_part')],[U+' treated',st?'':V('c_units')]])+$('cres').innerHTML;
   if(hasT)c7+='<h3>Team timing control</h3>'+hkv([['Sprayers in the team',V('tm_n')],['Full knapsacks each',V('tm_k')],['Time until the last knapsack was empty (min)',V('tm_t')],['Area covered (ha)',V('tm_a')]])+$('tmExp').innerHTML+$('tmRes').innerHTML;
@@ -1446,6 +1469,27 @@ function openHist(id){const x=(S.saved||[]).find(c=>c.id===id);if(!x)return;HIST
  $('hMsg').textContent='';$('hCont').textContent='Continue with this calibration';$('hCont').dataset.armed='';show('hist')}
 $('hSheet').onclick=()=>{if(HIST==null)return;VIEW=HIST;FROM='hist';openSheet()};
 $('hCont').onclick=()=>{const b=$('hCont');if(HIST==null)return;if(b.dataset.armed){b.dataset.armed='';loadCal(HIST)}else{b.dataset.armed=1;b.textContent='Tap again: this replaces the current operation';setTimeout(()=>{b.dataset.armed='';b.textContent='Continue with this calibration'},4000)}};
+/* sub step cards with icons and refill check */
+const SUB=[[/tools/,'tools','Collect everything on this list before you leave the vehicle.'],[/information needed/,'info','Have these details ready before the test.'],[/before each test/,'check','Tick each rule before every walk and water test.'],[/^setup/,'operation','Choose the method, then enter the date, compartment, people and equipment.'],[/compartment information/,'pin','Enter the size, budget, conditions, photos and terrain.'],[/test route/,'ruler','Measure and peg the route, then enter the distances.'],[/expected values/,'chart','Enter the speed, pumping rate and water range to check against.'],[/walk and time/,'route','Walk the route 3 times with clean water. Tap the pump and the timer.'],[/measure water/,'drop','Spray into a jug at the same rhythm. Do this 3 times.'],[/calculate/,'chart','Read the water per hectare and the YES or NO check.'],[/chemical/,'flask','Add each product to get the mix for each knapsack.'],[/truck and refill/,'truck','Check the truck is full, confirm the refill point and note it.'],[/production/,'chart','Check the compartment and hectares for the job.'],[/execution plan/,'users','Enter the team size to see what the team can achieve.'],[/working day/,'clock','Set the start, finish and lost time for the day.'],[/water and refilling/,'truck','Enter the walk to the water, refill times and water supply.'],[/meal/,'meal','Set the meal times around the truck fills.'],[/team timing/,'timer','Time the whole team emptying one knapsack each.'],[/control check/,'check','Spray one measured area and count the knapsacks.'],[/map check/,'map','Walk the edges and mark the corners.'],[/post-operation/,'audit','Enter the real results after the job.'],[/analysis/,'chart','Read the result, note the reasons and fixes, then approve.']];
+function decorate(){const ORDER=['pre','setup','walk','water','chem','plan','ctl','aud'],COL=['#0a7a52','#1d5c8c','#0b8a82','#2a7be0','#7a3fc4','#e8870e','#14aeb4','#0b1f3a'];
+ ORDER.forEach((id,i)=>{const t=$('t-'+id);if(!t)return;let n=0;
+  t.querySelectorAll('section').forEach(sec=>{const h=sec.querySelector(':scope>h2');if(!h)return;n++;if(sec.dataset.sub)return;
+   const txt=h.textContent.trim().replace(/^\d+\.\s*/,''),low=txt.toLowerCase(),m=SUB.find(x=>x[0].test(low))||[null,'info',''];
+   sec.dataset.sub=(i+1)+'.'+n;sec.style.setProperty('--sc',COL[i]);
+   h.innerHTML='<span class="sic"><svg class="ic" aria-hidden="true"><use href="#i-'+m[1]+'"/></svg></span><span class="stx"><small>Step '+(i+1)+'.'+n+'</small>'+esc(txt)+'</span>';
+   if(m[2])h.insertAdjacentHTML('afterend','<div class="sdo"><b>Do this:</b> '+m[2]+'</div>')})})}
+{const _d=drawPre;drawPre=function(){_d();decorate()}}
+decorate();
+document.addEventListener('change',e=>{const id=e.target.id;if(id==='truck_full'||id==='rp_ok'){S.f[id+'_on']=e.target.checked;
+ if(id==='truck_full'){if(e.target.checked){const d=new Date();S.f.truck_full_t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}else delete S.f.truck_full_t}keep();renderAll()}});
+function refillStatus(){$('truck_full').checked=!!S.f.truck_full_on;$('rp_ok').checked=!!S.f.rp_ok_on;
+ const full=!!S.f.truck_full_on,ok=!!S.f.rp_ok_on,nm=($('rp_name').value||'').trim(),g=$('rp_gps').value;let t;
+ if(full&&ok&&nm)t=flag('ok','<b>Truck full and refill point confirmed.</b><br>'+esc(nm)+(g?'<br>GPS '+esc(g):'')+(S.f.truck_full_t?'<br>Truck checked full at '+esc(S.f.truck_full_t):''));
+ else{const todo=[];if(!full)todo.push('check the truck is full of water');if(!ok)todo.push('confirm the refill point');if(!nm)todo.push('write the refill point name');t=flag('','Still to do: '+todo.join(', ')+'.')}
+ $('rpStat').innerHTML=t}
+$('rpGps').onclick=()=>{const m=$('rpMsg');if(!navigator.geolocation){m.textContent='GPS is not available here.';return}
+ m.textContent='Getting the GPS fix...';navigator.geolocation.getCurrentPosition(p=>{const v=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+' (\u00b1'+Math.round(p.coords.accuracy)+' m)';$('rp_gps').value=v;S.f.rp_gps=v;keep();m.textContent='Refill point marked.';renderAll()},er=>{m.textContent=er&&er.code===1?'GPS is blocked. Allow location for this app.':'No GPS fix. Move to open sky and try again.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+{const _rr=renderAll;renderAll=function(){_rr();refillStatus()}}
 (function(){if(!S.mig1630){if(S.f.t_end==='15:30')S.f.t_end='16:00';S.mig1630=1;keep()}
  document.querySelectorAll('[data-sv]').forEach(el=>{if(S.f[el.id]!==undefined)el.value=S.f[el.id]});S.prev=$('method').value;
  if(!$('date').value)$('date').value=new Date().toLocaleDateString('en-CA');chemRows();tapLabel();phaseLabel();live();renderAll();show(S.tab||'home')})();
