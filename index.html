@@ -329,6 +329,7 @@ html body th{font-weight:800;color:var(--mute)}
 <div id="roWin"></div>
 <div class="row"><button id="roGo" class="main">Start run timer</button><button id="roStopT">Reset timer</button></div><div id="roClock" class="note"></div>
 <div class="row"><label>Empty too soon<input id="ro_s" type="number" inputmode="numeric" data-sv></label><label>Empty on time<input id="ro_o" type="number" inputmode="numeric" data-sv></label></div>
+<div class="row"><label>Empty too late (still spraying after the window)<input id="ro_l" type="number" inputmode="numeric" placeholder="auto: the rest" data-sv></label></div>
 <div id="roTime"></div>
 <details class="guide"><summary><svg class="ic"><use href="#i-ruler"/></svg>Optional: premark pegs and measure the distances</summary><div class="note">Peg the distance one knapsack should cover from the calibration. After the run, enter where each sprayer ran empty to get the area, knapsacks per ha and water per ha.</div>
 <div class="row"><label>Swathe width (m)<input id="ro_w" type="number" inputmode="decimal" data-sv></label><label>Knapsacks per ha to premark<input id="ro_k" type="number" inputmode="decimal" placeholder="calibration" data-sv></label></div>
@@ -1555,12 +1556,13 @@ function roTick(){const w=roWin();if(!ROT||!w)return;const s=(performance.now()-
  $('roClock').textContent=mm(s)+'. '+['Window not open yet. Anyone empty now is too soon.','Window open. Anyone empty now is on time.','Window closed. Anyone still spraying is too late.'][ph]}
 $('roGo').onclick=()=>{const w=roWin();if(!w){$('roClock').textContent='Enter the minutes to empty one knapsack first, or complete the calibration.';return}if(ROT)return;ROT=performance.now();ROP=-1;roTick();ROI=setInterval(roTick,500)};
 $('roStopT').onclick=()=>{if(ROI)clearInterval(ROI);ROT=null;ROI=null;$('roClock').textContent='Timer reset.'};
-function runTime(){const w=roWin(),n=raw('ro_n')||num('tm_n'),s=raw('ro_s')||0,o=raw('ro_o')||0;let h='';
+function runTime(){const w=roWin();let n=raw('ro_n')||num('tm_n');const s=raw('ro_s')||0,o=raw('ro_o')||0,lIn=raw('ro_l');let h='';
  $('roWin').innerHTML=w?'<div class="stats">'+stat('Expected to empty',mm(w.ex))+stat('Window opens',mm(w.lo))+stat('Window closes',mm(w.hi))+'</div><div class="note">Source: '+w.src+'. Type minutes below only to override it.</div>':flag('','Complete the water calibration, or enter the minutes to empty one knapsack.');
  if(!w||!(n>0)){$('roTime').innerHTML=w?flag('','Enter the number of sprayers.'):'';return}
- if(raw('ro_s')==null&&raw('ro_o')==null){$('roTime').innerHTML=flag('','Enter how many were empty too soon and how many on time.');return}
- if(s+o>n){$('roTime').innerHTML=flag('bad','The counts add up to '+(s+o)+', more than the '+n+' sprayers.');return}
- const l=n-s-o,P=x=>f(x/n*100,0)+'%';
+ if(raw('ro_s')==null&&raw('ro_o')==null&&lIn==null){$('roTime').innerHTML=flag('','Enter how many were empty too soon and how many on time.');return}
+ if(lIn==null&&s+o>n){$('roTime').innerHTML=flag('bad','The counts add up to '+(s+o)+', more than the '+n+' sprayers.');return}
+ const l=lIn==null?n-s-o:lIn;if(lIn!=null&&s+o+l!==n){h+=flag('','Your counts add up to '+(s+o+l)+' but the run has '+n+' sprayers. The result below uses '+(s+o+l)+'.');n=s+o+l;if(!(n>0)){$('roTime').innerHTML=h;return}}
+ const P=x=>f(x/n*100,0)+'%';
  h+='<div class="stats">'+stat('Too soon',s+' ('+P(s)+')')+stat('On time',o+' ('+P(o)+')')+stat('Too late',l+' ('+P(l)+')')+'</div>';
  if(o/n>=.8)h+=flag('ok','<b>In line with the calibration</b><br>'+P(o)+' of the team emptied within the window.');
  else if(s>=l*2&&s/n>=.3){const wc=waterCause(15);h+=note('bad','Too many empty too soon: '+P(s)+' ('+s+' of '+n+'). More water per ha than the calibration',wc.c,wc.x.concat(['Do not change the product dose to fix this. Repeat the run once the pace is corrected']))}
@@ -1615,7 +1617,7 @@ function repData(){renderAll();const ADV=S.mode==='adv';
  if(V('c_full')!==''){any7=true;KV([['Measured area (ha)',V('c_area')],['Full knapsacks used',V('c_full')],['Litres in the part knapsack',V('c_part')]]);repTables($('cres')).forEach(t=>S2.push(t));fl(7,$('cres'))}
  if(V('tm_t')!==''||V('tm_a')!==''){any7=true;KV([['Sprayers in the team',V('tm_n')],['Full knapsacks each',V('tm_k')],['Minutes until the last knapsack was empty',V('tm_t')],['Area covered (ha)',V('tm_a')]]);KV(statRows($('tmExp')));repTables($('tmRes')).forEach(t=>S2.push(t));fl(7,$('tmRes'))}
  if(S.map&&(S.map.E.length||S.map.A.length)){any7=true;KV(statRows($('mpRes')));fl(7,$('mpRes'))}
- if(V('ro_s')!==''||V('ro_o')!==''){any7=true;KV(statRows($('roWin')));KV(statRows($('roTime')));fl(7,$('roTime'))}
+ if(V('ro_s')!==''||V('ro_o')!==''||V('ro_l')!==''){any7=true;KV(statRows($('roWin')));KV(statRows($('roTime')));fl(7,$('roTime'))}
  if(V('ro_d')){any7=true;KV([['Swathe width (m)',V('ro_w')||V('width')],['Knapsacks per ha premarked',V('ro_k')],['Distances walked when empty (m)',V('ro_d')]]);KV(statRows($('roPeg')));KV(statRows($('roRes')));fl(7,$('roRes'))}
  if(!any7){if(S.waters.length>=3)put(7,'warn','Control check not done yet. Spray one measured area and count the knapsacks.');else S2.push({k:'p',t:'Control check not done yet.'})}
  /* 8 */
