@@ -164,6 +164,7 @@ html body th{font-weight:800;color:var(--mute)}
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
 <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9z"/><path d="M14 6l3-3 3 3-3 3"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
 <symbol id="tree" viewBox="0 0 64 64"><polygon fill="#7be04a" points="22,4 8,30 15,30 4,50 40,50 29,30 36,30"/><polygon fill="#4fb83a" points="45,14 33,34 39,34 28,54 62,54 51,34 57,34"/><rect x="20" y="50" width="4" height="8" fill="#6b4a2b"/><rect x="43" y="54" width="4" height="6" fill="#6b4a2b"/></symbol></svg>
 <header id="hdr"><svg viewBox="0 0 76 66" aria-hidden="true"><use href="#tree" x="6" y="0" width="64" height="56"/><path d="M2 60C22 49 48 52 74 40C56 60 26 65 2 60Z" fill="#3fbf4a"/><path d="M10 60C28 54 50 54 68 46C52 58 30 62 10 60Z" fill="#9be35a" opacity=".85"/></svg><div><b>PSC CHEM OPS</b><small>INFIELD CALIBRATION APP</small></div></header>
 <div id="steps"><button data-go="pre"><i>1</i>Check</button><button data-go="setup"><i>2</i>Setup</button><button data-go="walk"><i>3</i>Walk</button><button data-go="water"><i>4</i>Water</button><button data-go="chem"><i>5</i>Chem</button><button data-go="plan"><i>6</i>Plan</button><button data-go="ctl"><i>7</i>Control</button><button data-go="aud"><i>8</i>Audit</button></div>
@@ -177,7 +178,8 @@ html body th{font-weight:800;color:var(--mute)}
 <button class="tile t3" data-go="chem"><em><svg class="ic"><use href="#i-flask"/></svg></em><b>Chemical Plan</b><span>Products, doses and requirements</span></button>
 <button class="tile t4" data-go="plan"><em><svg class="ic"><use href="#i-chart"/></svg></em><b>Production</b><span>Expected output, water and chemical</span></button>
 <button class="tile t5" data-go="ctl"><em><svg class="ic"><use href="#i-pin"/></svg></em><b>Control Check</b><span>Verify on a larger area (e.g. 1 ha)</span></button>
-<button class="tile t6" data-go="aud"><em><svg class="ic"><use href="#i-audit"/></svg></em><b>Audit &amp; Report</b><span>Calibration vs actual results</span></button></div>
+<button class="tile t6" data-go="aud"><em><svg class="ic"><use href="#i-audit"/></svg></em><b>Audit &amp; Report</b><span>Calibration vs actual results</span></button>
+<button class="tile t3 wide" data-go="rep"><em><svg class="ic"><use href="#i-report"/></svg></em><b>Report</b><span>Summary of all steps, key points and PDF download</span></button></div>
 <section><h2>Current Operation</h2><div id="cur"></div></section>
 <section><h2>Saved calibrations</h2><div id="saved"></div></section>
 <section><h2>Share app</h2><div class="note">Send the app link on WhatsApp or email. Whoever opens it can install it from the Chrome menu and keeps their own data on their own phone. The app updates itself when there is signal.</div><div class="row"><button id="shApp" class="main">Share app</button></div><div id="shMsg" class="note"></div><details class="guide"><summary>Save a copy as a file</summary><div class="row"><button id="dlApp">Download app file</button></div><div id="dlMsg" class="note"></div></details></section>
@@ -351,8 +353,18 @@ html body th{font-weight:800;color:var(--mute)}
 <label>Corrective actions<textarea id="a_fix" rows="2" data-sv></textarea></label>
 <div class="row"><label>Supervisor approval<input id="a_sup" data-sv></label><label>Contractor approval<input id="a_con" data-sv></label></div>
 <div class="row"><button id="copy" class="main">Copy audit</button></div><div id="msg" class="note"></div><textarea id="out" rows="8" hidden readonly></textarea></section></div>
+<div class="tab" id="t-rep"><div class="banner"><svg class="ic"><use href="#i-report"/></svg><div><b>Report</b><span>Summary of all steps with the key points to consider.</span></div></div>
+<section><h2>Download the report</h2><div class="note">The report outlines every step and lists the key points to consider first. Download it as a PDF or share it on WhatsApp or email.</div>
+<div class="row"><button id="repPdf" class="main">Download report (PDF)</button></div>
+<div class="row"><button id="repShare">Share report PDF</button><button id="repRefresh">Refresh</button></div></section>
+<section><h2>Calibration sheet</h2><div class="note">The completed calibration sheet for the current calibration.</div>
+<div class="row"><button id="shtPdf" class="main">Download sheet (PDF)</button></div>
+<div class="row"><button id="shtShare">Share sheet PDF</button><button id="shtCsv">Excel (CSV)</button></div>
+<div class="row"><button id="shtView">View calibration sheet</button></div>
+<div id="repMsg" class="note"></div></section>
+<div id="repOut"></div></div>
 </main>
-<nav><button data-go="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-go="setup"><svg class="ic"><use href="#i-operation"/></svg>Operation</button><button data-go="walk"><svg class="ic"><use href="#i-drop"/></svg>Calibrate</button><button data-go="plan"><svg class="ic"><use href="#i-flask"/></svg>Plan</button><button data-go="aud"><svg class="ic"><use href="#i-audit"/></svg>Audit</button></nav>
+<nav><button data-go="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-go="setup"><svg class="ic"><use href="#i-operation"/></svg>Operation</button><button data-go="walk"><svg class="ic"><use href="#i-drop"/></svg>Calibrate</button><button data-go="plan"><svg class="ic"><use href="#i-flask"/></svg>Plan</button><button data-go="aud"><svg class="ic"><use href="#i-audit"/></svg>Audit</button><button data-go="rep"><svg class="ic"><use href="#i-report"/></svg>Report</button></nav>
 <style id="d3">
 :root{--bg:#f4f7f2;--card:#fff;--ink:#10301c;--mute:#52635a;--line:#dbe4d8;--go:#2a7a3e;--okbg:#e3f3e5;--ok:#14501f;--wbg:#fff3dc;--warn:#8a4b00;--bbg:#fbe3e3;--bad:#7a1212;--page:#f7f6f1}
 @media(prefers-color-scheme:dark){:root{--bg:#f4f7f2;--card:#fff;--ink:#10301c;--mute:#52635a;--line:#dbe4d8;--go:#2a7a3e;--okbg:#e3f3e5;--ok:#14501f;--wbg:#fff3dc;--warn:#8a4b00;--bbg:#fbe3e3;--bad:#7a1212;--page:#f7f6f1}}
@@ -750,6 +762,10 @@ html body .svh b{color:#0b1f3a!important}
 html body .svr{background:#fbf0d3!important;color:#7a5408!important}
 html body .cond .rt button.on{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important;border-color:#0a7a52!important}
 html body .photoBtn{background:linear-gradient(135deg,#12a06a,#0a7a52)!important;color:#fff!important}
+html body nav{grid-template-columns:repeat(6,1fr)!important}
+.rtit{background:linear-gradient(135deg,#0a1429,#0c7a52);color:#fff;border-radius:14px;padding:12px 14px;margin:8px 0}.rtit b{display:block;font-size:18px;letter-spacing:.04em}.rtit span{color:#8fe3bd;font-size:13px;font-weight:600}
+html body .rh{color:#fff!important;border-radius:10px;padding:9px 12px!important;font-size:14px!important;letter-spacing:.05em;margin:14px 0 6px!important;display:block!important;text-transform:uppercase}
+html body .rkv th{width:44%;text-align:left!important;color:#44566d!important}html body .rkv td{text-align:left!important;font-weight:700}
 html body section[data-sub]{border-left:6px solid var(--sc,#0a7a52)!important;padding-top:12px!important}
 html body section[data-sub]>h2{display:flex!important;align-items:center;gap:12px;margin:0 0 8px!important;padding:0!important;text-transform:none!important;letter-spacing:0!important;font-size:19px!important;line-height:1.2!important;background:none!important;color:#0b1f3a!important}
 html body section[data-sub]>h2::before{display:none!important}
@@ -970,10 +986,10 @@ document.addEventListener('change',e=>{if(e.target.closest('[data-c]'))chemInput
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){S[k.dataset.k].splice(+k.dataset.i,1);keep();renderAll()}
  const d=e.target.dataset.del;if(d!==undefined){S.chems.splice(+d,1);keep();chemRows();renderAll()}
  const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
-const NAV={home:'home',setup:'setup',walk:'walk',water:'walk',plan:'plan',ctl:'plan',aud:'aud',chem:'plan',sheet:'plan',hist:'home'},STEP=['pre','setup','walk','water','chem','plan','ctl','aud'];
+const NAV={home:'home',setup:'setup',walk:'walk',water:'walk',plan:'plan',ctl:'plan',aud:'aud',chem:'plan',sheet:'plan',hist:'home',rep:'rep'},STEP=['pre','setup','walk','water','chem','plan','ctl','aud'];
 function show(n){if(!NAV[n])n='home';S.tab=n;keep();document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+n));
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.go===NAV[n]));
- const k=STEP.indexOf(n);$('hdr').hidden=false;$('steps').hidden=n==='home'||n==='sheet'||n==='hist';
+ const k=STEP.indexOf(n);$('hdr').hidden=false;$('steps').hidden=n==='home'||n==='sheet'||n==='hist'||n==='rep';
  document.querySelectorAll('#steps button').forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)});scrollTo(0,0)}
 function renderHome(){const st=!S.walks.length&&!S.waters.length?'Not started':(S.walks.length<3||S.waters.length<3)?'Calibrating':'Calibrated';
  $('cur').innerHTML=`<div class="op"><svg class="opi" viewBox="0 0 64 64"><use href="#tree"/></svg><div><b>Compartment: ${esc($('comp').value)||'–'}</b><span>Method: ${esc($('method').selectedOptions[0].text)}</span><span>Date: ${esc($('date').value)}</span><span>${S.walks.length}/3 walks, ${S.waters.length}/3 water${results().rate?', '+f(results().rate,0)+' L/ha':''}</span></div><span class="badge">${st==='Calibrating'?'In Progress':st}</span></div>`;renderSaved()}
@@ -1490,6 +1506,108 @@ function refillStatus(){$('truck_full').checked=!!S.f.truck_full_on;$('rp_ok').c
 $('rpGps').onclick=()=>{const m=$('rpMsg');if(!navigator.geolocation){m.textContent='GPS is not available here.';return}
  m.textContent='Getting the GPS fix...';navigator.geolocation.getCurrentPosition(p=>{const v=p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+' (\u00b1'+Math.round(p.coords.accuracy)+' m)';$('rp_gps').value=v;S.f.rp_gps=v;keep();m.textContent='Refill point marked.';renderAll()},er=>{m.textContent=er&&er.code===1?'GPS is blocked. Allow location for this app.':'No GPS fix. Move to open sky and try again.'},{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
 {const _rr=renderAll;renderAll=function(){_rr();refillStatus()}}
+/* report: outline of all steps, key points, PDF download */
+const REPCOL=['#0a7a52','#1d5c8c','#0b8a82','#2a7be0','#7a3fc4','#e8870e','#14aeb4','#0b1f3a'],PDFC={bad:['#fde8e8','#c0392b','#7a1212'],warn:['#fff3dc','#e8870e','#7a4300'],ok:['#e3f5ec','#0a7a52','#0b5c3b']};
+function fText(el){const c=el.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' '));c.querySelectorAll('li').forEach(l=>{l.prepend('- ');l.append(' ')});return c.textContent.replace(/\s+/g,' ').trim()}
+function statRows(el){const o=[];if(!el)return o;el.querySelectorAll('.stats>div').forEach(d=>{const b=d.querySelector('b'),n0=d.childNodes[0],lab=(n0&&n0.nodeType===3?n0.textContent:d.textContent).trim();let v=b?b.textContent.trim():'';const aft=b?[...d.childNodes].filter(n=>n.nodeType===3&&n!==n0).map(n=>n.textContent).join(' ').trim():'';if(aft)v+=' ('+aft+')';o.push([lab,v])});return o}
+function repTables(el){const o=[];if(!el)return o;el.querySelectorAll('table').forEach(t=>{const rows=[...t.rows].map(r=>[...r.cells].map(c=>fText(c)));if(rows.length<2)return;const head=rows.shift();o.push({k:'table',head,rows,w:null})});return o}
+function repData(){renderAll();
+ const V=id=>($(id)&&$(id).value)||'',st=strip(),r=results(),Wk=W(),A=num('area'),S2=[],key=[],ps=S.chems.filter(c=>parseFloat(c.dose)>0),pre=PRE.flatMap(g=>g[1]),tick=pre.filter(x=>S.pre[x[0]]).length;
+ const put=(step,sev,t)=>{S2.push({k:'flag',sev,t});if(sev!=='ok')key.push({step,sev,t})};
+ const fl=(step,el)=>{if(!el)return;el.querySelectorAll('.flag').forEach(f=>{const sev=f.classList.contains('ok')?'ok':f.classList.contains('bad')?'bad':'warn',t=fText(f);if(t)put(step,sev,t)})};
+ const H=(n,t)=>S2.push({k:'h',t:'STEP '+n+'   '+t,c:REPCOL[n-1]}),KV=rows=>{rows=rows.filter(x=>x[1]!==''&&x[1]!=null);if(rows.length)S2.push({k:'kv',rows:rows.map(x=>[String(x[0]),String(x[1])])})};
+ let c=null,teamHa='',days='';try{c=cfg();const N=num('ops');if(c&&N){const t=sim(N,c);teamHa=t.ha.toFixed(2)+' ha a day';if(A&&t.ha)days=(A/t.ha).toFixed(1)+' days'}}catch(e){}
+ const U=window.UC,sel=(S.cond&&S.cond.sel)||{},conds=Object.keys(sel).map(k=>k+(sel[k].r?' ('+sel[k].r+')':'')).join(', ');
+ /* 1 */
+ H(1,'PRE-CALIBRATION CHECKLIST');KV([['Items ticked',tick+' of '+pre.length]]);
+ if(tick<pre.length)put(1,'warn','Checklist not complete: '+tick+' of '+pre.length+' items ticked.');else put(1,'ok','All checklist items ticked.');
+ /* 2 */
+ H(2,'SETUP');KV([['Application method',$('method').selectedOptions[0].text],['Date',V('date')],['Compartment',V('comp')],['Supervisor',V('sup')],['Operator',V('oper')],['Knapsack and nozzle',V('equip')],['Knapsack size (L)',V('cap')],['Compartment size (ha)',V('area')],['Budgeted units per ha',V('bud_uha')],['Budgeted units planned',V('bud_units')],['Conditions',conds],['Terrain flat / steep / variable (%)',[V('ter_flat'),V('ter_steep'),V('ter_var')].some(Boolean)?[V('ter_flat')||'0',V('ter_steep')||'0',V('ter_var')||'0'].join(' / '):''],['Test route (m)',V('dist')+(st&&V('width')?', swathe '+V('width')+' m':'')],['Expected walking speed (m/s)',V('expw')],['Expected pumping per minute',V('expp')],['Suggested water rate (L/ha)',V('tmin')&&V('tmax')?V('tmin')+' to '+V('tmax'):'']]);
+ if(!V('comp')||!A)put(2,'warn','Enter the compartment name and size in Setup.');
+ const heavy=Object.keys(sel).filter(k=>sel[k].r==='Heavy');if(heavy.length)put(2,'warn','Heavy conditions: '+heavy.join(', ')+'. Expect slower production and more lost time.');
+ const tt=num('ter_flat')+num('ter_steep')+num('ter_var');if(tt&&Math.abs(tt-100)>.5)put(2,'warn','Terrain shares add up to '+tt.toFixed(0)+'%, not 100%.');
+ /* 3 */
+ H(3,'WALK AND PUMP TEST');
+ if(!S.walks.length)put(3,'warn','No walks saved yet.');else{S2.push({k:'table',head:['Walk','Time','Pumps','Per pump',st?'Speed':'Spray each'],rows:S.walks.map((w,i)=>['Walk '+(i+1),w.sec.toFixed(1)+' s',String(w.strokes),w.interval?w.interval.toFixed(2)+' s':'-',st?(num('dist')/w.sec).toFixed(2)+' m/s':(w.sprays?(w.spray/w.sprays).toFixed(1)+' s':'-')]),w:null});
+  KV([['Average walking time',(avg(S.walks.map(w=>w.sec))).toFixed(1)+' s'],['Pumps per minute',Wk.interval?(60/Wk.interval).toFixed(0):''],['Walking speed',r.speed?r.speed.toFixed(2)+' m/s':'']]);fl(3,$('chk'))}
+ /* 4 */
+ H(4,'WATER OUTPUT');
+ if(!S.waters.length)put(4,'warn','No water collections saved yet.');else{S2.push({k:'table',head:['Trial','Collected','Pumps','Time'],rows:S.waters.map((w,i)=>['Water '+(i+1),(w.ml/1000).toFixed(2)+' L',String(w.strokes||'-'),w.sec?w.sec.toFixed(1)+' s':'-']),w:null});KV(statRows($('res')));fl(4,$('res'));fl(4,$('rchk'))}
+ /* 5 */
+ H(5,'CHEMICAL PLAN');
+ if(!ps.length)put(5,'warn','No herbicide added yet.');else{const mn=$('mix').querySelector('.note');if(mn)S2.push({k:'p',t:fText(mn)});KV(statRows($('mix')));fl(5,$('mix'))}
+ /* 6 */
+ H(6,'PRODUCTION PLAN');
+ const rf=[V('rf1'),V('rf2')].filter(Boolean),meals=V('meal_mode')==='one'?(V('b1s')?V('b1s')+' for 60 min':''):(V('b1s')?V('b1s')+' for '+V('b1d')+' min and '+V('b2s')+' for '+V('b2d')+' min':'');
+ KV([['Compartment',V('comp')],['Planned area (ha)',V('area')],['Team size',V('ops')],['Working day',V('t_start')+' to '+V('t_end')+(V('hrs')?', '+V('hrs')+' h':'')],['Other lost time (%)',V('allow')],['Walk to the water and back (min)',V('trip')],['Refill time (min)',rf.length?rf.join(', ')+' measured':V('refill')],['Water supply (L)',V('tank')],['Truck back time (min)',V('tankt')],['Truck checked full',S.f.truck_full_on?'Yes'+(S.f.truck_full_t?' at '+S.f.truck_full_t:''):'No'],['Refill point',V('rp_name')],['Refill point GPS',V('rp_gps')],['Meal breaks',meals]]);
+ KV(statRows($('jo')));fl(6,$('ans'));fl(6,$('rpStat'));fl(6,$('truckFit'));fl(6,$('optFit'));fl(6,$('mealFit'));KV(statRows($('plan')));
+ const dpl=[...$('dp').querySelectorAll('li')].map(l=>l.textContent.trim());if(dpl.length)S2.push({k:'p',t:'Day plan: '+dpl.join('; ')+'.'});
+ /* 7 */
+ H(7,'CONTROL CHECK');let any7=false;
+ if(V('c_full')!==''){any7=true;KV([['Measured area (ha)',V('c_area')],['Full knapsacks used',V('c_full')],['Litres in the part knapsack',V('c_part')]]);repTables($('cres')).forEach(t=>S2.push(t));fl(7,$('cres'))}
+ if(V('tm_t')!==''||V('tm_a')!==''){any7=true;KV([['Sprayers in the team',V('tm_n')],['Full knapsacks each',V('tm_k')],['Minutes until the last knapsack was empty',V('tm_t')],['Area covered (ha)',V('tm_a')]]);KV(statRows($('tmExp')));repTables($('tmRes')).forEach(t=>S2.push(t));fl(7,$('tmRes'))}
+ if(S.map&&(S.map.E.length||S.map.A.length)){any7=true;KV(statRows($('mpRes')));fl(7,$('mpRes'))}
+ if(!any7){if(S.waters.length>=3)put(7,'warn','Control check not done yet. Spray one measured area and count the knapsacks.');else S2.push({k:'p',t:'Control check not done yet.'})}
+ /* 8 */
+ H(8,'AUDIT');
+ if(V('a_ha')!==''){KV([['Hectares completed',V('a_ha')],['Full knapsacks used',V('a_full')],['Operators',V('a_ops')],['Hours worked, each operator',V('a_hrs')]]);repTables($('ares')).forEach(t=>S2.push(t));fl(8,$('ares'));KV([['Reasons for deviations',V('a_why')],['Corrective actions',V('a_fix')],['Supervisor approval',V('a_sup')],['Contractor approval',V('a_con')]])}
+ else S2.push({k:'p',t:'Audit not done yet. Enter the actual results after the operation.'});
+ /* outline, at a glance, key points */
+ const rg=V('tmin')&&V('tmax')&&r.rate?(r.rate>=+V('tmin')&&r.rate<=+V('tmax')?'YES':'NO'):'';
+ const glance=[['Compartment',V('comp')+(A?', '+A+' ha':'')],['Method',$('method').selectedOptions[0].text],['Calibrated water rate',r.rate?r.rate.toFixed(0)+' L/ha':''],['Within suggested range',rg],['Knapsacks per ha',r.sacks?r.sacks.toFixed(2):''],['Walking speed',r.speed?r.speed.toFixed(2)+' m/s (expected '+V('expw')+')':''],['Pumping per minute',Wk.interval?(60/Wk.interval).toFixed(0):''],['Team output',teamHa],['Days to finish',days],['Units per ha',U?U.uex.toFixed(2)+' (calibration said '+U.ucal.toFixed(2)+')':''],['Truck full and refill point',S.f.truck_full_on&&S.f.rp_ok_on&&V('rp_name')?'Confirmed: '+V('rp_name'):'Not confirmed']].filter(x=>x[1]!=='');
+ const stt=(d,p)=>d?'Done':p?'In progress':'Not started';
+ const out=[['1  Check',stt(tick===pre.length,tick),tick+' of '+pre.length+' ticked'],['2  Setup',stt(V('comp')&&A,V('comp')||A||V('oper')),[V('comp')||'no compartment',A?A+' ha':'no size'].join(', ')],['3  Walk',stt(S.walks.length>=3,S.walks.length),S.walks.length+' of 3 walks'+(r.speed?', '+r.speed.toFixed(2)+' m/s':'')],['4  Water',stt(S.waters.length>=3,S.waters.length),S.waters.length+' of 3 collections'+(r.rate?', '+r.rate.toFixed(0)+' L/ha':'')],['5  Chemical',stt(ps.length,0),ps.length?ps.map(x=>x.name||'Unnamed').join(', '):'No herbicide added'],['6  Plan',stt(A&&num('ops')&&c,A||num('ops')),(V('ops')||'-')+' people, '+V('t_start')+' to '+V('t_end')+(teamHa?', '+teamHa:'')],['7  Control',stt(any7,0),any7?'Entered':'Not done'],['8  Audit',stt(V('a_ha')!=='',0),V('a_ha')!==''?V('a_ha')+' ha completed':'Not done']];
+ key.sort((a,b)=>(a.sev==='bad'?0:1)-(b.sev==='bad'?0:1)||a.step-b.step);
+ const B=[{k:'title',t:'PSC CHEM OPS REPORT',s:[V('comp')||'No compartment',V('date'),V('sup')?'Supervisor '+V('sup'):''].filter(Boolean).join('  |  ')},
+  {k:'h',t:'AT A GLANCE',c:'#0a1429'},{k:'kv',rows:glance},
+  {k:'h',t:'OUTLINE OF ALL STEPS',c:'#0a1429'},{k:'table',head:['Step','Status','Summary'],rows:out,w:[.2,.16,.64]},
+  {k:'h',t:'KEY POINTS FOR CONSIDERATION',c:'#c0392b'}];
+ if(key.length)key.forEach(x=>B.push({k:'flag',sev:x.sev,t:'Step '+x.step+': '+(x.t.length>230?x.t.slice(0,227)+'...':x.t)}));else B.push({k:'flag',sev:'ok',t:'No issues found in the data entered so far.'});
+ return B.concat(S2)}
+function repHtml(B){return B.map(b=>b.k==='title'?'<div class="rtit"><b>'+esc(b.t)+'</b><span>'+esc(b.s)+'</span></div>':b.k==='h'?'<h2 class="rh" style="background:'+b.c+'">'+esc(b.t)+'</h2>':b.k==='kv'?'<table class="rkv">'+b.rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':b.k==='flag'?'<div class="flag '+(b.sev==='ok'?'ok':b.sev==='bad'?'bad':'')+'">'+esc(b.t)+'</div>':b.k==='table'?'<table><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+b.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>':b.k==='p'?'<p class="note">'+esc(b.t)+'</p>':'').join('')}
+function pdfFromBlocks(B,title){const PW=595,PH=842,M=38,CW=PW-2*M,pages=[];let c='',y=PH-M;
+ const col=hx=>{const n=parseInt(hx.slice(1),16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v.toFixed(3)).join(' ')};
+ const wa=s=>String(s==null?'':s).replace(/\u00b2/g,'2').replace(/[\u2013\u2014\u2212]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2265/g,'>=').replace(/\u2264/g,'<=').replace(/[\u2713\u2714]/g,'OK').replace(/[^\x20-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
+ const cw=ch=>ch===' '?.278:"il.,;:!|'tfjI".includes(ch)?.3:'mwMW@'.includes(ch)?.85:/[A-Z]/.test(ch)?.69:/[0-9]/.test(ch)?.556:.53;
+ const tw=(s,sz,b)=>[...s].reduce((a,ch)=>a+cw(ch),0)*sz*(b?1.07:1);
+ const wrap=(s,sz,b,w)=>{const o=[];String(s).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{const t=ln?ln+' '+wd:wd;if(!ln||tw(t,sz,b)<=w)ln=t;else{o.push(ln);ln=wd}});o.push(ln)});return o};
+ const T=(x,yy,s,sz,b,cl)=>'BT /'+(b?'F2':'F1')+' '+sz+' Tf '+col(cl||'#0b1f3a')+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' Td ('+wa(s)+') Tj ET\n',R=(x,yy,w,hh,cl)=>col(cl)+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' '+w.toFixed(1)+' '+hh.toFixed(1)+' re f\n';
+ const np=()=>{pages.push(c);c='';y=PH-M},need=hh=>{if(y-hh<M+14)np()};
+ B.forEach(b=>{
+  if(b.k==='title'){c+=R(0,PH-84,PW,84,'#0a1429')+R(0,PH-88,PW,4,'#d4a64a')+T(M,PH-38,b.t,20,1,'#ffffff')+T(M,PH-60,b.s||'',10.5,0,'#8fe3bd');y=PH-104}
+  else if(b.k==='h'){need(70);c+=R(M,y-24,CW,24,b.c)+T(M+10,y-16.5,b.t,11.5,1,'#ffffff');y-=32}
+  else if(b.k==='kv'){b.rows.forEach(rw=>{const lw=CW*.44,ll=wrap(rw[0],9,0,lw-8),vl=wrap(rw[1],9.5,1,CW-lw-8),hh=Math.max(ll.length,vl.length)*12+6;need(hh);c+=R(M,y-hh,CW,.5,'#d5dde6');ll.forEach((s,j)=>{c+=T(M+4,y-12-j*12,s,9,0,'#44566d')});vl.forEach((s,j)=>{c+=T(M+lw,y-12-j*12,s,9.5,1,'#0b1f3a')});y-=hh});y-=6}
+  else if(b.k==='flag'){const p=PDFC[b.sev]||PDFC.warn,ls=wrap(b.t,9.5,0,CW-24),hh=ls.length*12+10;need(hh);c+=R(M,y-hh,CW,hh,p[0])+R(M,y-hh,4,hh,p[1]);ls.forEach((s,j)=>{c+=T(M+12,y-14-j*12,s,9.5,0,p[2])});y-=hh+5}
+  else if(b.k==='table'){const n=b.head.length,w=b.w||b.head.map((_,i)=>n===1?1:i===0?.3:.7/(n-1)),xs=[];let ac=M;w.forEach(f=>{xs.push(ac);ac+=f*CW});
+   const rd=(cells,hd)=>{const ls=cells.map((t,i)=>wrap(String(t),8.5,hd,w[i]*CW-8)),hh=Math.max(...ls.map(l=>l.length))*10.5+7;need(hh);if(hd)c+=R(M,y-hh,CW,hh,'#e6edf4');c+=R(M,y-hh,CW,.5,'#c3cfdc');ls.forEach((l,i)=>l.forEach((s,j)=>{c+=T(xs[i]+4,y-10.5-j*10.5,s,8.5,hd,'#0b1f3a')}));y-=hh};
+   rd(b.head,1);b.rows.forEach(r=>rd(r,0));y-=6}
+  else if(b.k==='p'){const ls=wrap(b.t,9.5,0,CW),hh=ls.length*12;need(hh);ls.forEach((s,j)=>{c+=T(M,y-10-j*12,s,9.5,0,'#223245')});y-=hh+5}
+  else if(b.k==='sp')y-=b.h||6});
+ pages.push(c);const n=pages.length;pages.forEach((p,i)=>{pages[i]=p+T(M,20,title,8,0,'#6b7b8d')+T(PW-M-50,20,'Page '+(i+1)+' of '+n,8,0,'#6b7b8d')});
+ const objs=[];objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ const kids=[];let k=5;pages.forEach(p=>{const pid=k++,cid=k++;kids.push(pid+' 0 R');objs[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>';objs[cid]='<< /Length '+p.length+' >>\nstream\n'+p+'\nendstream'});
+ objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let o='%PDF-1.4\n';const off=[];for(let i=1;i<k;i++){off[i]=o.length;o+=i+' 0 obj\n'+objs[i]+'\nendobj\n'}
+ const xr=o.length;o+='xref\n0 '+k+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+k+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ const bytes=new Uint8Array(o.length);for(let i=0;i<o.length;i++)bytes[i]=o.charCodeAt(i)&255;return bytes}
+function sheetBlocks(){return sheetDoc().reduce((B,x,i)=>{if(x.h)B.push(i===0?{k:'title',t:x.h,s:'PSC CHEM OPS - INFIELD CALIBRATION APP'}:{k:'h',t:x.h,c:'#174b35'});else if(x.kv)B.push({k:'kv',rows:x.kv.map(q=>[String(q[0]),String(q[1]==null?'':q[1])])});else if(x.head)B.push({k:'table',head:x.head,rows:x.rows.map(r=>r.map(q=>String(q==null?'':q))),w:null});else if(x.txt)x.txt.filter(Boolean).forEach(t=>B.push({k:'p',t}));else if(x.sign){B.push({k:'sp',h:14});x.sign.forEach(t=>B.push({k:'p',t}))}return B},[])}
+const pdfName=pre=>(pre+' '+($('comp').value||'').replace(/[^\w .-]/g,'')+' '+$('date').value).replace(/\s+/g,' ').trim()+'.pdf';
+function saveBlob(name,data,type,msg){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Downloaded: '+name+'. Find it in your Downloads.'}
+async function shareBlob(name,bytes,msg){const f=new File([bytes],name,{type:'application/pdf'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}msg.textContent='Sharing a file is not available here. Use Download and attach the PDF in WhatsApp or email.'}
+let REPB=null;
+function repRender(){try{REPB=repData();$('repOut').innerHTML=repHtml(REPB)}catch(e){REPB=null;$('repOut').innerHTML='<div class="flag bad">The report could not be built. Check the entries and try Refresh.</div>'}}
+const repPdfBytes=()=>{repRender();return REPB?pdfFromBlocks(REPB,'PSC CHEM OPS report'):null};
+$('repRefresh').onclick=()=>{repRender();$('repMsg').textContent='Report refreshed.'};
+$('repPdf').onclick=()=>{const b=repPdfBytes();if(b)saveBlob(pdfName('PSC CHEM OPS report'),b,'application/pdf',$('repMsg'))};
+$('repShare').onclick=()=>{const b=repPdfBytes();if(b)shareBlob(pdfName('PSC CHEM OPS report'),b,$('repMsg'))};
+const shtBytes=()=>{VIEW=null;return pdfFromBlocks(sheetBlocks(),'PSC CHEM OPS calibration sheet')};
+$('shtPdf').onclick=()=>saveBlob(pdfName('Calibration sheet'),shtBytes(),'application/pdf',$('repMsg'));
+$('shtShare').onclick=()=>shareBlob(pdfName('Calibration sheet'),shtBytes(),$('repMsg'));
+$('shtCsv').onclick=()=>{VIEW=null;saveBlob(pdfName('Calibration sheet').replace(/\.pdf$/,'.csv'),'\ufeff'+sheetCsv(sheetDoc()),'text/csv',$('repMsg'))};
+$('shtView').onclick=()=>{VIEW=null;FROM='rep';openSheet()};
+$('viewSheet').addEventListener('click',()=>{FROM=null});
+$('sBack').onclick=()=>show(FROM==='rep'?'rep':VIEW!=null?(FROM==='hist'?'hist':'home'):'chem');
+{const _sh3=show;show=function(n){_sh3(n);if(n==='rep')repRender()}}
 (function(){if(!S.mig1630){if(S.f.t_end==='15:30')S.f.t_end='16:00';S.mig1630=1;keep()}
  document.querySelectorAll('[data-sv]').forEach(el=>{if(S.f[el.id]!==undefined)el.value=S.f[el.id]});S.prev=$('method').value;
  if(!$('date').value)$('date').value=new Date().toLocaleDateString('en-CA');chemRows();tapLabel();phaseLabel();live();renderAll();show(S.tab||'home')})();
